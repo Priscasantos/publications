@@ -3,7 +3,7 @@
  * postbuild: copia apenas a allowlist de `../docs` para `dist/docs`.
  *
  * Allowlist (nada fora dela é publicado):
- *   - docs/**\/*.pdf                    (exatamente 13)
+ *   - docs/<pastas>/*.pdf                (qualquer quantidade; inclui thesis/)
  *   - docs/README.md
  *   - docs/images/docs_ilustration.png
  *
@@ -18,7 +18,6 @@ import { fileURLToPath } from 'node:url';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = path.resolve(SITE, '..', 'docs');
 const DEST = path.join(SITE, 'dist', 'docs');
-const EXPECTED_PDFS = 13;
 const EXACT_ALLOWLIST = new Set(['README.md', 'images/docs_ilustration.png']);
 
 function toPosix(file) {
@@ -80,10 +79,8 @@ async function main() {
     for (const file of unexpected) console.warn(`  - ${file}`);
   }
 
-  if (pdfs.length !== EXPECTED_PDFS) {
-    problems.push(
-      `origem tem ${pdfs.length} PDFs; esperado exatamente ${EXPECTED_PDFS}`,
-    );
+  if (pdfs.length === 0) {
+    problems.push('origem não tem nenhum PDF em docs/');
   }
 
   for (const file of EXACT_ALLOWLIST) {
@@ -145,7 +142,7 @@ async function main() {
   }
 
   console.log(
-    `sync-docs: ${pdfs.length}/${EXPECTED_PDFS} PDFs + ` +
+    `sync-docs: ${pdfs.length} PDFs + ` +
       `${allowed.length - pdfs.length} arquivo(s) da allowlist copiados para dist/docs ` +
       `(${formatBytes(totalBytes)}) com sha256 idêntico ao original.`,
   );

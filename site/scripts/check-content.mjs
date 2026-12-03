@@ -3,7 +3,7 @@
  * Guarda de integridade bidirecional entre docs/, publications.yml e capas.
  *
  * Falha (exit 1) quando:
- *   - um PDF em docs/articles ou docs/presentations não tem entrada no YAML;
+ *   - um PDF em docs/articles, docs/presentations ou docs/thesis não tem entrada no YAML;
  *   - uma entrada aponta para um PDF inexistente;
  *   - há id duplicado ou campo obrigatório vazio;
  *   - falta uma capa ou o sourceSha256 não corresponde mais ao PDF;
@@ -11,6 +11,11 @@
  *   - as capas somam 1,0 MB ou mais.
  *
  * O sentinela TODO(from docs/README.md) é permitido; apenas é contabilizado.
+ *
+ * Sem contagens fixas: qualquer número N de PDFs exige N entradas mapeadas
+ * (mais o registro de software, sem PDF). Stubs do auto-ingest (metadados
+ * TODO, `related: []`) passam — o `related` vazio só é exigido quando a
+ * entrada não contém TODO.
  */
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -26,8 +31,6 @@ const COVERS = path.join(SITE, 'src', 'assets', 'covers');
 const MANIFEST = path.join(COVERS, 'covers.json');
 
 const TODO = 'TODO(from docs/README.md)';
-const EXPECTED_ENTRIES = 14;
-const EXPECTED_PDFS = 13;
 const MAX_COVER_BYTES = 1_000_000;
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const TYPES = [
@@ -36,12 +39,8 @@ const TYPES = [
   'presentation',
   'software',
 ];
-const EXPECTED_BY_TYPE = {
-  'article-journal': 1,
-  'article-conference': 6,
-  presentation: 6,
-  software: 1,
-};
+// Contagens por tipo são dinâmicas (o auto-ingest adiciona entradas);
+// apenas relatadas no resumo, sem valores fixos esperados.
 const STRING_FIELDS = [
   'id',
   'type',
@@ -77,11 +76,19 @@ function sha256File(file) {
   });
 }
 
+const SCAN_DIRS = ['docs/articles', 'docs/presentations', 'docs/thesis'];
+
 async function listPdfs() {
   const found = [];
-  for (const dir of ['docs/articles', 'docs/presentations']) {
+  for (const dir of SCAN_DIRS) {
     const absolute = path.join(REPO, dir);
-    const entries = await readdir(absolute, { recursive: true });
+    let entries;
+    try {
+      entries = await readdir(absolute, { recursive: true });
+    } catch (error) {
+      if (error?.code === 'ENOENT') continue; // pasta ainda não existe (ex.: thesis/)
+      throw error;
+    }
     for (const entry of entries) {
       if (entry.toLowerCase().endsWith('.pdf')) {
         found.push(toPosix(`${dir}/${entry}`));
@@ -101,6 +108,15 @@ function countTodo(value) {
   return 0;
 }
 
+/** Stub do auto-ingest: algum campo obrigatório ainda é o sentinela TODO. */
+function hasTodo(entry) {
+  if (!entry || typeof entry !== 'object') return false;
+  for (const field of [...STRING_FIELDS, ...ARRAY_FIELDS]) {
+    if (countTodo(entry[field]) > 0) return true;
+  }
+  return false;
+}
+
 async function main() {
   const raw = yaml.load(await readFile(DATA, 'utf8'));
   if (!Array.isArray(raw)) {
@@ -109,11 +125,6 @@ async function main() {
   }
 
   const entries = raw;
-  if (entries.length !== EXPECTED_ENTRIES) {
-    problem(
-      `publications.yml tem ${entries.length} entradas; esperado ${EXPECTED_ENTRIES}`,
-    );
-  }
 
   const ids = new Map();
   const byPdf = new Map();
@@ -216,22 +227,20 @@ async function main() {
       }
     }
 
+    // Stubs do auto-ingest (com TODO) podem nascer com `related: []`; o dono
+    // preenche o artigo relacionado na PR. Entradas completas seguem exigidas.
     if (
       entry.type === 'presentation' &&
       Array.isArray(entry.related) &&
-      entry.related.length === 0
+      entry.related.length === 0 &&
+      !hasTodo(entry)
     ) {
       problem(`${label}: apresentação/pôster sem related`);
     }
   }
 
-  for (const [field, expected] of Object.entries(EXPECTED_BY_TYPE)) {
-    if (byType[field] !== expected) {
-      problem(
-        `seção ${field}: ${byType[field]} entradas; esperado ${expected}`,
-      );
-    }
-  }
+  // Sem contagens fixas por tipo: o auto-ingest adiciona entradas e o resumo
+  // abaixo relata a distribuição atual.
 
   for (const entry of entries) {
     if (!entry || !Array.isArray(entry.related)) continue;
@@ -243,9 +252,6 @@ async function main() {
   }
 
   const diskPdfs = await listPdfs();
-  if (diskPdfs.length !== EXPECTED_PDFS) {
-    problem(`docs/ tem ${diskPdfs.length} PDFs; esperado ${EXPECTED_PDFS}`);
-  }
   const diskSet = new Set(diskPdfs);
   for (const pdf of diskPdfs) {
     if (!byPdf.has(pdf)) problem(`PDF sem entrada no YAML: ${pdf}`);

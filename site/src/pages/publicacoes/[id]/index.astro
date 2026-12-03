@@ -48,13 +48,15 @@ const external = externalHref(data.external_url);
 const hasPdf = data.pdf !== null;
 const ctaHref = hasPdf ? readerUrl(publication.id) : external;
 const ctaLabel = hasPdf ? 'Ler agora' : 'Acessar externamente';
+// Título seguro: stubs do auto-ingest têm title TODO e nunca expõem o sentinela.
+const safeTitle = present(data.title);
 const description = !isTodo(data.abstract) && data.abstract
   ? data.abstract
-  : `${data.title} — ${present(data.venue)} (${data.year}).`;
+  : `${safeTitle} — ${present(data.venue)} (${data.year}).`;
 ---
 
 <Base
-  title={`${data.title} — detalhes`}
+  title={`${safeTitle} — detalhes`}
   description={description}
   path={`publicacoes/${publication.id}/`}
   image={`${publication.id}.jpg`}
@@ -68,7 +70,7 @@ const description = !isTodo(data.abstract) && data.abstract
 
     <header class="detail__header">
       <p class="detail__kind">{typeLabel(data.type)}</p>
-      <h1>{data.title}</h1>
+      <h1>{safeTitle}</h1>
       {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
       <div class="detail__badges">
         <span class="badge">{data.year}</span>
@@ -164,7 +166,7 @@ const description = !isTodo(data.abstract) && data.abstract
           <ul class="related-list">
             {related.map((item) => (
               <li>
-                <a href={detailUrl(item.id)}>{item.data.title}</a>
+                <a href={detailUrl(item.id)}>{present(item.data.title)}</a>
                 <span class="related-list__meta">
                   {item.data.year} · {typeLabel(item.data.type)}
                 </span>

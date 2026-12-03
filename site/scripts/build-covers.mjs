@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Gera as capas WebP (página 1) dos 13 PDFs e o manifesto covers.json.
+ * Gera as capas WebP (página 1) de todos os PDFs em docs/ e o manifesto covers.json.
  *
  * Ferramentas: `pdftoppm` (Poppler) renderiza a página 1 em PNG e o
  * ImageMagick (`convert`/`magick`) reduz para 600 px de largura e codifica
  * WebP qualidade 75. A largura 600 (abaixo do máximo 640) foi escolhida
  * porque 640 px em qualidade 75 ultrapassava o orçamento de 1,0 MB.
  *
- * O script é fail-closed: valida o YAML, exige 14 entradas e 13 PDFs,
- * compara os caminhos nos dois sentidos e recusa publicar um conjunto de
- * capas que não caiba em 1,0 MB.
+ * O script é fail-closed: valida o YAML, exige que cada PDF em
+ * docs/articles, docs/presentations ou docs/thesis tenha entrada (e vice-versa)
+ * e recusa publicar um conjunto de capas que não caiba em 1,0 MB.
  */
 import { createHash } from 'node:crypto';
 import { execFile as execFileCallback } from 'node:child_process';
@@ -28,8 +28,6 @@ const DATA = path.join(SITE, 'src', 'data', 'publications.yml');
 const COVERS = path.join(SITE, 'src', 'assets', 'covers');
 const MANIFEST = path.join(COVERS, 'covers.json');
 
-const EXPECTED_ENTRIES = 14;
-const EXPECTED_PDFS = 13;
 const RENDER_WIDTH = 1200;
 const COVER_WIDTH = 600;
 const WEBP_QUALITY = 75;
@@ -44,14 +42,22 @@ function sha256(buffer) {
   return createHash('sha256').update(buffer).digest('hex');
 }
 
+const SCAN_DIRS = ['docs/articles', 'docs/presentations', 'docs/thesis'];
+
 async function listPdfs() {
   const found = [];
-  for (const dir of ['docs/articles', 'docs/presentations']) {
+  for (const dir of SCAN_DIRS) {
     const absolute = path.join(REPO, dir);
-    const entries = await readdir(absolute, { withFileTypes: true });
+    let entries;
+    try {
+      entries = await readdir(absolute, { recursive: true });
+    } catch (error) {
+      if (error?.code === 'ENOENT') continue; // pasta ainda não existe (ex.: thesis/)
+      throw error;
+    }
     for (const entry of entries) {
-      if (entry.isFile() && entry.name.toLowerCase().endsWith('.pdf')) {
-        found.push(`${dir}/${entry.name}`);
+      if (String(entry).toLowerCase().endsWith('.pdf')) {
+        found.push(toPosix(`${dir}/${entry}`));
       }
     }
   }
@@ -176,12 +182,6 @@ async function main() {
   const entries = raw;
   const problems = [];
 
-  if (entries.length !== EXPECTED_ENTRIES) {
-    problems.push(
-      `publications.yml tem ${entries.length} entradas; esperado ${EXPECTED_ENTRIES}`,
-    );
-  }
-
   const ids = new Set();
   const byPdf = new Map();
   for (const [index, entry] of entries.entries()) {
@@ -218,11 +218,6 @@ async function main() {
   }
 
   const diskPdfs = await listPdfs();
-  if (diskPdfs.length !== EXPECTED_PDFS) {
-    problems.push(
-      `docs/ tem ${diskPdfs.length} PDFs; esperado ${EXPECTED_PDFS}`,
-    );
-  }
   for (const pdf of diskPdfs) {
     if (!byPdf.has(pdf)) problems.push(`PDF sem entrada no YAML: ${pdf}`);
   }
@@ -271,9 +266,7 @@ async function main() {
     await rm(tmp, { recursive: true, force: true });
   }
 
-  if (records.length !== EXPECTED_PDFS) {
-    fail(`foram geradas ${records.length} capas; esperado ${EXPECTED_PDFS}`);
-  }
+  // Sem contagem fixa: records cobre exatamente os PDFs mapeados no YAML.
   for (const record of records) {
     if (record.width > 640) fail(`capa larga demais: ${record.id} (${record.width}px)`);
     if (record.pages < 1) fail(`PDF sem páginas: ${record.sourcePdf}`);

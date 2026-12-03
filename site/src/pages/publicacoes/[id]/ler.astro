@@ -9,6 +9,7 @@ import {
   pdfUrl,
   tier,
 } from '../../../lib/publications';
+import { present } from '../../../lib/display';
 import type { Publication } from '../../../lib/publications';
 
 export async function getStaticPaths() {
@@ -40,11 +41,13 @@ const viewerBase = asset('pdfjs/web/viewer.html');
 const viewerSrc =
   `${viewerBase}?file=${encodeURIComponent(pdf)}` +
   '#page=1&zoom=page-width&locale=pt-BR';
-const description = `Leitura do PDF: ${data.title}.`;
+// Título seguro: stubs do auto-ingest têm title TODO e nunca expõem o sentinela.
+const safeTitle = present(data.title);
+const description = `Leitura do PDF: ${safeTitle}.`;
 ---
 
 <Base
-  title={`${data.title} — leitor de PDF`}
+  title={`${safeTitle} — leitor de PDF`}
   description={description}
   path={`publicacoes/${publication.id}/ler/`}
   image={`${publication.id}.jpg`}
@@ -59,7 +62,7 @@ const description = `Leitura do PDF: ${data.title}.`;
         </a>
         <a class="button" href={pdf} download>Baixar PDF</a>
       </nav>
-      <h1 class="reader-title">{data.title}</h1>
+      <h1 class="reader-title">{safeTitle}</h1>
     </header>
 
     {
@@ -72,7 +75,7 @@ const description = `Leitura do PDF: ${data.title}.`;
             id="pdf-frame"
             class="pdf-frame"
             src={viewerSrc}
-            title={`Visualizador do PDF: ${data.title}`}
+            title={`Visualizador do PDF: ${safeTitle}`}
             aria-busy="true"
             aria-describedby="viewer-status"
             data-max-page={cover?.pages ?? 1}

@@ -16,6 +16,35 @@ const urlOrTodo = text.refine(
   { message: `esperado http(s)://… ou "${TODO}"` },
 );
 
+/** Stub do auto-ingest: algum campo ainda é o sentinela TODO. */
+function isStub(entry: {
+  venue: string;
+  title: string;
+  title_pt: string;
+  authors_display: string;
+  abstract: string;
+  doi: string;
+  external_url: string;
+  license: string;
+  authors: string[];
+  keywords: string[];
+}): boolean {
+  return (
+    [
+      entry.venue,
+      entry.title,
+      entry.title_pt,
+      entry.authors_display,
+      entry.abstract,
+      entry.doi,
+      entry.external_url,
+      entry.license,
+    ].some((value) => value === TODO) ||
+    entry.authors.includes(TODO) ||
+    entry.keywords.includes(TODO)
+  );
+}
+
 const publication = z
   .object({
     id: text,
@@ -54,7 +83,13 @@ const publication = z
         message: 'somente o registro de software pode ter pdf: null',
       });
     }
-    if (entry.type === 'presentation' && entry.related.length === 0) {
+    // Stubs do auto-ingest (algum campo TODO) podem nascer com `related: []`;
+    // o dono preenche o artigo relacionado na PR. Entradas completas seguem exigidas.
+    if (
+      entry.type === 'presentation' &&
+      entry.related.length === 0 &&
+      !isStub(entry)
+    ) {
       ctx.addIssue({
         code: 'custom',
         path: ['related'],

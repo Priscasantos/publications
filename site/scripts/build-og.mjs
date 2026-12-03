@@ -31,6 +31,17 @@ const BG = '#0e1a2e';
 const FG = '#ffffff';
 const MUTED = '#c5d4e8';
 
+/**
+ * Espelho de display.present para cartões OG: o sentinela TODO nunca vira
+ * texto público — vira o rótulo neutro "Não informado na fonte".
+ */
+const TODO = 'TODO(from docs/README.md)';
+const UNKNOWN = 'Não informado na fonte';
+const safe = (value) =>
+  typeof value === 'string' && value.trim() !== '' && value !== TODO
+    ? value
+    : UNKNOWN;
+
 function xml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -147,8 +158,8 @@ async function compose({ title, kicker, coverPath }) {
 async function main() {
   const yamlText = await readFile(DATA, 'utf8');
   const entries = yaml.load(yamlText);
-  if (!Array.isArray(entries) || entries.length !== 14) {
-    throw new Error('publications.yml deve conter exatamente 14 entradas');
+  if (!Array.isArray(entries) || entries.length === 0) {
+    throw new Error('publications.yml precisa conter ao menos 1 entrada');
   }
   await mkdir(OUT, { recursive: true });
 
@@ -168,8 +179,8 @@ async function main() {
       coverExists = false;
     }
     const card = await compose({
-      title: entry.title,
-      kicker: `${entry.venue} · ${entry.year}`,
+      title: safe(entry.title),
+      kicker: `${safe(entry.venue)} · ${entry.year}`,
       coverPath: coverExists ? coverPath : null,
     });
     const name = `${entry.id}.jpg`;

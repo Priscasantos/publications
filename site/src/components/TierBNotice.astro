@@ -1,7 +1,7 @@
 ---
 import CoverImage from './CoverImage.astro';
 import { coverFor, pdfUrl } from '../lib/publications';
-import { formatBytes, formatExactBytes } from '../lib/display';
+import { formatBytes, formatExactBytes, present } from '../lib/display';
 import type { Publication } from '../lib/publications';
 
 interface Props {
@@ -20,14 +20,14 @@ if (!cover || !pdf) {
 <div class="tier-b">
   <CoverImage
     id={publication.id}
-    alt={`Capa de ${publication.data.title}`}
+    alt={`Capa de ${present(publication.data.title)}`}
     eager
     class="tier-b__cover"
   />
 
   <div class="tier-b__body">
     <p class="tier-b__eyebrow">Arquivo grande — leitura fora da página</p>
-    <p class="tier-b__title">{publication.data.title}</p>
+    <p class="tier-b__title">{present(publication.data.title)}</p>
     <p class="tier-b__size">
       <span class="badge badge--size badge--tier-b">
         PDF · {formatExactBytes(cover.bytes)} bytes ({formatBytes(cover.bytes)})

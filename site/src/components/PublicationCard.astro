@@ -2,7 +2,7 @@
 import CoverImage from './CoverImage.astro';
 import SizeBadge from './SizeBadge.astro';
 import { coverFor, detailUrl, readerUrl, tier } from '../lib/publications';
-import { typeLabel } from '../lib/display';
+import { present, typeLabel } from '../lib/display';
 import type { Publication } from '../lib/publications';
 
 interface Props {
@@ -24,7 +24,7 @@ const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
     cover ? (
       <CoverImage
         id={publication.id}
-        alt={`Capa de ${data.title}`}
+        alt={`Capa de ${present(data.title)}`}
         eager={eager}
       />
     ) : (
@@ -41,12 +41,12 @@ const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
         class="card__stretch"
         href={href}
         {...hasPdf ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
-      >{data.title}</a>
+      >{present(data.title)}</a>
     </h3>
     <p class="card__meta">
       <span class="card__year">{data.year}</span>
       <span class="card__separator" aria-hidden="true">·</span>
-      <span class="card__venue">{data.venue}</span>
+      <span class="card__venue">{present(data.venue)}</span>
     </p>
     <div class="card__badges">
       {cover && documentTier

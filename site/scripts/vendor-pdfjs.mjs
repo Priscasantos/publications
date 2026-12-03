@@ -21,7 +21,7 @@
  * Exclusões deliberadas:
  *   - `**\/*.map`: source maps de desenvolvimento (~15 MB); não servem ao site.
  *   - `web/compressed.tracemonkey-pldi-09.pdf`: PDF de exemplo do upstream.
- *     Ele quebraria o invariante "dist contém exatamente 13 PDFs" e não é
+ *     Ele seria publicado como conteúdo sem entrada no YAML e não é
  *     conteúdo deste site. Só era usado como `defaultUrl`, inerte porque
  *     sempre passamos `?file=`.
  *

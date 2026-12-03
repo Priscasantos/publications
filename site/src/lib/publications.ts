@@ -73,7 +73,7 @@ function byYearThenTitle(a: Publication, b: Publication): number {
   return a.data.title.localeCompare(b.data.title, 'pt-BR');
 }
 
-/** Todas as 14 entradas, em ordem crescente de ano e título. */
+/** Todas as entradas, em ordem crescente de ano e título. */
 export async function getAllPublications(): Promise<Publication[]> {
   const entries = await getCollection('publications');
   return [...entries].sort(byYearThenTitle);
