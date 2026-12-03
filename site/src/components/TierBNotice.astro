@@ -1,0 +1,53 @@
+---
+import CoverImage from './CoverImage.astro';
+import { coverFor, pdfUrl } from '../lib/publications';
+import { formatBytes, formatExactBytes } from '../lib/display';
+import type { Publication } from '../lib/publications';
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication } = Astro.props;
+const cover = coverFor(publication.id);
+const pdf = pdfUrl(publication.data.pdf);
+
+if (!cover || !pdf) {
+  throw new Error(`Publicação grande sem capa ou PDF: ${publication.id}`);
+}
+---
+
+<div class="tier-b">
+  <CoverImage
+    id={publication.id}
+    alt={`Capa de ${publication.data.title}`}
+    eager
+    class="tier-b__cover"
+  />
+
+  <div class="tier-b__body">
+    <p class="tier-b__eyebrow">Arquivo grande — leitura fora da página</p>
+    <p class="tier-b__title">{publication.data.title}</p>
+    <p class="tier-b__size">
+      <span class="badge badge--size badge--tier-b">
+        PDF · {formatExactBytes(cover.bytes)} bytes ({formatBytes(cover.bytes)})
+      </span>
+      <span class="tier-b__pages">
+        {cover.pages} {cover.pages === 1 ? 'página' : 'páginas'}
+      </span>
+    </p>
+    <p class="tier-b__hint">
+      Para evitar o download automático de um arquivo grande, nenhum PDF é
+      solicitado enquanto você não abrir ou baixar. O PDF é aberto em outra
+      aba ou salvo no seu dispositivo.
+    </p>
+    <div class="tier-b__actions">
+      <a class="button" href={pdf} target="_blank" rel="noopener">
+        Abrir PDF
+      </a>
+      <a class="button button--secondary" href={pdf} download>
+        Baixar ({formatBytes(cover.bytes)})
+      </a>
+    </div>
+  </div>
+</div>

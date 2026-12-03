@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://priscasantos.github.io/publications/sitemap-index.xml

@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { asset } from '../lib/paths';
+import {
+  getConferenceArticles,
+  getJournalArticles,
+  getPresentations,
+  getSoftware,
+} from '../lib/publications';
+
+const sections = [
+  {
+    id: 'artigos-em-periodico',
+    title: 'Artigos em periódico',
+    items: await getJournalArticles(),
+  },
+  {
+    id: 'artigos-em-anais-de-evento',
+    title: 'Artigos em anais de evento',
+    items: await getConferenceArticles(),
+  },
+  {
+    id: 'apresentacoes-e-posteres',
+    title: 'Apresentações e pôsteres',
+    items: await getPresentations(),
+  },
+  {
+    id: 'registro-de-software',
+    title: 'Registro de software',
+    items: await getSoftware(),
+  },
+];
+
+// Apenas os três primeiros cartões estão acima da dobra em telas comuns.
+const firstIds = new Set(
+  sections.flatMap((section) => section.items).slice(0, 3).map((item) => item.id),
+);
+---
+
+<Base
+  title="Publicações"
+  description="Publicações científicas, apresentações e registros de software de Priscilla Azevedo dos Santos."
+>
+  <div class="page page--home">
+    <header class="hero">
+      <img
+        class="hero__image"
+        src={asset('docs/images/docs_ilustration.png')}
+        alt="Faixa ilustrativa do repositório de publicações"
+        width="1000"
+        height="250"
+      />
+      <div class="hero__content">
+        <h1>Publicações</h1>
+        <p>
+          Este site reúne artigos, trabalhos em anais, apresentações, pôsteres e
+          o registro de software produzidos ao longo da pesquisa. Cada entrada
+          traz os metadados disponíveis na fonte e, quando há um PDF, a leitura
+          acontece aqui mesmo no navegador.
+        </p>
+        <p class="hero__note">
+          <strong>Como navegar:</strong> clique na capa ou no título para ler o
+          documento; use <em>Detalhes e resumo</em> para ver metadados e materiais
+          relacionados. Arquivos muito grandes abrem somente após um clique
+          explícito.
+        </p>
+      </div>
+    </header>
+
+    {
+      sections.map((section) => (
+        <section class="publication-section" aria-labelledby={section.id}>
+          <SectionHeading
+            id={section.id}
+            title={section.title}
+            count={section.items.length}
+          />
+          {section.items.length > 0 ? (
+            <ul class="card-grid">
+              {section.items.map((publication) => (
+                <li class="card-grid__item">
+                  <PublicationCard
+                    publication={publication}
+                    eager={firstIds.has(publication.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="empty">Nenhuma publicação nesta seção.</p>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</Base>

@@ -1,0 +1,93 @@
+---
+/**
+ * Metadados de compartilhamento e busca. Todas as URLs passam por asset()
+ * para respeitar o `base: '/publications'`. Nenhum analytics/tracking.
+ *
+ * JSON-LD ScholarlyArticle é emitido SOMENTE quando publications.yml traz
+ * um DOI real (o sentinela TODO nunca vira identificador).
+ */
+import { isTodo } from '../lib/display';
+import { asset } from '../lib/paths';
+import type { Publication } from '../lib/publications';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  publication?: Publication;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  path = '',
+  image = 'site.jpg',
+  publication,
+  ogType = 'website',
+} = Astro.props;
+
+const origin = import.meta.env.SITE;
+const canonical = new URL(asset(path), origin).href;
+const imageUrl = new URL(asset(`og/${image}`), origin).href;
+
+const data = publication?.data;
+const doi = data && !isTodo(data.doi) ? data.doi : null;
+const venue = data && !isTodo(data.venue) ? data.venue : null;
+const authors = data ? data.authors.filter((author) => !isTodo(author)) : [];
+
+const schema = doi && data
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ScholarlyArticle',
+      headline: data.title,
+      description,
+      url: canonical,
+      image: imageUrl,
+      inLanguage: 'pt-BR',
+      datePublished: String(data.year),
+      ...(authors.length > 0
+        ? { author: authors.map((name) => ({ '@type': 'Person', name })) }
+        : {}),
+      ...(venue
+        ? {
+            isPartOf: {
+              '@type': data.type === 'article-journal' ? 'Periodical' : 'CreativeWork',
+              name: venue,
+            },
+          }
+        : {}),
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'DOI',
+        value: doi,
+      },
+      sameAs: `https://doi.org/${doi}`,
+    }
+  : null;
+const jsonLd = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : null;
+---
+
+<title>{title}</title>
+<link rel="canonical" href={canonical} />
+<meta name="description" content={description} />
+
+<meta property="og:site_name" content="Publicações" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={title} />
+
+{jsonLd ? <script type="application/ld+json" set:html={jsonLd}></script> : null}

@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  count: number;
+  note?: string;
+}
+
+const { id, title, count, note } = Astro.props;
+---
+
+<header class="section-heading">
+  <h2 class="section-heading__title" id={id}>
+    {title}
+    <span class="section-heading__count" aria-label={`${count} trabalhos`}>
+      ({count})
+    </span>
+  </h2>
+  {note ? <p class="section-heading__note">{note}</p> : null}
+</header>

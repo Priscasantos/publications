@@ -1,0 +1,407 @@
+#!/usr/bin/env node
+/**
+ * Guarda de integridade bidirecional entre docs/, publications.yml e capas.
+ *
+ * Falha (exit 1) quando:
+ *   - um PDF em docs/articles ou docs/presentations não tem entrada no YAML;
+ *   - uma entrada aponta para um PDF inexistente;
+ *   - há id duplicado ou campo obrigatório vazio;
+ *   - falta uma capa ou o sourceSha256 não corresponde mais ao PDF;
+ *   - o manifesto covers.json está dessincronizado do YAML;
+ *   - as capas somam 1,0 MB ou mais.
+ *
+ * O sentinela TODO(from docs/README.md) é permitido; apenas é contabilizado.
+ */
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import yaml from 'js-yaml';
+
+const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO = path.resolve(SITE, '..');
+const DATA = path.join(SITE, 'src', 'data', 'publications.yml');
+const COVERS = path.join(SITE, 'src', 'assets', 'covers');
+const MANIFEST = path.join(COVERS, 'covers.json');
+
+const TODO = 'TODO(from docs/README.md)';
+const EXPECTED_ENTRIES = 14;
+const EXPECTED_PDFS = 13;
+const MAX_COVER_BYTES = 1_000_000;
+const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
+const TYPES = [
+  'article-journal',
+  'article-conference',
+  'presentation',
+  'software',
+];
+const EXPECTED_BY_TYPE = {
+  'article-journal': 1,
+  'article-conference': 6,
+  presentation: 6,
+  software: 1,
+};
+const STRING_FIELDS = [
+  'id',
+  'type',
+  'venue',
+  'title',
+  'title_pt',
+  'authors_display',
+  'abstract',
+  'doi',
+  'external_url',
+  'license',
+];
+const ARRAY_FIELDS = ['authors', 'keywords'];
+
+const problems = [];
+const notes = [];
+
+function problem(message) {
+  problems.push(message);
+}
+
+function toPosix(file) {
+  return file.split(path.sep).join('/');
+}
+
+function sha256File(file) {
+  return new Promise((resolve, reject) => {
+    const hash = createHash('sha256');
+    createReadStream(file)
+      .on('data', (chunk) => hash.update(chunk))
+      .on('end', () => resolve(hash.digest('hex')))
+      .on('error', reject);
+  });
+}
+
+async function listPdfs() {
+  const found = [];
+  for (const dir of ['docs/articles', 'docs/presentations']) {
+    const absolute = path.join(REPO, dir);
+    const entries = await readdir(absolute, { recursive: true });
+    for (const entry of entries) {
+      if (entry.toLowerCase().endsWith('.pdf')) {
+        found.push(toPosix(`${dir}/${entry}`));
+      }
+    }
+  }
+  return found.sort();
+}
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function countTodo(value) {
+  if (typeof value === 'string') return value === TODO ? 1 : 0;
+  if (Array.isArray(value)) return value.includes(TODO) ? 1 : 0;
+  return 0;
+}
+
+async function main() {
+  const raw = yaml.load(await readFile(DATA, 'utf8'));
+  if (!Array.isArray(raw)) {
+    problem(`${DATA} precisa conter uma lista de publicações.`);
+    throw new Error('YAML inválido');
+  }
+
+  const entries = raw;
+  if (entries.length !== EXPECTED_ENTRIES) {
+    problem(
+      `publications.yml tem ${entries.length} entradas; esperado ${EXPECTED_ENTRIES}`,
+    );
+  }
+
+  const ids = new Map();
+  const byPdf = new Map();
+  const byType = Object.fromEntries(TYPES.map((type) => [type, 0]));
+  const todo = new Map();
+
+  for (const [index, entry] of entries.entries()) {
+    const label = isNonEmptyString(entry?.id) ? entry.id : `#${index + 1}`;
+
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      problem(`entrada ${label}: não é um objeto`);
+      continue;
+    }
+
+    for (const field of STRING_FIELDS) {
+      if (!isNonEmptyString(entry[field])) {
+        problem(`${label}: campo obrigatório vazio: ${field}`);
+      }
+    }
+    for (const field of ARRAY_FIELDS) {
+      const value = entry[field];
+      if (!Array.isArray(value) || value.length === 0) {
+        problem(`${label}: campo obrigatório vazio: ${field}`);
+        continue;
+      }
+      const empty = value.findIndex((item) => !isNonEmptyString(item));
+      if (empty !== -1) {
+        problem(`${label}: ${field}[${empty}] vazio ou inválido`);
+      }
+    }
+
+    if (!Array.isArray(entry.related)) {
+      problem(`${label}: campo obrigatório inválido: related`);
+    } else {
+      const empty = entry.related.findIndex((item) => !isNonEmptyString(item));
+      if (empty !== -1) {
+        problem(`${label}: related[${empty}] vazio ou inválido`);
+      }
+    }
+
+    if (isNonEmptyString(entry.id) && !ID_PATTERN.test(entry.id)) {
+      problem(`${label}: id inválido; use [a-z0-9-]`);
+    }
+    if (isNonEmptyString(entry.id)) {
+      if (ids.has(entry.id)) {
+        problem(`id duplicado: ${entry.id}`);
+      } else {
+        ids.set(entry.id, entry);
+      }
+    }
+
+    if (!TYPES.includes(entry.type)) {
+      problem(`${label}: type inválido: ${String(entry.type)}`);
+    } else {
+      byType[entry.type] += 1;
+    }
+
+    if (!Number.isInteger(entry.year)) {
+      problem(`${label}: year precisa ser inteiro`);
+    }
+
+    if (
+      isNonEmptyString(entry.external_url) &&
+      entry.external_url !== TODO &&
+      !/^https?:\/\/\S+$/.test(entry.external_url)
+    ) {
+      problem(`${label}: external_url inválida: ${entry.external_url}`);
+    }
+
+    for (const field of [
+      'title_pt',
+      'authors',
+      'authors_display',
+      'abstract',
+      'keywords',
+      'doi',
+      'external_url',
+      'license',
+    ]) {
+      const count = countTodo(entry[field]);
+      if (count > 0) todo.set(field, (todo.get(field) ?? 0) + count);
+    }
+
+    if (entry.type === 'software') {
+      if (entry.pdf !== null) {
+        problem(`${label}: registro de software deve ter pdf: null`);
+      }
+    } else if (!isNonEmptyString(entry.pdf)) {
+      problem(`${label}: campo pdf vazio; esperado caminho ou null`);
+    }
+
+    if (isNonEmptyString(entry.pdf)) {
+      if (byPdf.has(entry.pdf)) {
+        problem(
+          `PDF usado por mais de uma entrada: ${entry.pdf} ` +
+            `(${byPdf.get(entry.pdf)} e ${label})`,
+        );
+      } else {
+        byPdf.set(entry.pdf, label);
+      }
+    }
+
+    if (
+      entry.type === 'presentation' &&
+      Array.isArray(entry.related) &&
+      entry.related.length === 0
+    ) {
+      problem(`${label}: apresentação/pôster sem related`);
+    }
+  }
+
+  for (const [field, expected] of Object.entries(EXPECTED_BY_TYPE)) {
+    if (byType[field] !== expected) {
+      problem(
+        `seção ${field}: ${byType[field]} entradas; esperado ${expected}`,
+      );
+    }
+  }
+
+  for (const entry of entries) {
+    if (!entry || !Array.isArray(entry.related)) continue;
+    for (const related of entry.related) {
+      if (!ids.has(related)) {
+        problem(`${entry.id}: related inexistente: ${related}`);
+      }
+    }
+  }
+
+  const diskPdfs = await listPdfs();
+  if (diskPdfs.length !== EXPECTED_PDFS) {
+    problem(`docs/ tem ${diskPdfs.length} PDFs; esperado ${EXPECTED_PDFS}`);
+  }
+  const diskSet = new Set(diskPdfs);
+  for (const pdf of diskPdfs) {
+    if (!byPdf.has(pdf)) problem(`PDF sem entrada no YAML: ${pdf}`);
+  }
+  for (const [pdf, id] of byPdf) {
+    if (!diskSet.has(pdf)) problem(`${id}: PDF inexistente: ${pdf}`);
+  }
+
+  let manifest;
+  try {
+    manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
+  } catch (error) {
+    problem(
+      `covers.json ausente ou inválido: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    manifest = [];
+  }
+  if (!Array.isArray(manifest)) {
+    problem('covers.json precisa conter uma lista.');
+    manifest = [];
+  }
+
+  const coversById = new Map();
+  for (const cover of manifest) {
+    if (!cover || typeof cover !== 'object') {
+      problem('covers.json: registro de capa inválido');
+      continue;
+    }
+    if (!isNonEmptyString(cover.id)) {
+      problem('covers.json: capa sem id');
+      continue;
+    }
+    if (coversById.has(cover.id)) {
+      problem(`covers.json: capa duplicada: ${cover.id}`);
+      continue;
+    }
+    coversById.set(cover.id, cover);
+  }
+
+  let coverTotal = 0;
+  const coverFiles = new Set();
+  for (const entry of entries) {
+    if (!entry || !isNonEmptyString(entry.pdf)) continue;
+
+    const cover = coversById.get(entry.id);
+    const coverPath = path.join(COVERS, `${entry.id}.webp`);
+    coverFiles.add(`${entry.id}.webp`);
+    const pdfExists = diskSet.has(entry.pdf);
+
+    let info;
+    try {
+      info = await stat(coverPath);
+    } catch {
+      problem(`${entry.id}: capa ausente: ${toPosix(coverPath)}`);
+      continue;
+    }
+    coverTotal += info.size;
+
+    if (!cover) {
+      problem(`${entry.id}: capa existe mas não está em covers.json`);
+      continue;
+    }
+    if (cover.sourcePdf !== entry.pdf) {
+      problem(
+        `${entry.id}: covers.json aponta para ${cover.sourcePdf}; YAML aponta para ${entry.pdf}`,
+      );
+    }
+    if (!Number.isInteger(cover.bytes) || cover.bytes < 1) {
+      problem(`${entry.id}: covers.json com bytes inválido`);
+    } else if (pdfExists) {
+      const pdfInfo = await stat(path.join(REPO, entry.pdf));
+      if (pdfInfo.size !== cover.bytes) {
+        problem(
+          `${entry.id}: bytes do PDF mudaram (manifesto ${cover.bytes}, atual ${pdfInfo.size})`,
+        );
+      }
+    }
+    if (!Number.isInteger(cover.pages) || cover.pages < 1) {
+      problem(`${entry.id}: covers.json com pages inválido`);
+    }
+    if (!Number.isInteger(cover.width) || cover.width < 1 || cover.width > 640) {
+      problem(`${entry.id}: largura de capa inválida: ${cover.width}`);
+    }
+    if (!Number.isInteger(cover.height) || cover.height < 1) {
+      problem(`${entry.id}: altura de capa inválida: ${cover.height}`);
+    }
+    if (!/^[a-f0-9]{64}$/.test(String(cover.sourceSha256))) {
+      problem(`${entry.id}: sourceSha256 inválido no covers.json`);
+      continue;
+    }
+
+    if (pdfExists) {
+      const actual = await sha256File(path.join(REPO, entry.pdf));
+      if (actual !== cover.sourceSha256) {
+        problem(
+          `${entry.id}: sourceSha256 não corresponde ao PDF\n` +
+            `      manifesto: ${cover.sourceSha256}\n` +
+            `      atual:     ${actual}`,
+        );
+      }
+    }
+  }
+
+  for (const [id] of coversById) {
+    if (!ids.has(id)) problem(`covers.json: capa sem entrada no YAML: ${id}`);
+  }
+
+  try {
+    const files = await readdir(COVERS);
+    for (const file of files) {
+      if (!file.endsWith('.webp')) continue;
+      if (!coverFiles.has(file)) {
+        problem(`capa sem entrada no YAML: ${file}`);
+      }
+    }
+  } catch {
+    problem(`diretório de capas ausente: ${toPosix(COVERS)}`);
+  }
+
+  if (coverTotal >= MAX_COVER_BYTES) {
+    problem(
+      `capas somam ${coverTotal} bytes; limite ${MAX_COVER_BYTES} (1,0 MB)`,
+    );
+  }
+
+  if (problems.length > 0) {
+    console.error(`check-content: FALHOU (${problems.length} problema(s))`);
+    for (const message of problems) console.error(`  - ${message}`);
+    process.exit(1);
+  }
+
+  const todoSummary = [...todo.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([field, count]) => `${field}=${count}`)
+    .join(', ');
+
+  console.log('check-content: OK');
+  console.log(
+    `  entradas: ${entries.length} ` +
+      TYPES.map((type) => `${type}=${byType[type]}`).join(', '),
+  );
+  console.log(`  PDFs: ${diskPdfs.length}, todos mapeados`);
+  console.log(
+    `  capas: ${coversById.size}, ${coverTotal} bytes ` +
+      `(${(coverTotal / 1024 / 1024).toFixed(2)} MiB), sha256 confere`,
+  );
+  console.log(`  TODO (${TODO}): ${todoSummary || 'nenhum'}`);
+  for (const note of notes) console.log(`  nota: ${note}`);
+}
+
+main().catch((error) => {
+  console.error(
+    `check-content: FALHOU — ${error instanceof Error ? error.message : String(error)}`,
+  );
+  if (problems.length > 0) {
+    for (const message of problems) console.error(`  - ${message}`);
+  }
+  process.exit(1);
+});

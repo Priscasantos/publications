@@ -1,0 +1,29 @@
+{
+  "name": "publications-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-content.mjs && node scripts/build-og.mjs && astro build && node scripts/sync-docs.mjs",
+    "check": "astro check",
+    "check:content": "node scripts/check-content.mjs",
+    "covers": "node scripts/build-covers.mjs",
+    "og": "node scripts/build-og.mjs",
+    "preview": "astro preview",
+    "vendor:pdfjs": "node scripts/vendor-pdfjs.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@axe-core/playwright": "^4.14.1",
+    "astro": "7.4.14",
+    "js-yaml": "4.3.2",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "^1.65.2",
+    "typescript": "5.9.3"
+  }
+}

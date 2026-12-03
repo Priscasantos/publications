@@ -1,0 +1,12 @@
+{
+  "package": "pdfjs-dist",
+  "version": "6.5.438",
+  "flavor": "legacy",
+  "source": "https://github.com/mozilla/pdf.js/releases/download/v6.5.438/pdfjs-6.5.438-legacy-dist.zip",
+  "sha256": "55138aa33b5f1f6f68809895338b947f395f344eb6381d424b2420d6daa6a844",
+  "excluded": [
+    "**/*.map",
+    "web/compressed.tracemonkey-pldi-09.pdf"
+  ],
+  "vendoredAt": "2026-12-03T19:19:52.646Z"
+}

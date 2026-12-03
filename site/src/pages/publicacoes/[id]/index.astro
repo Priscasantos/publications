@@ -1,0 +1,184 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SizeBadge from '../../../components/SizeBadge.astro';
+import { asset } from '../../../lib/paths';
+import {
+  coverFor,
+  detailUrl,
+  getAllPublications,
+  getRelated,
+  readerUrl,
+  tier,
+} from '../../../lib/publications';
+import {
+  isTodo,
+  present,
+  externalHref,
+  typeLabel,
+  UNKNOWN,
+} from '../../../lib/display';
+import type { Publication } from '../../../lib/publications';
+
+export async function getStaticPaths() {
+  const publications = await getAllPublications();
+  return publications.map((publication) => ({
+    params: { id: publication.id },
+    props: { publication },
+  }));
+}
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication } = Astro.props;
+const { data } = publication;
+const related = await getRelated(publication);
+const cover = coverFor(publication.id);
+const documentTier = tier(data.pdf);
+const titlePt = isTodo(data.title_pt) ? null : data.title_pt;
+const authors = isTodo(data.authors_display)
+  ? data.authors.some((author) => !isTodo(author))
+    ? data.authors.filter((author) => !isTodo(author)).join(', ')
+    : UNKNOWN
+  : data.authors_display;
+const keywords = data.keywords.filter((keyword) => !isTodo(keyword));
+const doi = isTodo(data.doi) ? null : data.doi;
+const external = externalHref(data.external_url);
+const hasPdf = data.pdf !== null;
+const ctaHref = hasPdf ? readerUrl(publication.id) : external;
+const ctaLabel = hasPdf ? 'Ler agora' : 'Acessar externamente';
+const description = !isTodo(data.abstract) && data.abstract
+  ? data.abstract
+  : `${data.title} — ${present(data.venue)} (${data.year}).`;
+---
+
+<Base
+  title={`${data.title} — detalhes`}
+  description={description}
+  path={`publicacoes/${publication.id}/`}
+  image={`${publication.id}.jpg`}
+  publication={publication}
+  ogType="article"
+>
+  <article class="page page--detail">
+    <nav class="breadcrumb" aria-label="Navegação">
+      <a href={asset('')}>← Todas as publicações</a>
+    </nav>
+
+    <header class="detail__header">
+      <p class="detail__kind">{typeLabel(data.type)}</p>
+      <h1>{data.title}</h1>
+      {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
+      <div class="detail__badges">
+        <span class="badge badge--kind">{data.year}</span>
+        {cover && documentTier
+          ? <SizeBadge
+              bytes={cover.bytes}
+              tier={documentTier}
+              pages={cover.pages}
+              exact={documentTier === 'B'}
+            />
+          : null}
+      </div>
+    </header>
+
+    <div class="detail__actions">
+      {
+        ctaHref ? (
+          <a
+            class="button"
+            href={ctaHref}
+            {...hasPdf ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
+          >
+            {ctaLabel}
+          </a>
+        ) : (
+          <span class="detail__unavailable">{ctaLabel}: {UNKNOWN}</span>
+        )
+      }
+      {
+        external ? (
+          <a class="button button--secondary" href={external} target="_blank" rel="noopener noreferrer">
+            Site externo ↗
+          </a>
+        ) : null
+      }
+    </div>
+
+    <dl class="detail__meta">
+      <div>
+        <dt>Ano</dt>
+        <dd>{data.year}</dd>
+      </div>
+      <div>
+        <dt>Veículo</dt>
+        <dd>{present(data.venue)}</dd>
+      </div>
+      <div>
+        <dt>Autoria</dt>
+        <dd>{authors}</dd>
+      </div>
+      <div>
+        <dt>DOI</dt>
+        <dd>{present(doi)}</dd>
+      </div>
+      <div>
+        <dt>Link externo</dt>
+        <dd>
+          {external ? (
+            <a href={external} target="_blank" rel="noopener noreferrer">
+              {external}
+            </a>
+          ) : (
+            <span>{UNKNOWN}</span>
+          )}
+        </dd>
+      </div>
+    </dl>
+
+    <section class="detail__section" aria-labelledby="resumo">
+      <h2 id="resumo">Resumo</h2>
+      <p class="detail__abstract">{present(data.abstract)}</p>
+    </section>
+
+    <section class="detail__section" aria-labelledby="palavras-chave">
+      <h2 id="palavras-chave">Palavras-chave</h2>
+      {
+        keywords.length > 0 ? (
+          <ul class="tag-list">
+            {keywords.map((keyword) => (
+              <li class="tag">{keyword}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>{UNKNOWN}</p>
+        )
+      }
+    </section>
+
+    <section class="detail__section" aria-labelledby="relacionados">
+      <h2 id="relacionados">Trabalhos relacionados</h2>
+      {
+        related.length > 0 ? (
+          <ul class="related-list">
+            {related.map((item) => (
+              <li>
+                <a href={detailUrl(item.id)}>{item.data.title}</a>
+                <span class="related-list__meta">
+                  {item.data.year} · {typeLabel(item.data.type)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Nenhum trabalho relacionado registrado na fonte.</p>
+        )
+      }
+    </section>
+
+    <footer class="detail__footer">
+      <a href={asset('')}>← Voltar às publicações</a>
+    </footer>
+  </article>
+</Base>

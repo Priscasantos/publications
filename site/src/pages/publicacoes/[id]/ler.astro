@@ -1,0 +1,115 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TierBNotice from '../../../components/TierBNotice.astro';
+import { asset } from '../../../lib/paths';
+import {
+  coverFor,
+  detailUrl,
+  getAllPublications,
+  pdfUrl,
+  tier,
+} from '../../../lib/publications';
+import type { Publication } from '../../../lib/publications';
+
+export async function getStaticPaths() {
+  const publications = await getAllPublications();
+  return publications
+    .filter((publication) => publication.data.pdf !== null)
+    .map((publication) => ({
+      params: { id: publication.id },
+      props: { publication },
+    }));
+}
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication } = Astro.props;
+const { data } = publication;
+const documentTier = tier(data.pdf);
+const pdf = pdfUrl(data.pdf);
+const cover = coverFor(publication.id);
+
+if (!documentTier || !pdf) {
+  throw new Error(`Leitor sem PDF para "${publication.id}".`);
+}
+
+const back = detailUrl(publication.id);
+const viewerBase = asset('pdfjs/web/viewer.html');
+const viewerSrc =
+  `${viewerBase}?file=${encodeURIComponent(pdf)}` +
+  '#page=1&zoom=page-width&locale=pt-BR';
+const description = `Leitura do PDF: ${data.title}.`;
+---
+
+<Base
+  title={`${data.title} — leitor de PDF`}
+  description={description}
+  path={`publicacoes/${publication.id}/ler/`}
+  image={`${publication.id}.jpg`}
+  ogType="article"
+>
+  <div class="reader">
+    <header class="reader-header">
+      <nav class="toolbar" aria-label="Ações do documento">
+        <a class="button button--secondary" href={back}>Voltar</a>
+        <a class="button" href={pdf} target="_blank" rel="noopener">
+          Abrir em nova aba
+        </a>
+        <a class="button" href={pdf} download>Baixar PDF</a>
+      </nav>
+      <h1 class="reader-title">{data.title}</h1>
+    </header>
+
+    {
+      documentTier === 'A' ? (
+        <>
+          <p id="viewer-status" class="sr-only" role="status" aria-live="polite">
+            Carregando visualizador de PDF…
+          </p>
+          <iframe
+            id="pdf-frame"
+            class="pdf-frame"
+            src={viewerSrc}
+            title={`Visualizador do PDF: ${data.title}`}
+            aria-busy="true"
+            aria-describedby="viewer-status"
+            data-max-page={cover?.pages ?? 1}
+          ></iframe>
+          <noscript>
+            <p class="noscript">
+              O visualizador embutido precisa de JavaScript.
+              <a href={pdf}>Abrir o PDF diretamente</a>.
+            </p>
+          </noscript>
+          <script is:inline>
+            (() => {
+              const frame = document.getElementById('pdf-frame');
+              if (!frame) return;
+              const status = document.getElementById('viewer-status');
+              frame.addEventListener('load', () => {
+                frame.setAttribute('aria-busy', 'false');
+                if (status) status.textContent = 'Visualizador de PDF pronto.';
+              }, { once: true });
+              const fromQuery = new URLSearchParams(location.search).get('page');
+              const fromHash = location.hash.match(/^#?page=(\d+)/)?.[1];
+              const requested = fromQuery ?? fromHash;
+              if (!requested) return;
+              const page = Number.parseInt(requested, 10);
+              const max = Number.parseInt(frame.dataset.maxPage ?? '1', 10);
+              if (!Number.isFinite(page) || page < 1 || page > max || page === 1) {
+                return;
+              }
+              const url = new URL(frame.src, location.href);
+              url.hash = `page=${page}&zoom=page-width&locale=pt-BR`;
+              frame.src = url.toString();
+            })();
+          </script>
+        </>
+      ) : (
+        <TierBNotice publication={publication} />
+      )
+    }
+  </div>
+</Base>

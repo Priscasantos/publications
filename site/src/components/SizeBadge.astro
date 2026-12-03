@@ -1,0 +1,19 @@
+---
+import { formatBytes, formatExactBytes } from '../lib/display';
+
+interface Props {
+  bytes: number;
+  tier: 'A' | 'B';
+  pages?: number;
+  exact?: boolean;
+}
+
+const { bytes, tier, pages, exact = false } = Astro.props;
+const size = exact
+  ? `${formatExactBytes(bytes)} bytes (${formatBytes(bytes)})`
+  : formatBytes(bytes);
+---
+
+<span class:list={['badge', 'badge--size', `badge--tier-${tier}`]}>
+  PDF · {size}{pages ? ` · ${pages} ${pages === 1 ? 'página' : 'páginas'}` : ''}
+</span>

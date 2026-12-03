@@ -1,0 +1,119 @@
+[
+  {
+    "id": "oral-presentation-worcap-dashboard",
+    "sourcePdf": "docs/presentations/OralPresentation_Worcap_Dasboard.pdf",
+    "sourceSha256": "9516fcce4bba58ca32fe987b9cce987089012b4b57623fa00c563e15aa17d3a8",
+    "bytes": 69713842,
+    "pages": 22,
+    "width": 600,
+    "height": 338
+  },
+  {
+    "id": "poster-sbsr-changes-lulc",
+    "sourcePdf": "docs/presentations/Poster_SBSR_Changes_LULC.pdf",
+    "sourceSha256": "1d6e0bee18cbd7563d757d13e6df8c9739464fb113e3296d587df212cd4ce045",
+    "bytes": 2049571,
+    "pages": 1,
+    "width": 600,
+    "height": 800
+  },
+  {
+    "id": "poster-sbsr-crop-estimates",
+    "sourcePdf": "docs/presentations/Poster_SBSR_Crop_Estimates.pdf",
+    "sourceSha256": "8bbfb9386b766ceff1e8289047b8175f785eaa3486f963c208dbaab3bef84e34",
+    "bytes": 914446,
+    "pages": 1,
+    "width": 600,
+    "height": 764
+  },
+  {
+    "id": "poster-sbsr-dissimilarities-lulc",
+    "sourcePdf": "docs/presentations/Poster_SBSR_Dissimilarities_LULC.pdf",
+    "sourceSha256": "b06930bff8f31679ce4cea79ef397948ef46d88ef72539c705bc78b85b1ce6c6",
+    "bytes": 2222137,
+    "pages": 1,
+    "width": 600,
+    "height": 799
+  },
+  {
+    "id": "poster-sbsr-exploiting-lulc",
+    "sourcePdf": "docs/presentations/Poster_SBSR_Exploiting_LULC.pdf",
+    "sourceSha256": "285d18ffe1604051a0ffd84aa72439dd3e398ffa6f7bb1c96ab07c68b506a38b",
+    "bytes": 3121526,
+    "pages": 1,
+    "width": 600,
+    "height": 799
+  },
+  {
+    "id": "poster-sbsr-sentinel2-crop-monitoring",
+    "sourcePdf": "docs/presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf",
+    "sourceSha256": "c8d92c7026fa20b6b7e3b22e16961b2a8b5bbe75f16400bb957c863f3b4f8eec",
+    "bytes": 3516664,
+    "pages": 1,
+    "width": 600,
+    "height": 800
+  },
+  {
+    "id": "remotesensing-17-02324",
+    "sourcePdf": "docs/articles/remotesensing-17-02324.pdf",
+    "sourceSha256": "684e32ae8b8648a7ba68142cc2355a4fae4b49bcc90ffc8d54bdd42671abc454",
+    "bytes": 4682177,
+    "pages": 35,
+    "width": 600,
+    "height": 849
+  },
+  {
+    "id": "sbsr2023-changes-lulc",
+    "sourcePdf": "docs/articles/SBSR2023_Changes_LULC.pdf",
+    "sourceSha256": "cd8917817e35cabf9fa588848426cd363e4d596299ebadfc18b872a34f0d2787",
+    "bytes": 1301504,
+    "pages": 4,
+    "width": 600,
+    "height": 849
+  },
+  {
+    "id": "sbsr2023-crop-estimates",
+    "sourcePdf": "docs/articles/SBSR2023_Crop_Estimates.pdf",
+    "sourceSha256": "fd9d4181ca81fcfddc32abc766f7578893222260972b96d2743c47cb62db2a94",
+    "bytes": 521609,
+    "pages": 4,
+    "width": 600,
+    "height": 777
+  },
+  {
+    "id": "sbsr2023-sentinel2-crop-monitoring",
+    "sourcePdf": "docs/articles/SBSR2023_Sentinel2_CropMonitoring.pdf",
+    "sourceSha256": "e2901f6746df39c180de2ad47078ee5babc0ab61fde661ea93725f64a950b3d3",
+    "bytes": 25542511,
+    "pages": 4,
+    "width": 600,
+    "height": 849
+  },
+  {
+    "id": "sbsr2025-dissimilarities-lulc",
+    "sourcePdf": "docs/articles/SBSR2025_Dissimilarities_LULC.pdf",
+    "sourceSha256": "39fa558170a87ccd37f7856d4fbc2b01fa7c599ed608ae7cf593922799e4975b",
+    "bytes": 11771792,
+    "pages": 4,
+    "width": 600,
+    "height": 849
+  },
+  {
+    "id": "sbsr2025-exploiting-lulc",
+    "sourcePdf": "docs/articles/SBSR2025_Exploiting_LULC.pdf",
+    "sourceSha256": "d6594de1d96daf642ae6f55c0d1b1e6498735f0f6ceca6077ae389cfc8021dbd",
+    "bytes": 10076911,
+    "pages": 4,
+    "width": 600,
+    "height": 849
+  },
+  {
+    "id": "worcap-dashboard",
+    "sourcePdf": "docs/articles/Worcap_Dashboard.pdf",
+    "sourceSha256": "99f129c0859fbab45f869f3495095c441a2aa2960e3c9bb44e3fa642edfacd6a",
+    "bytes": 924867,
+    "pages": 5,
+    "width": 600,
+    "height": 849
+  }
+]

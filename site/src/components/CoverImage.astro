@@ -1,0 +1,33 @@
+---
+import { coverUrl } from '../lib/covers';
+import { coverFor } from '../lib/publications';
+
+interface Props {
+  id: string;
+  alt: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { id, alt, eager = false, class: className = '' } = Astro.props;
+const metadata = coverFor(id);
+const landscape = metadata ? metadata.width > metadata.height : false;
+---
+
+<div
+  class:list={[
+    'cover',
+    landscape ? 'cover--landscape' : 'cover--portrait',
+    className,
+  ]}
+  style={`--cover-fit: ${landscape ? 'contain' : 'cover'}`}
+>
+  <img
+    src={coverUrl(id)}
+    alt={alt}
+    width={metadata?.width}
+    height={metadata?.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</div>

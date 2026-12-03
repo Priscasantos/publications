@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import { asset } from '../lib/paths';
+import type { Publication } from '../lib/publications';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  publication?: Publication;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  path = '',
+  image = 'site.jpg',
+  publication,
+  ogType,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      image={image}
+      publication={publication}
+      ogType={ogType}
+    />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href={asset('')}>Publicações</a>
+        <nav class="site-nav" aria-label="Navegação do site">
+          <a href={asset('')}>Início</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>
+          Publicações científicas, apresentações e registros de software de
+          Priscilla Azevedo dos Santos.
+        </p>
+        <a href={asset('')}>Todas as publicações</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+---
+import CoverImage from './CoverImage.astro';
+import SizeBadge from './SizeBadge.astro';
+import { coverFor, detailUrl, readerUrl, tier } from '../lib/publications';
+import { typeLabel } from '../lib/display';
+import type { Publication } from '../lib/publications';
+
+interface Props {
+  publication: Publication;
+  eager?: boolean;
+}
+
+const { publication, eager = false } = Astro.props;
+const { data } = publication;
+const cover = coverFor(publication.id);
+const documentTier = tier(data.pdf);
+const hasPdf = data.pdf !== null;
+const href = hasPdf ? readerUrl(publication.id) : data.external_url;
+const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
+---
+
+<article class="card">
+  {
+    cover ? (
+      <CoverImage
+        id={publication.id}
+        alt={`Capa de ${data.title}`}
+        eager={eager}
+      />
+    ) : (
+      <div class="cover cover--placeholder" aria-hidden="true">
+        <span>Sem PDF · registro de software</span>
+      </div>
+    )
+  }
+
+  <div class="card__body">
+    <p class="card__kind">{typeLabel(data.type)}</p>
+    <h3 class="card__title">
+      <a
+        class="card__stretch"
+        href={href}
+        {...hasPdf ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
+      >{data.title}</a>
+    </h3>
+    <p class="card__meta">
+      <span class="card__year">{data.year}</span>
+      <span class="card__venue">{data.venue}</span>
+    </p>
+    <div class="card__badges">
+      {cover && documentTier
+        ? <SizeBadge
+            bytes={cover.bytes}
+            tier={documentTier}
+            exact={documentTier === 'B'}
+          />
+        : null}
+      <span class="badge badge--kind">{typeLabel(data.type)}</span>
+    </div>
+    <div class="card__actions">
+      <span class="card__cta" aria-hidden="true">{actionLabel} →</span>
+      <a class="card__detail" href={detailUrl(publication.id)}>
+        Detalhes e resumo
+      </a>
+    </div>
+  </div>
+</article>
