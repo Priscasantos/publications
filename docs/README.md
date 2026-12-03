@@ -1,115 +1,137 @@
-# DOCS: Documentation and Scientific Outreach
+# Registro detalhado das publicações
 
-## 🔭 Repository Overview
+Registro completo — autoria, título em português e inglês, resumo, palavras-chave e links
+de acesso — das publicações listadas na página principal: **[README do repositório](../README.md)**.
 
-This directory contains publications related to the thesis, listed by type, year, and publication title, in ascending order.
+Organizado por tipo de publicação, ano e título, em ordem crescente.
 
-## 📃 Publications in Conference Proceedings
+## Artigos em periódico
 
-1. Original Title: **Avaliação do Uso e Cobertura da Terra no Mato Grosso Entre 1985-2020: Mudanças Associadas a Expansão Agropecuária e Supressão de Áreas Florestais**
-   English Title: **Assessment of Land Use and Land Cover in Mato Grosso Between 1985-2020: Changes Associated with Agricultural Expansion and Forest Area Suppression**
-   - Authors: Priscilla Azevedo dos Santos, Maria Isabel Sobral Escada, Marcos Adami
-   - File name in the structure: [`SBSR2023_Changes_LULC.pdf`](articles/SBSR2023_Changes_LULC.pdf)
-   - Year of publication: 2023
-   - Event: XX Brazilian Remote Sensing Symposium (SBSR) 
-   - [Access online](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.14.23.03/doc/thisInformationItemHomePage.html)
-   - [Download poster](presentations/Poster_SBSR_Changes_LULC.pdf)
-   
-   **Abstract:**
-   Characterizing land use and land cover (LULC) over time series has become a comprehensive way to obtain information not only about the spatial variability of class change and trajectory phenomena, but also about changes in the interval scale in which they occur. Based on this premise, the present work aimed to evaluate land use and land cover in Mato Grosso, particularly in its Northeast Mato-Grossense mesoregion. To this end, Landsat satellite data classified by MapBiomas over a 35-year period (1985–2020) were used to characterize the changes that occurred in the region, also presenting their causes and impacts. The results showed accelerated change in Mato Grosso associated with pressures caused by the expansion of pasture and agriculture classes, resulting in the suppression of native vegetation in the Amazon and Cerrado biomes at different time intervals (1985–2005 and 2005–2020, respectively).
-   
-   **Keywords:** Mato Grosso, LULC, change, impacts, states. 
+### 1. Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil: Challenges and Limitations
 
-2. Original Title: **Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification**
-   - Authors:  Priscilla Azevedo dos Santos, Maria Antônia Falcão de Oliveira, Thales Sehn Korting, Marcos Adami, Ieda Del’Arco Sanches
-   - File name in the structure: [`SBSR2023_Sentinel2_CropMonitoring.pdf`](articles/SBSR2023_Sentinel2_CropMonitoring.pdf)
-   - Year of publication: 2023
-   - Event: XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)  
-   - [Acessar online](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.17.13.21/doc/thisInformationItemHomePage.html)
-   - [Download do poster](presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf)
-   
-   **Abstract:**
-   Geoprocessing and remote sensing play an important role when it comes to monitoring land use and land cover using large volumes of data (Big data). In this context, Satellite Time Series Image (Data Cubes) emerge as an alternative to manage Big data mining and classification. Combining information and describing data using time series analysis methods, like Time-Weighted Dynamic Time Warping (TWDTW), for pattern recognition and classification in diverse areas, becomes possible to observe and understand land use and land cover changes as agricultural expansion and crop monitoring. Thus, this work aims to classify crops dynamics in the western portion of Bahia - Brazil, using machine learning and data cubes. Our results showed consistency and feasibility in mapping agricultural targets on a monthly base, with a reasonable classification accuracy over 70% for the produced maps.
-   
-   **Keywords:** Satellite time series, MSI, crop maps, land use, monitoring.
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Michelle Cristina Araujo Picoli, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Gilberto Ribeiro de Queiroz, Cleverton Tiago Carneiro de Santana, Michel Eustáquio Dantas Chaves
+- **Arquivo:** [`remotesensing-17-02324.pdf`](articles/remotesensing-17-02324.pdf)
+- **Ano:** 2025
+- **Periódico:** Remote Sensing (MDPI), ISSN 2072-4292
+- **DOI:** [10.3390/rs17132324](https://doi.org/10.3390/rs17132324)
 
-3. Original Title: **Rumo a Estimativa Objetivas de Safras Agrícolas**
-   English Title: **Towards Objective Agricultural Crop Estimates**
-   - Authors: Marcos Adami, Patrícia Mauricio Campos, Lucas Barbosa Fernandes, Rafaela dos Santos Souza, Fernado Arthur Santos Lima, Priscilla Azevedo dos Santos, Cleverton Tiago Carneiro de Santana, Candice Mello Romero Santos, Ieda Del'Arco Sanches
-   - File name in the structure: [`SBSR2023_Crop_Estimates.pdf`](articles/SBSR2023_Crop_Estimates.pdf)
-   - Year of publication: 2023
-   - Event: XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)  
-   - [Acessar online](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/04.29.20.52/doc/thisInformationItemHomePage.html)
-   - [Download do poster](presentations/Poster_SBSR_Crop_Estimates.pdf)
-   
-   **Abstract:**
-   Crop estimates should comply with at least three criteria: i) timely, ii) reliability and iii) accountability. In this way, the present work aims at presenting a methodology to estimate soybean crop area in the states of Maranhão, Tocantins, Piaui, and Bahia. First estimates are obtained during the crop season, therefore achieving the criteria of timely. Besides that, all estimates have an uncertainty value attached to them, that meets the reliability criteria. And all estimates are auditable, therefore, meeting the accountability criteria.
-   
-   **Keywords:** - Mapping, soybeans, MATOPIBA, sampling.
+**Resumo:**
+Reliable remote sensing-based Land Use and Land Cover (LULC) information is crucial for assessing Earth's surface activities. Brazil's agricultural dynamics, including year-round cropping, multiple cropping, and regional climate variability, make LULC monitoring a highly challenging task. The country has thirteen remote sensing-based LULC products specifically tailored for this purpose. However, the differences and the results of these products have not yet been synthesized to provide coherent guidance in assessing their spatio-temporal agricultural dynamics and identifying promising approaches and issues that affect LULC analysis. This review represents the first comprehensive assessment of the advantages, challenges, and limitations, highlighting the main issues when dealing with contrasting LULC maps. These challenges include incompatibility, a lack of updates, non-systematic classification ontologies, and insufficient data to monitor Brazilian LULC information. The consequences include impacts on intercropping estimation, diminished representation or misrepresentation of croplands; temporal discontinuity; an insufficient number of classes for subannual cropping evaluation; and reduced compatibility, comparability, and spectral separability. The study provides insights into the use of these products as primary input data for remote sensing-based applications. Moreover, it provides prospects for enhancing existing mapping efforts or developing new national-level initiatives to represent the spatio-temporal variation of Brazilian agriculture.
 
-4. Original Title: **Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes**
-   - Authors: Priscilla Azevedo dos Santos, Marcos Adami
-   - File name in the structure: [`SBSR2025_Dissimilarities_LULC.pdf`](articles/SBSR2025_Dissimilarities_LULC.pdf)
-   - Year of publication: 2025
-   - Event: XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) 
-   - [Acessar online](https://proceedings.science/sbsr-2025/trabalhos/evaluating-dissimilarities-among-available-land-use-and-land-cover-mapping-initi?lang=pt-br)
-   - [Download do poster](presentations/Poster_SBSR_Dissimilarities_LULC.pdf)
-   
-   **Keywords:** - LULC, remote sensing, mapping, disagreement, agriculture.
+**Palavras-chave:** LULC change, cropland, thematic maps, mapping, remote sensing, Brazil.
 
-5. Original Title: **Exploring Agricultural Classes from Available Land Use and Land Cover Maps**
-   - Authors: Priscilla Azevedo dos Santos, Marcos Adami  
-   - File name in the structure: [`SBSR2025_Exploiting_LULC.pdf`](articles/SBSR2025_Exploiting_LULC.pdf)
-   - Year of publication: 2025
-   - Event: XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) 
-   - [Acessar online](https://proceedings.science/sbsr-2025/trabalhos/exploring-agricultural-classes-from-available-land-use-and-land-cover-maps?lang=pt-br)
-   - [Download do poster](presentations/Poster_SBSR_Exploiting_LULC.pdf)
-   
-   **Abstract:**
-   Our goal is to exploit land use and land cover maps obtained from five selected initiatives, analyzing the existence of discrepancies among them and determining whether these differences are attributed to natural changes or to potential errors and inconsistencies in representing mapped agricultural classes. To achieve this goal, we analyzed data from the MapBiomas Brazil Collection, the University of Maryland Global Land Analysis and Discovery laboratory LULC Maps and Soybean Maps, the Copernicus Global Land Cover Service, and the Environmental Systems Research Institute over a 5-year period starting in 2015 (2015-2020). We conducted local change and increment analyses for the agricultural class in specific areas of Mato Grosso and Paraná states in Brazil with distinct landscape characteristics. Our findings indicate a discrepancy among initiatives in their attempts to represent agricultural classes in homogeneous and heterogeneous areas, emphasizing the need for caution when selecting a specific mapping for representing croplands.
-   
-   **Keywords:** - LULC, remote sensing, mapping initiatives, agriculture classes, land change.
+## Artigos em anais de evento
 
-6. Original Title: **Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization**
-   - Authors: Priscilla Azevedo dos Santos, Marcos Adami  
-   - File name in the structure: [`Worcap_Dashboard.pdf`](articles/Worcap_Dashboard.pdf)
-   - Year of publication: 2025
-   - Event: Workshop de Computação Aplicada (WorCap) - 25 anos
-   - [Acessar online](https://zenodo.org/records/17187296)
-   - [Acesso ao dashboard](https://landagri-bdashboard.streamlit.app/)
-   - [Download da apresentação](presentations/OralPresentation_Worcap_Dasboard.pdf)
-   
-   **Abstract:**
-   This article aims to develop an interactive dashboard for qualitative and quantitative analysis of mapping products provided by different land use and land cover (LULC) mapping initiatives, with a primary focus on agricultural information. A modular and scalable methodology was proposed to achieve this goal, based on the development of a robust methodological workflow using the Extract, Transform, and Load (ETL) process, capable of ensuring transparency, reproducibility, flexibility, accessibility, and quality in data presentation. The methodology employs stages of metadata translation, data cleaning, unified processing with data standardization and categorization, generation of auxiliary structures for spatiotemporal statistical analyses, graphical visualization, and quality validation. The results demonstrate the dashboard’s capability to centralize and manage information, providing to users an integrated interface with appropriate visualizations and meaningful analyses tailored to support the decision-making process.
-   
-   **Keywords:** - Land Cover, Land Use, Agriculture, ETL, Multitemporal Analysis.
+### 1. Avaliação do Uso e Cobertura da Terra no Mato Grosso Entre 1985-2020: Mudanças Associadas a Expansão Agropecuária e Supressão de Áreas Florestais
 
-## 📜 Publications in Indexed Journals
+- **Título em inglês:** Assessment of Land Use and Land Cover in Mato Grosso Between 1985-2020: Changes Associated with Agricultural Expansion and Forest Area Suppression
+- **Autoria:** Priscilla Azevedo dos Santos, Maria Isabel Sobral Escada, Marcos Adami
+- **Arquivo:** [`SBSR2023_Changes_LULC.pdf`](articles/SBSR2023_Changes_LULC.pdf)
+- **Pôster:** [`Poster_SBSR_Changes_LULC.pdf`](presentations/Poster_SBSR_Changes_LULC.pdf)
+- **Ano:** 2023
+- **Evento:** XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
+- **Acesso online:** [página do trabalho](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.14.23.03/doc/thisInformationItemHomePage.html)
 
-1. Original Title: **Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil: Challenges and Limitations**
-  - Authors: Priscilla Azevedo dos Santos, Marcos Adami, Michelle Cristina Araujo Picoli, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Gilberto Ribeiro de Queiroz, Cleverton Tiago Carneiro de Santana, Michel Eustáquio Dantas Chaves
-  - File name in the structure: [`remotesensing-17-02324.pdf`](articles/remotesensing-17-02324.pdf)
-  - Year of publication: 2025
-  - Journal: Remote Sensing MDPI (ISSN: 2072-4292)
-  - DOI: [10.3390/rs17132324](https://doi.org/10.3390/rs17132324)
+**Resumo:**
+Characterizing land use and land cover (LULC) over time series has become a comprehensive way to obtain information not only about the spatial variability of class change and trajectory phenomena, but also about changes in the interval scale in which they occur. Based on this premise, the present work aimed to evaluate land use and land cover in Mato Grosso, particularly in its Northeast Mato-Grossense mesoregion. To this end, Landsat satellite data classified by MapBiomas over a 35-year period (1985–2020) were used to characterize the changes that occurred in the region, also presenting their causes and impacts. The results showed accelerated change in Mato Grosso associated with pressures caused by the expansion of pasture and agriculture classes, resulting in the suppression of native vegetation in the Amazon and Cerrado biomes at different time intervals (1985–2005 and 2005–2020, respectively).
 
-    **Abstract:**
-      Reliable remote sensing-based Land Use and Land Cover (LULC) information is crucial for assessing Earth’s surface activities. Brazil’s agricultural dynamics, including year-round cropping, multiple cropping, and regional climate variability, make LULC monitoring a highly challenging task. The country has thirteen remote sensing-based LULC products specifically tailored for this purpose. However, the differences and the results of these products have not yet been synthesized to provide coherent guidance in assessing their spatio-temporal agricultural dynamics and identifying promising approaches and issues that affect LULC analysis. This review represents the first comprehensive assessment of the advantages, challenges, and limitations, highlighting the main issues when dealing with contrasting LULC maps. These challenges include incompatibility, a lack of updates, non-systematic classification ontologies, and insufficient data to monitor Brazilian LULC information. The consequences include impacts on intercropping estimation, diminished representation or misrepresentation of croplands; temporal discontinuity; an insufficient number of classes for subannual cropping evaluation; and reduced compatibility, comparability, and spectral separability. The study provides insights into the use of these products as primary input data for remote sensing-based applications. Moreover, it provides prospects for enhancing existing mapping efforts or developing new national-level initiatives to represent the spatio-temporal variation of Brazilian agriculture.
+**Palavras-chave:** Mato Grosso, LULC, change, impacts, states.
 
-    **Keywords** - LULC change, cropland, thematic maps, mapping, remote sensing, Brazil.
+### 2. Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification
 
-## 📜 Software Registration
+- **Autoria:** Priscilla Azevedo dos Santos, Maria Antônia Falcão de Oliveira, Thales Sehn Korting, Marcos Adami, Ieda Del'Arco Sanches
+- **Arquivo:** [`SBSR2023_Sentinel2_CropMonitoring.pdf`](articles/SBSR2023_Sentinel2_CropMonitoring.pdf)
+- **Pôster:** [`Poster_SBSR_Sentinel2_CropMonitoring.pdf`](presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf)
+- **Ano:** 2023
+- **Evento:** XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
+- **Acesso online:** [página do trabalho](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.17.13.21/doc/thisInformationItemHomePage.html)
 
-1. Original Title: **LANDAGRI-B Dashboard: A Data-Driven Platform for Land Use and Land Cover (LULC) and Agricultural Dynamics Analysis in Brazil Using Multi-Source Data**
-- Authors: Priscilla Azevedo dos Santos, Igor Leite da Silva, Marcos Adami
-- File name in the structure: _não aplicável_.
-- year of publication: 2025
-- Repository: Zenodo
-- DOI: [10.5281/zenodo.17042298](https://doi.org/10.5281/zenodo.17042298)
-- [Acesso ao dashboard](https://landagri-bdashboard.streamlit.app/)
+**Resumo:**
+Geoprocessing and remote sensing play an important role when it comes to monitoring land use and land cover using large volumes of data (Big data). In this context, Satellite Time Series Image (Data Cubes) emerge as an alternative to manage Big data mining and classification. Combining information and describing data using time series analysis methods, like Time-Weighted Dynamic Time Warping (TWDTW), for pattern recognition and classification in diverse areas, becomes possible to observe and understand land use and land cover changes as agricultural expansion and crop monitoring. Thus, this work aims to classify crops dynamics in the western portion of Bahia - Brazil, using machine learning and data cubes. Our results showed consistency and feasibility in mapping agricultural targets on a monthly base, with a reasonable classification accuracy over 70% for the produced maps.
 
-   **Summary:**
-     This stable release marks the production-ready version of the LANDAGRI-B Dashboard, an open-source tool designed for analyzing land use and land cover (LULC) and agriculture initiatives in Brazil. Developed as part of doctoral research at National Institute for Space research (INPE), this dashboard facilitates data-driven insights into agricultural dynamics and monitoring using multisource datasets. The platform integrates open data from thirteen LULC mapping initiatives at various scales of representation (global, continental, national, and regional) from multiple research institutions, with a primary focus on analyzing Brazilian agriculture.
+**Palavras-chave:** Satellite time series, MSI, crop maps, land use, monitoring.
+
+### 3. Rumo a Estimativa Objetivas de Safras Agrícolas
+
+- **Título em inglês:** Towards Objective Agricultural Crop Estimates
+- **Autoria:** Marcos Adami, Patrícia Mauricio Campos, Lucas Barbosa Fernandes, Rafaela dos Santos Souza, Fernado Arthur Santos Lima, Priscilla Azevedo dos Santos, Cleverton Tiago Carneiro de Santana, Candice Mello Romero Santos, Ieda Del'Arco Sanches
+- **Arquivo:** [`SBSR2023_Crop_Estimates.pdf`](articles/SBSR2023_Crop_Estimates.pdf)
+- **Pôster:** [`Poster_SBSR_Crop_Estimates.pdf`](presentations/Poster_SBSR_Crop_Estimates.pdf)
+- **Ano:** 2023
+- **Evento:** XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
+- **Acesso online:** [página do trabalho](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/04.29.20.52/doc/thisInformationItemHomePage.html)
+
+**Resumo:**
+Crop estimates should comply with at least three criteria: i) timely, ii) reliability and iii) accountability. In this way, the present work aims at presenting a methodology to estimate soybean crop area in the states of Maranhão, Tocantins, Piaui, and Bahia. First estimates are obtained during the crop season, therefore achieving the criteria of timely. Besides that, all estimates have an uncertainty value attached to them, that meets the reliability criteria. And all estimates are auditable, therefore, meeting the accountability criteria.
+
+**Palavras-chave:** Mapping, soybeans, MATOPIBA, sampling.
+
+### 4. Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes
+
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami
+- **Arquivo:** [`SBSR2025_Dissimilarities_LULC.pdf`](articles/SBSR2025_Dissimilarities_LULC.pdf)
+- **Pôster:** [`Poster_SBSR_Dissimilarities_LULC.pdf`](presentations/Poster_SBSR_Dissimilarities_LULC.pdf)
+- **Ano:** 2025
+- **Evento:** XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
+- **Acesso online:** [trabalho no SBSR 2025](https://proceedings.science/sbsr-2025/trabalhos/evaluating-dissimilarities-among-available-land-use-and-land-cover-mapping-initi?lang=pt-br)
+
+**Palavras-chave:** LULC, remote sensing, mapping, disagreement, agriculture.
+
+> O registro original não inclui o resumo deste trabalho.
+
+### 5. Exploring Agricultural Classes from Available Land Use and Land Cover Maps
+
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami
+- **Arquivo:** [`SBSR2025_Exploiting_LULC.pdf`](articles/SBSR2025_Exploiting_LULC.pdf)
+- **Pôster:** [`Poster_SBSR_Exploiting_LULC.pdf`](presentations/Poster_SBSR_Exploiting_LULC.pdf)
+- **Ano:** 2025
+- **Evento:** XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
+- **Acesso online:** [trabalho no SBSR 2025](https://proceedings.science/sbsr-2025/trabalhos/exploring-agricultural-classes-from-available-land-use-and-land-cover-maps?lang=pt-br)
+
+**Resumo:**
+Our goal is to exploit land use and land cover maps obtained from five selected initiatives, analyzing the existence of discrepancies among them and determining whether these differences are attributed to natural changes or to potential errors and inconsistencies in representing mapped agricultural classes. To achieve this goal, we analyzed data from the MapBiomas Brazil Collection, the University of Maryland Global Land Analysis and Discovery laboratory LULC Maps and Soybean Maps, the Copernicus Global Land Cover Service, and the Environmental Systems Research Institute over a 5-year period starting in 2015 (2015-2020). We conducted local change and increment analyses for the agricultural class in specific areas of Mato Grosso and Paraná states in Brazil with distinct landscape characteristics. Our findings indicate a discrepancy among initiatives in their attempts to represent agricultural classes in homogeneous and heterogeneous areas, emphasizing the need for caution when selecting a specific mapping for representing croplands.
+
+**Palavras-chave:** LULC, remote sensing, mapping initiatives, agriculture classes, land change.
+
+### 6. Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization
+
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami
+- **Arquivo:** [`Worcap_Dashboard.pdf`](articles/Worcap_Dashboard.pdf)
+- **Apresentação:** [`OralPresentation_Worcap_Dasboard.pdf`](presentations/OralPresentation_Worcap_Dasboard.pdf)
+- **Ano:** 2025
+- **Evento:** Workshop de Computação Aplicada (WorCap) — 25 anos
+- **Acesso online:** [artigo no Zenodo](https://zenodo.org/records/17187296) · [acesso ao dashboard](https://landagri-bdashboard.streamlit.app/)
+
+**Resumo:**
+This article aims to develop an interactive dashboard for qualitative and quantitative analysis of mapping products provided by different land use and land cover (LULC) mapping initiatives, with a primary focus on agricultural information. A modular and scalable methodology was proposed to achieve this goal, based on the development of a robust methodological workflow using the Extract, Transform, and Load (ETL) process, capable of ensuring transparency, reproducibility, flexibility, accessibility, and quality in data presentation. The methodology employs stages of metadata translation, data cleaning, unified processing with data standardization and categorization, generation of auxiliary structures for spatiotemporal statistical analyses, graphical visualization, and quality validation. The results demonstrate the dashboard's capability to centralize and manage information, providing to users an integrated interface with appropriate visualizations and meaningful analyses tailored to support the decision-making process.
+
+**Palavras-chave:** Land Cover, Land Use, Agriculture, ETL, Multitemporal Analysis.
+
+## Apresentações e pôsteres
+
+| Ano | Evento | Título | Arquivo |
+|---|---|---|---|
+| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`OralPresentation_Worcap_Dasboard.pdf`](presentations/OralPresentation_Worcap_Dasboard.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`Poster_SBSR_Changes_LULC.pdf`](presentations/Poster_SBSR_Changes_LULC.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`Poster_SBSR_Sentinel2_CropMonitoring.pdf`](presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`Poster_SBSR_Crop_Estimates.pdf`](presentations/Poster_SBSR_Crop_Estimates.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`Poster_SBSR_Dissimilarities_LULC.pdf`](presentations/Poster_SBSR_Dissimilarities_LULC.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`Poster_SBSR_Exploiting_LULC.pdf`](presentations/Poster_SBSR_Exploiting_LULC.pdf) |
+
+## Registro de software
+
+### 1. LANDAGRI-B Dashboard: A Data-Driven Platform for Land Use and Land Cover (LULC) and Agricultural Dynamics Analysis in Brazil Using Multi-Source Data
+
+- **Autoria:** Priscilla Azevedo dos Santos, Igor Leite da Silva, Marcos Adami
+- **Arquivo:** não aplicável (registro em repositório externo)
+- **Ano:** 2025
+- **Plataforma:** Zenodo
+- **DOI:** [10.5281/zenodo.17042298](https://doi.org/10.5281/zenodo.17042298)
+- **Acesso ao dashboard:** [landagri-bdashboard.streamlit.app](https://landagri-bdashboard.streamlit.app/)
+
+**Resumo:**
+This stable release marks the production-ready version of the LANDAGRI-B Dashboard, an open-source tool designed for analyzing land use and land cover (LULC) and agriculture initiatives in Brazil. Developed as part of doctoral research at National Institute for Space research (INPE), this dashboard facilitates data-driven insights into agricultural dynamics and monitoring using multisource datasets. The platform integrates open data from thirteen LULC mapping initiatives at various scales of representation (global, continental, national, and regional) from multiple research institutions, with a primary focus on analyzing Brazilian agriculture.
+
 ---
 
 © Copyright 2025, Priscilla Azevedo dos Santos. All rights reserved.

@@ -1,63 +1,95 @@
+<img src="docs/images/docs_ilustration.png" alt="Documentação e divulgação científica" width="1000">
+
 # Publicações — Priscilla Azevedo dos Santos
 
-Repositório de **documentos publicados e apresentados** no âmbito da pesquisa de doutorado
-(Documentação e Divulgação Científica), em Sensoriamento Remoto aplicado ao uso e cobertura
-da terra e à agricultura no Brasil.
+Documentação e divulgação científica da pesquisa de doutorado em Sensoriamento Remoto:
+artigos em periódico e em anais de evento, apresentações, pôsteres e registro de software,
+com foco em uso e cobertura da terra e dinâmica agrícola no Brasil.
 
-O objetivo é manter, em um único local público e organizado, os artefatos de divulgação
-científica: artigos completos em anais de eventos, artigo em periódico indexado,
-apresentações orais e pôsteres.
+Autora: **Priscilla Azevedo dos Santos** (`Priscasantos`) — Instituto Nacional de Pesquisas
+Espaciais (INPE).
 
-## Índice de pastas
+## Sumário
 
-| Pasta | Conteúdo | Arquivos |
-|---|---|---|
-| [`docs/articles/`](docs/articles) | Artigos completos em anais de eventos e artigo em periódico indexado | 7 |
-| [`docs/presentations/`](docs/presentations) | Apresentação oral e pôsteres de eventos | 6 |
-| [`docs/README.md`](docs/README.md) | Registro original das publicações (títulos, autores, resumos, links e DOIs) | 1 |
+- [Artigos em periódico](#artigos-em-periódico)
+- [Artigos em anais de evento](#artigos-em-anais-de-evento)
+- [Apresentações e pôsteres](#apresentações-e-pôsteres)
+- [Registro de software](#registro-de-software)
+- [Links de acesso](#links-de-acesso)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Detalhes, resumos e autoria](#detalhes-resumos-e-autoria)
+- [Direitos e licença](#direitos-e-licença)
 
-Total: **13 PDFs** (131 MB) + 1 registro em Markdown.
+## Artigos em periódico
 
-## Documentos por pasta
+| Ano | Evento/Periódico | Título | Arquivo |
+|---|---|---|---|
+| 2025 | Remote Sensing (MDPI) | Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil: Challenges and Limitations | [`remotesensing-17-02324.pdf`](docs/articles/remotesensing-17-02324.pdf) |
 
-### `docs/articles/` — artigos e periódico
+## Artigos em anais de evento
 
-| Arquivo | Tamanho | Páginas | Ano | Veículo |
-|---|---|---|---|---|
-| `SBSR2023_Changes_LULC.pdf` | 1,3 MB | 4 | 2023 | XX SBSR — Anais |
-| `SBSR2023_Sentinel2_CropMonitoring.pdf` | 25 MB | 4 | 2023 | XX SBSR — Anais |
-| `SBSR2023_Crop_Estimates.pdf` | 521 KB | 4 | 2023 | XX SBSR — Anais |
-| `SBSR2025_Dissimilarities_LULC.pdf` | 12 MB | 4 | 2025 | XXI SBSR — Anais |
-| `SBSR2025_Exploiting_LULC.pdf` | 9,7 MB | 4 | 2025 | XXI SBSR — Anais |
-| `Worcap_Dashboard.pdf` | 924 KB | 5 | 2025 | WorCap — Anais |
-| `remotesensing-17-02324.pdf` | 4,5 MB | 35 | 2025 | Remote Sensing (MDPI), DOI 10.3390/rs17132324 |
+| Ano | Evento/Periódico | Título | Arquivo |
+|---|---|---|---|
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Avaliação do Uso e Cobertura da Terra no Mato Grosso Entre 1985-2020: Mudanças Associadas a Expansão Agropecuária e Supressão de Áreas Florestais | [`SBSR2023_Changes_LULC.pdf`](docs/articles/SBSR2023_Changes_LULC.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification | [`SBSR2023_Sentinel2_CropMonitoring.pdf`](docs/articles/SBSR2023_Sentinel2_CropMonitoring.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Rumo a Estimativa Objetivas de Safras Agrícolas | [`SBSR2023_Crop_Estimates.pdf`](docs/articles/SBSR2023_Crop_Estimates.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes | [`SBSR2025_Dissimilarities_LULC.pdf`](docs/articles/SBSR2025_Dissimilarities_LULC.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Exploring Agricultural Classes from Available Land Use and Land Cover Maps | [`SBSR2025_Exploiting_LULC.pdf`](docs/articles/SBSR2025_Exploiting_LULC.pdf) |
+| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization | [`Worcap_Dashboard.pdf`](docs/articles/Worcap_Dashboard.pdf) |
 
-### `docs/presentations/` — apresentação oral e pôsteres
+## Apresentações e pôsteres
 
-| Arquivo | Tamanho | Páginas | Ano | Evento |
-|---|---|---|---|---|
-| `OralPresentation_Worcap_Dasboard.pdf` | 67 MB | 22 | 2025 | WorCap — apresentação oral |
-| `Poster_SBSR_Changes_LULC.pdf` | 2,0 MB | 1 | 2023 | XX SBSR — pôster |
-| `Poster_SBSR_Sentinel2_CropMonitoring.pdf` | 3,4 MB | 1 | 2023 | XX SBSR — pôster |
-| `Poster_SBSR_Crop_Estimates.pdf` | 914 KB | 1 | 2023 | XX SBSR — pôster |
-| `Poster_SBSR_Dissimilarities_LULC.pdf` | 2,2 MB | 1 | 2025 | XXI SBSR — pôster |
-| `Poster_SBSR_Exploiting_LULC.pdf` | 3,0 MB | 1 | 2025 | XXI SBSR — pôster |
+| Ano | Evento/Periódico | Título | Arquivo |
+|---|---|---|---|
+| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`OralPresentation_Worcap_Dasboard.pdf`](docs/presentations/OralPresentation_Worcap_Dasboard.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`Poster_SBSR_Changes_LULC.pdf`](docs/presentations/Poster_SBSR_Changes_LULC.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`Poster_SBSR_Sentinel2_CropMonitoring.pdf`](docs/presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`Poster_SBSR_Crop_Estimates.pdf`](docs/presentations/Poster_SBSR_Crop_Estimates.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`Poster_SBSR_Dissimilarities_LULC.pdf`](docs/presentations/Poster_SBSR_Dissimilarities_LULC.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`Poster_SBSR_Exploiting_LULC.pdf`](docs/presentations/Poster_SBSR_Exploiting_LULC.pdf) |
 
-> A relação completa de títulos, autores, resumos, palavras-chave, links de acesso e DOIs
-> está em [`docs/README.md`](docs/README.md) — registro original das publicações.
+## Registro de software
 
-## Observações
+| Ano | Plataforma | Título | Arquivo |
+|---|---|---|---|
+| 2025 | Zenodo | LANDAGRI-B Dashboard: A Data-Driven Platform for Land Use and Land Cover (LULC) and Agricultural Dynamics Analysis in Brazil Using Multi-Source Data | — (registro em repositório externo, ver [links](#links-de-acesso)) |
 
-- **Nomes de arquivo preservados** exatamente como no repositório de origem, inclusive
-  grafias originais (por exemplo `OralPresentation_Worcap_Dasboard.pdf`, com "Dasboard").
-- `docs/` está organizada **por tipo de documento**; os links internos do registro original
-  foram ajustados para os novos caminhos.
-- Nenhum arquivo foi renomeado, convertido ou recomprimido; o conteúdo binário é idêntico
-  ao da origem (verificação por SHA-256).
-- **Última atualização:** 2026-12-03 (importação inicial do acervo).
-- **Origem:** conteúdo migrado do diretório `DOCS` do repositório privado
-  [`Priscasantos/Thesis_PAS`](https://github.com/Priscasantos/Thesis_PAS).
+## Links de acesso
 
----
+Links externos das publicações, conforme o registro original:
 
-© Priscilla Azevedo dos Santos. Todos os direitos reservados.
+- **Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil** — DOI: [10.3390/rs17132324](https://doi.org/10.3390/rs17132324)
+- **Avaliação do Uso e Cobertura da Terra no Mato Grosso Entre 1985-2020** — [página do trabalho nos anais do SBSR 2023](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.14.23.03/doc/thisInformationItemHomePage.html)
+- **Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification** — [página do trabalho nos anais do SBSR 2023](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.17.13.21/doc/thisInformationItemHomePage.html)
+- **Rumo a Estimativa Objetivas de Safras Agrícolas** — [página do trabalho nos anais do SBSR 2023](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/04.29.20.52/doc/thisInformationItemHomePage.html)
+- **Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives** — [trabalho no SBSR 2025](https://proceedings.science/sbsr-2025/trabalhos/evaluating-dissimilarities-among-available-land-use-and-land-cover-mapping-initi?lang=pt-br)
+- **Exploring Agricultural Classes from Available Land Use and Land Cover Maps** — [trabalho no SBSR 2025](https://proceedings.science/sbsr-2025/trabalhos/exploring-agricultural-classes-from-available-land-use-and-land-cover-maps?lang=pt-br)
+- **Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets** — [artigo no Zenodo](https://zenodo.org/records/17187296)
+- **LANDAGRI-B Dashboard (software)** — DOI: [10.5281/zenodo.17042298](https://doi.org/10.5281/zenodo.17042298) · [acesso ao dashboard](https://landagri-bdashboard.streamlit.app/)
+
+## Estrutura do repositório
+
+```text
+publications/
+├── README.md                  # esta página
+├── .gitignore
+└── docs/
+    ├── README.md              # registro detalhado: autoria, resumos, palavras-chave e links
+    ├── articles/              # 7 PDFs — artigos em periódico e em anais
+    ├── images/                # ilustração usada nesta página
+    └── presentations/         # 6 PDFs — 1 apresentação oral e 5 pôsteres
+```
+
+## Detalhes, resumos e autoria
+
+Os metadados completos de cada publicação — autoria, título em português e em inglês,
+resumo, palavras-chave e links de acesso — estão no registro detalhado:
+[`docs/README.md`](docs/README.md).
+
+## Direitos e licença
+
+© Copyright 2025, Priscilla Azevedo dos Santos. Todos os direitos reservados.
+
+> **Nota (a confirmar):** este repositório não possui hoje um arquivo `LICENSE` nem uma
+> licença de conteúdo declarada além do aviso de copyright acima. Caso se deseje permitir
+> reúso dos textos, uma licença Creative Commons deverá ser escolhida e adicionada.
