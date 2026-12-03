@@ -63,7 +63,7 @@ const spotlightCover = coverFor(spotlight.id);
 const spotlightTier = tier(spotlight.data.pdf);
 const spotlightExcerpt = (() => {
   const clean = spotlight.data.abstract.replace(/\s+/g, ' ').trim();
-  const max = 300;
+  const max = 170;
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max);
   const lastSpace = cut.lastIndexOf(' ');

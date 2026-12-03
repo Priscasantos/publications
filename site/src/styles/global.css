@@ -318,14 +318,27 @@ main#conteudo:focus {
   margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.card--wide {
+/* `.card` (flex, declarado abaixo) tem a mesma especificidade e o venceria
+   por ordem de fonte: o seletor duplo garante o lado a lado no destaque. */
+.card.card--wide {
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+}
+
+/* divisor vertical no leiaute lado a lado */
+.card--wide > .cover {
+  border-bottom: 0;
+  border-right: 1px solid var(--borda);
 }
 
 @media (max-width: 48rem) {
-  .card--wide {
+  .card.card--wide {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card--wide > .cover {
+    border-right: 0;
+    border-bottom: 1px solid var(--borda);
   }
 
   .card--wide .spotlight__cover {
@@ -340,7 +353,7 @@ main#conteudo:focus {
 
 .spotlight__title {
   margin: 0;
-  font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
   overflow-wrap: anywhere;
 }
 
@@ -358,16 +371,22 @@ main#conteudo:focus {
   color: var(--muted);
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
+}
+
+.card__body.spotlight__body {
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
 }
 
 .spotlight__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--borda);
 }
 
@@ -586,6 +605,7 @@ main#conteudo:focus {
   justify-content: center;
   gap: 0.35rem;
   max-width: 100%;
+  min-height: 44px;
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--botao-fundo);
   border-radius: 0.5rem;
