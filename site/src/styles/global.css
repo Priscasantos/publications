@@ -67,6 +67,7 @@ a {
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible,
 iframe:focus-visible {
   outline: 3px solid var(--destaque);
@@ -241,14 +242,28 @@ main#conteudo:focus {
   }
 }
 
-.hero__image {
+.hero--texture {
+  position: relative;
   display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--borda);
   border-radius: 0.75rem;
   background: var(--barra);
+}
+
+.hero__texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
 }
 
 .hero__content p {
@@ -256,15 +271,104 @@ main#conteudo:focus {
   color: var(--muted);
 }
 
-.hero__note {
+.hero__research {
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero__numbers {
+  font-weight: 600;
+}
+
+.hero__actions {
+  margin: 1rem 0 0;
+}
+
+.hero__nav {
+  margin-top: 1rem;
+  max-width: 62ch;
+}
+
+.hero__nav summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0.6rem;
+  margin-left: -0.6rem;
+  border-radius: 0.4rem;
+  color: var(--destaque);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero__nav p {
+  margin: 0.5rem 0 0;
   padding: 0.75rem 1rem;
   border-left: 3px solid var(--destaque);
   border-radius: 0.25rem 0.5rem 0.5rem 0.25rem;
-  background: var(--barra);
+  background: var(--superficie);
 }
 
-.hero__note strong {
-  color: var(--texto);
+/* Destaque --------------------------------------------------------------- */
+
+.spotlight {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.card--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+}
+
+@media (max-width: 48rem) {
+  .card--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card--wide .spotlight__cover {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.spotlight__cover {
+  height: 100%;
+  min-height: 100%;
+}
+
+.spotlight__title {
+  margin: 0;
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+  overflow-wrap: anywhere;
+}
+
+.spotlight__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.spotlight__title a:hover {
+  text-decoration: underline;
+}
+
+.spotlight__excerpt {
+  margin: 0;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borda);
 }
 
 /* Seções e grade --------------------------------------------------------- */
@@ -378,8 +482,8 @@ main#conteudo:focus {
   overflow-wrap: anywhere;
 }
 
-.card__year::after {
-  content: ' ·';
+.card__separator {
+  color: var(--muted);
 }
 
 .card__badges,
@@ -400,10 +504,6 @@ main#conteudo:focus {
   font-size: 0.75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
-}
-
-.badge--kind {
-  text-transform: none;
 }
 
 .badge--tier-a {
@@ -759,6 +859,9 @@ main#conteudo:focus {
   .badge,
   .breadcrumb,
   .detail__actions,
+  .hero__actions,
+  .hero__nav,
+  .spotlight__actions,
   .card__actions,
   .detail__footer,
   .tier-b__actions,

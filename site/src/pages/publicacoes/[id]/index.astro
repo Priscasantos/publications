@@ -71,7 +71,7 @@ const description = !isTodo(data.abstract) && data.abstract
       <h1>{data.title}</h1>
       {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
       <div class="detail__badges">
-        <span class="badge badge--kind">{data.year}</span>
+        <span class="badge">{data.year}</span>
         {cover && documentTier
           ? <SizeBadge
               bytes={cover.bytes}

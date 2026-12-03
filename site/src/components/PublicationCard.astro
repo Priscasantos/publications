@@ -45,6 +45,7 @@ const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
     </h3>
     <p class="card__meta">
       <span class="card__year">{data.year}</span>
+      <span class="card__separator" aria-hidden="true">·</span>
       <span class="card__venue">{data.venue}</span>
     </p>
     <div class="card__badges">
@@ -55,7 +56,6 @@ const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
             exact={documentTier === 'B'}
           />
         : null}
-      <span class="badge badge--kind">{typeLabel(data.type)}</span>
     </div>
     <div class="card__actions">
       <span class="card__cta" aria-hidden="true">{actionLabel} →</span>

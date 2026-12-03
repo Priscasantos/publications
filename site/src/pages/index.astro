@@ -1,13 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import CoverImage from '../components/CoverImage.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import SizeBadge from '../components/SizeBadge.astro';
 import { asset } from '../lib/paths';
 import {
+  coverFor,
+  detailUrl,
+  getAllPublications,
   getConferenceArticles,
   getJournalArticles,
   getPresentations,
   getSoftware,
+  readerUrl,
+  tier,
 } from '../lib/publications';
 
 const sections = [
@@ -37,6 +44,31 @@ const sections = [
 const firstIds = new Set(
   sections.flatMap((section) => section.items).slice(0, 3).map((item) => item.id),
 );
+
+// Números da vitrine derivados do YAML — nunca fixos no código.
+const all = sections.flatMap((section) => section.items);
+const totalWorks = all.length;
+const years = all.map((item) => item.data.year);
+const minYear = Math.min(...years);
+const maxYear = Math.max(...years);
+
+// Destaque único (decisão do dono): o artigo MDPI 2025.
+const spotlight = (await getAllPublications()).find(
+  (item) => item.id === 'remotesensing-17-02324',
+);
+if (!spotlight) {
+  throw new Error('Destaque ausente: "remotesensing-17-02324" não está no YAML.');
+}
+const spotlightCover = coverFor(spotlight.id);
+const spotlightTier = tier(spotlight.data.pdf);
+const spotlightExcerpt = (() => {
+  const clean = spotlight.data.abstract.replace(/\s+/g, ' ').trim();
+  const max = 300;
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max)}…`;
+})();
 ---
 
 <Base
@@ -44,30 +76,89 @@ const firstIds = new Set(
   description="Publicações científicas, apresentações e registros de software de Priscilla Azevedo dos Santos."
 >
   <div class="page page--home">
-    <header class="hero">
+    <header class="hero hero--texture">
       <img
-        class="hero__image"
+        class="hero__texture"
         src={asset('docs/images/docs_ilustration.png')}
-        alt="Faixa ilustrativa do repositório de publicações"
+        alt=""
+        aria-hidden="true"
         width="1000"
         height="250"
+        loading="eager"
+        decoding="async"
       />
       <div class="hero__content">
         <h1>Publicações</h1>
-        <p>
-          Este site reúne artigos, trabalhos em anais, apresentações, pôsteres e
-          o registro de software produzidos ao longo da pesquisa. Cada entrada
-          traz os metadados disponíveis na fonte e, quando há um PDF, a leitura
-          acontece aqui mesmo no navegador.
+        <p class="hero__research" lang="en">
+          Integration of Remote Sensing-Based Land Use and Land Cover
+          Products for Agricultural Mapping and Estimates in Brazil
         </p>
-        <p class="hero__note">
-          <strong>Como navegar:</strong> clique na capa ou no título para ler o
-          documento; use <em>Detalhes e resumo</em> para ver metadados e materiais
-          relacionados. Arquivos muito grandes abrem somente após um clique
-          explícito.
+        <p class="hero__numbers">
+          {totalWorks} trabalhos · {minYear}–{maxYear} · periódico + anais +
+          pôsteres + software
         </p>
+        <p class="hero__actions">
+          <a class="button" href="#destaque">Ver destaque</a>
+        </p>
+        <details class="hero__nav">
+          <summary>Como navegar</summary>
+          <p>
+            Clique na capa ou no título para ler o documento; use
+            <em>Detalhes e resumo</em> para ver metadados e materiais
+            relacionados. Arquivos muito grandes abrem somente após um clique
+            explícito.
+          </p>
+        </details>
       </div>
     </header>
+
+    <section class="spotlight" id="destaque" aria-labelledby="destaque-title">
+      <div class="card card--wide">
+        {
+          spotlightCover ? (
+            <CoverImage
+              id={spotlight.id}
+              alt={`Capa de ${spotlight.data.title}`}
+              eager
+              class="spotlight__cover"
+            />
+          ) : null
+        }
+        <div class="card__body spotlight__body">
+          <p class="card__kind">Destaque · Artigo em periódico</p>
+          <h2 class="spotlight__title" id="destaque-title">
+            <a href={detailUrl(spotlight.id)}>{spotlight.data.title}</a>
+          </h2>
+          <p class="card__meta">
+            <span>{spotlight.data.year}</span>
+            <span class="card__separator" aria-hidden="true">·</span>
+            <span>{spotlight.data.venue}</span>
+          </p>
+          <p class="spotlight__excerpt">{spotlightExcerpt}</p>
+          {
+            spotlightCover && spotlightTier ? (
+              <div class="card__badges">
+                <SizeBadge
+                  bytes={spotlightCover.bytes}
+                  tier={spotlightTier}
+                  pages={spotlightCover.pages}
+                  exact={spotlightTier === 'B'}
+                />
+              </div>
+            ) : null
+          }
+          <div class="spotlight__actions">
+            <a class="button" href={readerUrl(spotlight.id)}>Ler agora</a>
+            <a
+              class="button button--secondary"
+              href={detailUrl(spotlight.id)}
+            >
+              Detalhes e resumo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     {
       sections.map((section) => (
