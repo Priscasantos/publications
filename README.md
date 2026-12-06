@@ -17,6 +17,7 @@ Espaciais (INPE).
 - [Registro de software](#registro-de-software)
 - [Links de acesso](#links-de-acesso)
 - [Estrutura do repositório](#estrutura-do-repositório)
+- [Adicionar uma publicação](#adicionar-uma-publicação)
 - [Detalhes, resumos e autoria](#detalhes-resumos-e-autoria)
 - [Direitos e licença](#direitos-e-licença)
 
@@ -24,29 +25,29 @@ Espaciais (INPE).
 
 | Ano | Evento/Periódico | Título | Arquivo |
 |---|---|---|---|
-| 2025 | Remote Sensing (MDPI) | Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil: Challenges and Limitations | [`remotesensing-17-02324.pdf`](docs/articles/remotesensing-17-02324.pdf) |
+| 2025 | Remote Sensing (MDPI) | Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil: Challenges and Limitations | [`2025-remote-sensing-land-use-and-land-cover-products-for-agricultural-mapping.pdf`](docs/articles/2025/remote-sensing/2025-remote-sensing-land-use-and-land-cover-products-for-agricultural-mapping.pdf) |
 
 ## Artigos em anais de evento
 
 | Ano | Evento/Periódico | Título | Arquivo |
 |---|---|---|---|
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Avaliação do Uso e Cobertura da Terra no Mato Grosso Entre 1985-2020: Mudanças Associadas a Expansão Agropecuária e Supressão de Áreas Florestais | [`SBSR2023_Changes_LULC.pdf`](docs/articles/SBSR2023_Changes_LULC.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification | [`SBSR2023_Sentinel2_CropMonitoring.pdf`](docs/articles/SBSR2023_Sentinel2_CropMonitoring.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Rumo a Estimativa Objetivas de Safras Agrícolas | [`SBSR2023_Crop_Estimates.pdf`](docs/articles/SBSR2023_Crop_Estimates.pdf) |
-| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes | [`SBSR2025_Dissimilarities_LULC.pdf`](docs/articles/SBSR2025_Dissimilarities_LULC.pdf) |
-| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Exploring Agricultural Classes from Available Land Use and Land Cover Maps | [`SBSR2025_Exploiting_LULC.pdf`](docs/articles/SBSR2025_Exploiting_LULC.pdf) |
-| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization | [`Worcap_Dashboard.pdf`](docs/articles/Worcap_Dashboard.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Avaliação do Uso e Cobertura da Terra no Mato Grosso Entre 1985-2020: Mudanças Associadas a Expansão Agropecuária e Supressão de Áreas Florestais | [`2023-sbsr-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso-entre-1985.pdf`](docs/articles/2023/sbsr/2023-sbsr-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso-entre-1985.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification | [`2023-sbsr-sentinel-2-multidimensional-data-cubes-for-crop-monitoring-time.pdf`](docs/articles/2023/sbsr/2023-sbsr-sentinel-2-multidimensional-data-cubes-for-crop-monitoring-time.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Rumo a Estimativa Objetivas de Safras Agrícolas | [`2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf`](docs/articles/2023/sbsr/2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes | [`2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf`](docs/articles/2025/sbsr/2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Exploring Agricultural Classes from Available Land Use and Land Cover Maps | [`2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf`](docs/articles/2025/sbsr/2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf) |
+| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization | [`2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf`](docs/articles/2025/worcap/2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf) |
 
 ## Apresentações e pôsteres
 
 | Ano | Evento/Periódico | Título | Arquivo |
 |---|---|---|---|
-| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`OralPresentation_Worcap_Dasboard.pdf`](docs/presentations/OralPresentation_Worcap_Dasboard.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`Poster_SBSR_Changes_LULC.pdf`](docs/presentations/Poster_SBSR_Changes_LULC.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`Poster_SBSR_Sentinel2_CropMonitoring.pdf`](docs/presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`Poster_SBSR_Crop_Estimates.pdf`](docs/presentations/Poster_SBSR_Crop_Estimates.pdf) |
-| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`Poster_SBSR_Dissimilarities_LULC.pdf`](docs/presentations/Poster_SBSR_Dissimilarities_LULC.pdf) |
-| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`Poster_SBSR_Exploiting_LULC.pdf`](docs/presentations/Poster_SBSR_Exploiting_LULC.pdf) |
+| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf`](docs/presentations/2025/worcap/2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf`](docs/presentations/2023/sbsr/2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf`](docs/presentations/2023/sbsr/2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf`](docs/presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf`](docs/presentations/2025/sbsr/2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf`](docs/presentations/2025/sbsr/2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf) |
 
 ## Registro de software
 
@@ -75,10 +76,26 @@ publications/
 ├── .gitignore
 └── docs/
     ├── README.md              # registro detalhado: autoria, resumos, palavras-chave e links
-    ├── articles/              # 7 PDFs — artigos em periódico e em anais
+    ├── articles/              # artigos em periódico e em anais
     ├── images/                # ilustração usada nesta página
-    └── presentations/         # 6 PDFs — 1 apresentação oral e 5 pôsteres
+    └── presentations/         # apresentações e pôsteres
 ```
+
+## Adicionar uma publicação
+
+Coloque cada PDF em `docs/articles/` ou `docs/presentations/`, mesmo que o nome
+inicial não esteja padronizado. O organizador lê o texto e os metadados do PDF e
+propõe o caminho `docs/<material>/<ano>/<evento>/<ano>-<evento>-<titulo>.pdf`.
+Ele registra SHA-256, nome original, destino e origem dos metadados em
+`site/src/data/pdf-provenance.json`, além de atualizar catálogo, capas e links.
+
+Ao enviar um PDF para `main`, a automação organiza a coleção, gera a capa e abre uma
+pull request com as alterações. Ela também faz uma revisão semanal da coleção. Revise
+o relatório, confirme os metadados inferidos e complete os campos `TODO` do catálogo.
+Se o evento não puder ser identificado no PDF nem no nome, o arquivo vai para
+`unclassified` e a PR sinaliza a revisão necessária. Se também faltar título ou ano
+extraível, ele permanece no local de origem para revisão. Ao mesclar a PR, o GitHub
+Pages valida e publica o catálogo atualizado.
 
 ## Detalhes, resumos e autoria
 
