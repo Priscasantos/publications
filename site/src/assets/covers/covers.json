@@ -1,5 +1,41 @@
 [
   {
+    "id": "banner-geoinfo-2026-articlei",
+    "sourcePdf": "docs/presentations/Banner_Geoinfo_2026_ArticleI.pdf",
+    "sourceSha256": "7f877336d61e33a845191f89c91dec805f677af93aa0a8ef9f84a81443cebc68",
+    "bytes": 5663890,
+    "pages": 1,
+    "width": 600,
+    "height": 800
+  },
+  {
+    "id": "banner-geoinfo-2026-articleii",
+    "sourcePdf": "docs/presentations/Banner_Geoinfo_2026_ArticleII.pdf",
+    "sourceSha256": "e3c742964d82d1d4a0dbcec68bf46041ce3499218dc756d9495293a4332e9c51",
+    "bytes": 8179011,
+    "pages": 1,
+    "width": 600,
+    "height": 800
+  },
+  {
+    "id": "geoinfo-articlei-2026",
+    "sourcePdf": "docs/articles/Geoinfo_ArticleI_2026.pdf",
+    "sourceSha256": "fd253c7448f64f0a13f87554d63bbe2bb810bd311fe4ebbde8daced736a0047e",
+    "bytes": 2265942,
+    "pages": 13,
+    "width": 600,
+    "height": 849
+  },
+  {
+    "id": "geoinfo-articleii-2026",
+    "sourcePdf": "docs/articles/Geoinfo_ArticleII_2026.pdf",
+    "sourceSha256": "bfaa7bbf575f06bb976640f713386f928c288342c204f3288168beb7e56225cb",
+    "bytes": 3599182,
+    "pages": 14,
+    "width": 600,
+    "height": 849
+  },
+  {
     "id": "oral-presentation-worcap-dashboard",
     "sourcePdf": "docs/presentations/OralPresentation_Worcap_Dasboard.pdf",
     "sourceSha256": "9516fcce4bba58ca32fe987b9cce987089012b4b57623fa00c563e15aa17d3a8",

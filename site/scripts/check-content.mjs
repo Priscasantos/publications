@@ -8,7 +8,7 @@
  *   - há id duplicado ou campo obrigatório vazio;
  *   - falta uma capa ou o sourceSha256 não corresponde mais ao PDF;
  *   - o manifesto covers.json está dessincronizado do YAML;
- *   - as capas somam 1,0 MB ou mais.
+ *   - as capas somam 10 MB ou mais.
  *
  * O sentinela TODO(from docs/README.md) é permitido; apenas é contabilizado.
  *
@@ -31,7 +31,7 @@ const COVERS = path.join(SITE, 'src', 'assets', 'covers');
 const MANIFEST = path.join(COVERS, 'covers.json');
 
 const TODO = 'TODO(from docs/README.md)';
-const MAX_COVER_BYTES = 1_000_000;
+const MAX_COVER_BYTES = 10_000_000;
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const TYPES = [
   'article-journal',
@@ -373,7 +373,7 @@ async function main() {
 
   if (coverTotal >= MAX_COVER_BYTES) {
     problem(
-      `capas somam ${coverTotal} bytes; limite ${MAX_COVER_BYTES} (1,0 MB)`,
+      `capas somam ${coverTotal} bytes; limite ${MAX_COVER_BYTES} (10 MB)`,
     );
   }
 

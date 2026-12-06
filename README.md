@@ -17,6 +17,7 @@ Espaciais (INPE).
 - [Registro de software](#registro-de-software)
 - [Links de acesso](#links-de-acesso)
 - [Estrutura do repositório](#estrutura-do-repositório)
+- [Adicionar uma publicação](#adicionar-uma-publicação)
 - [Detalhes, resumos e autoria](#detalhes-resumos-e-autoria)
 - [Direitos e licença](#direitos-e-licença)
 
@@ -75,10 +76,24 @@ publications/
 ├── .gitignore
 └── docs/
     ├── README.md              # registro detalhado: autoria, resumos, palavras-chave e links
-    ├── articles/              # 7 PDFs — artigos em periódico e em anais
+    ├── articles/              # artigos em periódico e em anais
     ├── images/                # ilustração usada nesta página
-    └── presentations/         # 6 PDFs — 1 apresentação oral e 5 pôsteres
+    └── presentations/         # apresentações e pôsteres
 ```
+
+## Adicionar uma publicação
+
+Coloque cada PDF na pasta correspondente ao tipo de material: `docs/articles/` para
+artigos e `docs/presentations/` para apresentações e pôsteres. Para manter coleções
+grandes fáceis de navegar, subpastas por ano e evento são aceitas, por exemplo
+`docs/presentations/2026/Geoinfo/`; o fluxo de ingestão procura PDFs também nas
+subpastas. Use um nome de arquivo descritivo, de preferência com ano e evento.
+
+Ao enviar um PDF para `main`, a automação gera sua capa e abre uma pull request com
+um registro provisório no catálogo do site. Nessa pull request, revise o tipo e o ano
+e complete título, autoria, evento e demais metadados. Ao mesclar a pull request, o
+GitHub Pages valida e publica o catálogo atualizado. O evento fica nos metadados da
+publicação; não é necessário criar uma pasta para cada evento.
 
 ## Detalhes, resumos e autoria
 

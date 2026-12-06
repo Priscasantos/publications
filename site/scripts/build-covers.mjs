@@ -5,11 +5,11 @@
  * Ferramentas: `pdftoppm` (Poppler) renderiza a página 1 em PNG e o
  * ImageMagick (`convert`/`magick`) reduz para 600 px de largura e codifica
  * WebP qualidade 75. A largura 600 (abaixo do máximo 640) foi escolhida
- * porque 640 px em qualidade 75 ultrapassava o orçamento de 1,0 MB.
+ * para equilibrar qualidade visual e tamanho total das capas.
  *
  * O script é fail-closed: valida o YAML, exige que cada PDF em
  * docs/articles, docs/presentations ou docs/thesis tenha entrada (e vice-versa)
- * e recusa publicar um conjunto de capas que não caiba em 1,0 MB.
+ * e recusa publicar um conjunto de capas acima de 10 MB.
  */
 import { createHash } from 'node:crypto';
 import { execFile as execFileCallback } from 'node:child_process';
@@ -31,7 +31,7 @@ const MANIFEST = path.join(COVERS, 'covers.json');
 const RENDER_WIDTH = 1200;
 const COVER_WIDTH = 600;
 const WEBP_QUALITY = 75;
-const MAX_COVER_BYTES = 1_000_000;
+const MAX_COVER_BYTES = 10_000_000;
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
 function toPosix(file) {

@@ -326,3 +326,75 @@
   external_url: "https://landagri-bdashboard.streamlit.app/"
   license: "TODO(from docs/README.md)"
   related: []
+
+- id: geoinfo-articleii-2026
+  type: article-conference
+  year: 2026
+  venue: "TODO(from docs/README.md)"
+  title: "TODO(from docs/README.md)"
+  title_pt: "TODO(from docs/README.md)"
+  authors:
+    - "TODO(from docs/README.md)"
+  authors_display: "TODO(from docs/README.md)"
+  abstract: "TODO(from docs/README.md)"
+  keywords:
+    - "TODO(from docs/README.md)"
+  pdf: docs/articles/Geoinfo_ArticleII_2026.pdf
+  doi: "TODO(from docs/README.md)"
+  external_url: "TODO(from docs/README.md)"
+  license: "TODO(from docs/README.md)"
+  related: []
+
+- id: geoinfo-articlei-2026
+  type: article-conference
+  year: 2026
+  venue: "TODO(from docs/README.md)"
+  title: "TODO(from docs/README.md)"
+  title_pt: "TODO(from docs/README.md)"
+  authors:
+    - "TODO(from docs/README.md)"
+  authors_display: "TODO(from docs/README.md)"
+  abstract: "TODO(from docs/README.md)"
+  keywords:
+    - "TODO(from docs/README.md)"
+  pdf: docs/articles/Geoinfo_ArticleI_2026.pdf
+  doi: "TODO(from docs/README.md)"
+  external_url: "TODO(from docs/README.md)"
+  license: "TODO(from docs/README.md)"
+  related: []
+
+- id: banner-geoinfo-2026-articlei
+  type: presentation
+  year: 2026
+  venue: "TODO(from docs/README.md)"
+  title: "TODO(from docs/README.md)"
+  title_pt: "TODO(from docs/README.md)"
+  authors:
+    - "TODO(from docs/README.md)"
+  authors_display: "TODO(from docs/README.md)"
+  abstract: "TODO(from docs/README.md)"
+  keywords:
+    - "TODO(from docs/README.md)"
+  pdf: docs/presentations/Banner_Geoinfo_2026_ArticleI.pdf
+  doi: "TODO(from docs/README.md)"
+  external_url: "TODO(from docs/README.md)"
+  license: "TODO(from docs/README.md)"
+  related: []
+
+- id: banner-geoinfo-2026-articleii
+  type: presentation
+  year: 2026
+  venue: "TODO(from docs/README.md)"
+  title: "TODO(from docs/README.md)"
+  title_pt: "TODO(from docs/README.md)"
+  authors:
+    - "TODO(from docs/README.md)"
+  authors_display: "TODO(from docs/README.md)"
+  abstract: "TODO(from docs/README.md)"
+  keywords:
+    - "TODO(from docs/README.md)"
+  pdf: docs/presentations/Banner_Geoinfo_2026_ArticleII.pdf
+  doi: "TODO(from docs/README.md)"
+  external_url: "TODO(from docs/README.md)"
+  license: "TODO(from docs/README.md)"
+  related: []

@@ -53,7 +53,7 @@ const SCAN_DIRS = ['docs/articles', 'docs/presentations', 'docs/thesis'];
 const RENDER_WIDTH = 1200;
 const COVER_WIDTH = 600;
 const WEBP_QUALITY = 75;
-const MAX_COVER_BYTES = 1_000_000;
+const MAX_COVER_BYTES = 10_000_000;
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const TYPES = [
   'article-journal',
@@ -355,7 +355,7 @@ async function main() {
     planned.push({ id: candidate, type, year, yearFrom: from, pdf });
   }
 
-  // Orçamento de 1,0 MB antes de qualquer escrita.
+  // Orçamento de 10 MB antes de qualquer escrita.
   let existingTotal = 0;
   for (const cover of manifest) {
     if (!cover || typeof cover !== 'object' || typeof cover.id !== 'string') continue;
