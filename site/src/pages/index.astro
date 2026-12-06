@@ -21,21 +21,25 @@ const sections = [
   {
     id: 'artigos-em-periodico',
     title: 'Artigos em periódico',
+    shortTitle: 'Periódicos',
     items: await getJournalArticles(),
   },
   {
     id: 'artigos-em-anais-de-evento',
     title: 'Artigos em anais de evento',
+    shortTitle: 'Anais',
     items: await getConferenceArticles(),
   },
   {
     id: 'apresentacoes-e-posteres',
     title: 'Apresentações e pôsteres',
+    shortTitle: 'Apresentações',
     items: await getPresentations(),
   },
   {
     id: 'registro-de-software',
     title: 'Registro de software',
+    shortTitle: 'Software',
     items: await getSoftware(),
   },
 ];
@@ -51,6 +55,7 @@ const totalWorks = all.length;
 const years = all.map((item) => item.data.year);
 const minYear = Math.min(...years);
 const maxYear = Math.max(...years);
+const categoryCount = sections.length;
 
 // Destaque único (decisão do dono): o artigo MDPI 2025.
 const spotlight = (await getAllPublications()).find(
@@ -88,31 +93,51 @@ const spotlightExcerpt = (() => {
         decoding="async"
       />
       <div class="hero__content">
-        <h1>Publicações</h1>
-        <p class="hero__research" lang="en">
-          Integration of Remote Sensing-Based Land Use and Land Cover
-          Products for Agricultural Mapping and Estimates in Brazil
+        <p class="hero__eyebrow">Pesquisa · Sensoriamento remoto · INPE</p>
+        <h1>Publicações e pesquisa</h1>
+        <p class="hero__research">
+          Uso e cobertura da terra, mapeamento agrícola e dinâmica da agricultura
+          no Brasil.
         </p>
-        <p class="hero__numbers">
-          {totalWorks} trabalhos · {minYear}–{maxYear} · periódico + anais +
-          pôsteres + software
+        <p class="hero__focus" lang="en">
+          Integration of remote sensing-based land use and land cover products
+          for agricultural mapping and estimates in Brazil.
         </p>
         <p class="hero__actions">
-          <a class="button" href="#destaque">Ver destaque</a>
+          <a class="button" href="#artigos-em-periodico">Explorar publicações</a>
+          <a class="button button--secondary" href="#colecao">Ver coleção</a>
         </p>
-        <details class="hero__nav">
-          <summary>Como navegar</summary>
-          <p>
-            Clique na capa ou no título para ler o documento; use
-            <em>Detalhes e resumo</em> para ver metadados e materiais
-            relacionados. Arquivos muito grandes abrem somente após um clique
-            explícito.
-          </p>
-        </details>
       </div>
+      <aside class="hero__summary" aria-label="Resumo da coleção">
+        <p class="hero__summary-label">Coleção científica</p>
+        <p class="hero__total"><strong>{totalWorks}</strong><span>trabalhos</span></p>
+        <dl class="hero__stats">
+          <div><dt>Período</dt><dd>{minYear}–{maxYear}</dd></div>
+          <div><dt>Categorias</dt><dd>{categoryCount}</dd></div>
+          <div><dt>Instituição</dt><dd>INPE</dd></div>
+        </dl>
+      </aside>
     </header>
 
+    <nav class="collection-nav" id="colecao" aria-label="Explorar por categoria">
+      <p class="collection-nav__label">Explore a coleção</p>
+      <ul>
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>
+              <span>{section.shortTitle}</span>
+              <span class="collection-nav__count">{section.items.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
     <section class="spotlight" id="destaque" aria-labelledby="destaque-title">
+      <div class="spotlight__heading">
+        <p class="section-kicker">Leitura recomendada</p>
+        <h2>Artigo em destaque</h2>
+      </div>
       <div class="card card--wide">
         {
           spotlightCover ? (
@@ -125,7 +150,7 @@ const spotlightExcerpt = (() => {
           ) : null
         }
         <div class="card__body spotlight__body">
-          <p class="card__kind">Destaque · Artigo em periódico</p>
+          <p class="card__kind">Artigo em periódico · {spotlight.data.year}</p>
           <h2 class="spotlight__title" id="destaque-title">
             <a href={detailUrl(spotlight.id)}>{spotlight.data.title}</a>
           </h2>
@@ -162,9 +187,9 @@ const spotlightExcerpt = (() => {
 
     {
       sections.map((section) => (
-        <section class="publication-section" aria-labelledby={section.id}>
+        <section class="publication-section" id={section.id} aria-labelledby={`${section.id}-title`}>
           <SectionHeading
-            id={section.id}
+            id={`${section.id}-title`}
             title={section.title}
             count={section.items.length}
           />

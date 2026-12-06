@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import CoverImage from '../../../components/CoverImage.astro';
 import SizeBadge from '../../../components/SizeBadge.astro';
 import { asset } from '../../../lib/paths';
 import {
@@ -68,22 +69,28 @@ const description = !isTodo(data.abstract) && data.abstract
       <a href={asset('')}>← Todas as publicações</a>
     </nav>
 
-    <header class="detail__header">
-      <p class="detail__kind">{typeLabel(data.type)}</p>
-      <h1>{safeTitle}</h1>
-      {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
-      <div class="detail__badges">
-        <span class="badge">{data.year}</span>
-        {cover && documentTier
-          ? <SizeBadge
-              bytes={cover.bytes}
-              tier={documentTier}
-              pages={cover.pages}
-              exact={documentTier === 'B'}
-            />
-          : null}
-      </div>
-    </header>
+    <div class:list={['detail__hero', !cover && 'detail__hero--text']}>
+      {cover ? (
+        <CoverImage id={publication.id} alt={`Capa de ${safeTitle}`} eager class="detail__cover" />
+      ) : null}
+      <header class="detail__header">
+        <p class="detail__kind">{typeLabel(data.type)}</p>
+        <h1>{safeTitle}</h1>
+        {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
+        <div class="detail__badges">
+          <span class="badge">{data.year}</span>
+          {cover && documentTier
+            ? <SizeBadge
+                bytes={cover.bytes}
+                tier={documentTier}
+                pages={cover.pages}
+                exact={documentTier === 'B'}
+              />
+            : null}
+        </div>
+        <p class="detail__venue">{present(data.venue)}</p>
+      </header>
+    </div>
 
     <div class="detail__actions">
       {
