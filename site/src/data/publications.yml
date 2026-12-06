@@ -33,7 +33,7 @@
     - mapping
     - remote sensing
     - Brazil
-  pdf: docs/articles/remotesensing-17-02324.pdf
+  pdf: docs/articles/2025/remote-sensing/2025-remote-sensing-land-use-and-land-cover-products-for-agricultural-mapping.pdf
   doi: "10.3390/rs17132324"
   external_url: "https://doi.org/10.3390/rs17132324"
   license: "TODO(from docs/README.md)"
@@ -58,7 +58,7 @@
     - change
     - impacts
     - states
-  pdf: docs/articles/SBSR2023_Changes_LULC.pdf
+  pdf: docs/articles/2023/sbsr/2023-sbsr-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso-entre-1985.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.14.23.03/doc/thisInformationItemHomePage.html"
   license: "TODO(from docs/README.md)"
@@ -85,7 +85,7 @@
     - crop maps
     - land use
     - monitoring
-  pdf: docs/articles/SBSR2023_Sentinel2_CropMonitoring.pdf
+  pdf: docs/articles/2023/sbsr/2023-sbsr-sentinel-2-multidimensional-data-cubes-for-crop-monitoring-time.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.17.13.21/doc/thisInformationItemHomePage.html"
   license: "TODO(from docs/README.md)"
@@ -115,7 +115,7 @@
     - soybeans
     - MATOPIBA
     - sampling
-  pdf: docs/articles/SBSR2023_Crop_Estimates.pdf
+  pdf: docs/articles/2023/sbsr/2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/04.29.20.52/doc/thisInformationItemHomePage.html"
   license: "TODO(from docs/README.md)"
@@ -138,7 +138,7 @@
     - mapping
     - disagreement
     - agriculture
-  pdf: docs/articles/SBSR2025_Dissimilarities_LULC.pdf
+  pdf: docs/articles/2025/sbsr/2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "https://proceedings.science/sbsr-2025/trabalhos/evaluating-dissimilarities-among-available-land-use-and-land-cover-mapping-initi?lang=pt-br"
   license: "TODO(from docs/README.md)"
@@ -162,7 +162,7 @@
     - mapping initiatives
     - agriculture classes
     - land change
-  pdf: docs/articles/SBSR2025_Exploiting_LULC.pdf
+  pdf: docs/articles/2025/sbsr/2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "https://proceedings.science/sbsr-2025/trabalhos/exploring-agricultural-classes-from-available-land-use-and-land-cover-maps?lang=pt-br"
   license: "TODO(from docs/README.md)"
@@ -186,7 +186,7 @@
     - Agriculture
     - ETL
     - Multitemporal Analysis
-  pdf: docs/articles/Worcap_Dashboard.pdf
+  pdf: docs/articles/2025/worcap/2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "https://zenodo.org/records/17187296"
   license: "TODO(from docs/README.md)"
@@ -204,7 +204,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/OralPresentation_Worcap_Dasboard.pdf
+  pdf: docs/presentations/2025/worcap/2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -223,7 +223,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Poster_SBSR_Changes_LULC.pdf
+  pdf: docs/presentations/2023/sbsr/2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -242,7 +242,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf
+  pdf: docs/presentations/2023/sbsr/2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -261,7 +261,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Poster_SBSR_Crop_Estimates.pdf
+  pdf: docs/presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -280,7 +280,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Poster_SBSR_Dissimilarities_LULC.pdf
+  pdf: docs/presentations/2025/sbsr/2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -299,7 +299,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Poster_SBSR_Exploiting_LULC.pdf
+  pdf: docs/presentations/2025/sbsr/2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -339,7 +339,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/articles/Geoinfo_ArticleII_2026.pdf
+  pdf: docs/articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -357,7 +357,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/articles/Geoinfo_ArticleI_2026.pdf
+  pdf: docs/articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -375,7 +375,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Banner_Geoinfo_2026_ArticleI.pdf
+  pdf: docs/presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
@@ -393,7 +393,7 @@
   abstract: "TODO(from docs/README.md)"
   keywords:
     - "TODO(from docs/README.md)"
-  pdf: docs/presentations/Banner_Geoinfo_2026_ArticleII.pdf
+  pdf: docs/presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"

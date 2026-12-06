@@ -3,14 +3,15 @@
 Registro completo — autoria, título em português e inglês, resumo, palavras-chave e links
 de acesso — das publicações listadas na página principal: **[README do repositório](../README.md)**.
 
-Organizado por tipo de publicação, ano e título, em ordem crescente.
+Arquivos armazenados por tipo de material, ano e evento; o catálogo do site mantém
+os metadados bibliográficos e a relação entre artigos e apresentações.
 
 ## Artigos em periódico
 
 ### 1. Land Use and Land Cover Products for Agricultural Mapping Applications in Brazil: Challenges and Limitations
 
 - **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Michelle Cristina Araujo Picoli, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Gilberto Ribeiro de Queiroz, Cleverton Tiago Carneiro de Santana, Michel Eustáquio Dantas Chaves
-- **Arquivo:** [`remotesensing-17-02324.pdf`](articles/remotesensing-17-02324.pdf)
+- **Arquivo:** [`2025-remote-sensing-land-use-and-land-cover-products-for-agricultural-mapping.pdf`](articles/2025/remote-sensing/2025-remote-sensing-land-use-and-land-cover-products-for-agricultural-mapping.pdf)
 - **Ano:** 2025
 - **Periódico:** Remote Sensing (MDPI), ISSN 2072-4292
 - **DOI:** [10.3390/rs17132324](https://doi.org/10.3390/rs17132324)
@@ -26,8 +27,8 @@ Reliable remote sensing-based Land Use and Land Cover (LULC) information is cruc
 
 - **Título em inglês:** Assessment of Land Use and Land Cover in Mato Grosso Between 1985-2020: Changes Associated with Agricultural Expansion and Forest Area Suppression
 - **Autoria:** Priscilla Azevedo dos Santos, Maria Isabel Sobral Escada, Marcos Adami
-- **Arquivo:** [`SBSR2023_Changes_LULC.pdf`](articles/SBSR2023_Changes_LULC.pdf)
-- **Pôster:** [`Poster_SBSR_Changes_LULC.pdf`](presentations/Poster_SBSR_Changes_LULC.pdf)
+- **Arquivo:** [`2023-sbsr-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso-entre-1985.pdf`](articles/2023/sbsr/2023-sbsr-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso-entre-1985.pdf)
+- **Pôster:** [`2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf`](presentations/2023/sbsr/2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf)
 - **Ano:** 2023
 - **Evento:** XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
 - **Acesso online:** [página do trabalho](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.14.23.03/doc/thisInformationItemHomePage.html)
@@ -40,8 +41,8 @@ Characterizing land use and land cover (LULC) over time series has become a comp
 ### 2. Sentinel-2 Multidimensional Data Cubes For Crop Monitoring Time Series Classification
 
 - **Autoria:** Priscilla Azevedo dos Santos, Maria Antônia Falcão de Oliveira, Thales Sehn Korting, Marcos Adami, Ieda Del'Arco Sanches
-- **Arquivo:** [`SBSR2023_Sentinel2_CropMonitoring.pdf`](articles/SBSR2023_Sentinel2_CropMonitoring.pdf)
-- **Pôster:** [`Poster_SBSR_Sentinel2_CropMonitoring.pdf`](presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf)
+- **Arquivo:** [`2023-sbsr-sentinel-2-multidimensional-data-cubes-for-crop-monitoring-time.pdf`](articles/2023/sbsr/2023-sbsr-sentinel-2-multidimensional-data-cubes-for-crop-monitoring-time.pdf)
+- **Pôster:** [`2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf`](presentations/2023/sbsr/2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf)
 - **Ano:** 2023
 - **Evento:** XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
 - **Acesso online:** [página do trabalho](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/05.17.13.21/doc/thisInformationItemHomePage.html)
@@ -55,8 +56,8 @@ Geoprocessing and remote sensing play an important role when it comes to monitor
 
 - **Título em inglês:** Towards Objective Agricultural Crop Estimates
 - **Autoria:** Marcos Adami, Patrícia Mauricio Campos, Lucas Barbosa Fernandes, Rafaela dos Santos Souza, Fernado Arthur Santos Lima, Priscilla Azevedo dos Santos, Cleverton Tiago Carneiro de Santana, Candice Mello Romero Santos, Ieda Del'Arco Sanches
-- **Arquivo:** [`SBSR2023_Crop_Estimates.pdf`](articles/SBSR2023_Crop_Estimates.pdf)
-- **Pôster:** [`Poster_SBSR_Crop_Estimates.pdf`](presentations/Poster_SBSR_Crop_Estimates.pdf)
+- **Arquivo:** [`2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf`](articles/2023/sbsr/2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf)
+- **Pôster:** [`2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf`](presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf)
 - **Ano:** 2023
 - **Evento:** XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
 - **Acesso online:** [página do trabalho](http://marte2.sid.inpe.br/col/sid.inpe.br/marte2/2023/04.29.20.52/doc/thisInformationItemHomePage.html)
@@ -69,8 +70,8 @@ Crop estimates should comply with at least three criteria: i) timely, ii) reliab
 ### 4. Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes
 
 - **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami
-- **Arquivo:** [`SBSR2025_Dissimilarities_LULC.pdf`](articles/SBSR2025_Dissimilarities_LULC.pdf)
-- **Pôster:** [`Poster_SBSR_Dissimilarities_LULC.pdf`](presentations/Poster_SBSR_Dissimilarities_LULC.pdf)
+- **Arquivo:** [`2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf`](articles/2025/sbsr/2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf)
+- **Pôster:** [`2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf`](presentations/2025/sbsr/2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf)
 - **Ano:** 2025
 - **Evento:** XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
 - **Acesso online:** [trabalho no SBSR 2025](https://proceedings.science/sbsr-2025/trabalhos/evaluating-dissimilarities-among-available-land-use-and-land-cover-mapping-initi?lang=pt-br)
@@ -82,8 +83,8 @@ Crop estimates should comply with at least three criteria: i) timely, ii) reliab
 ### 5. Exploring Agricultural Classes from Available Land Use and Land Cover Maps
 
 - **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami
-- **Arquivo:** [`SBSR2025_Exploiting_LULC.pdf`](articles/SBSR2025_Exploiting_LULC.pdf)
-- **Pôster:** [`Poster_SBSR_Exploiting_LULC.pdf`](presentations/Poster_SBSR_Exploiting_LULC.pdf)
+- **Arquivo:** [`2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf`](articles/2025/sbsr/2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf)
+- **Pôster:** [`2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf`](presentations/2025/sbsr/2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf)
 - **Ano:** 2025
 - **Evento:** XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR)
 - **Acesso online:** [trabalho no SBSR 2025](https://proceedings.science/sbsr-2025/trabalhos/exploring-agricultural-classes-from-available-land-use-and-land-cover-maps?lang=pt-br)
@@ -96,8 +97,8 @@ Our goal is to exploit land use and land cover maps obtained from five selected 
 ### 6. Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization
 
 - **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami
-- **Arquivo:** [`Worcap_Dashboard.pdf`](articles/Worcap_Dashboard.pdf)
-- **Apresentação:** [`OralPresentation_Worcap_Dasboard.pdf`](presentations/OralPresentation_Worcap_Dasboard.pdf)
+- **Arquivo:** [`2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf`](articles/2025/worcap/2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf)
+- **Apresentação:** [`2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf`](presentations/2025/worcap/2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf)
 - **Ano:** 2025
 - **Evento:** Workshop de Computação Aplicada (WorCap) — 25 anos
 - **Acesso online:** [artigo no Zenodo](https://zenodo.org/records/17187296) · [acesso ao dashboard](https://landagri-bdashboard.streamlit.app/)
@@ -111,12 +112,12 @@ This article aims to develop an interactive dashboard for qualitative and quanti
 
 | Ano | Evento | Título | Arquivo |
 |---|---|---|---|
-| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`OralPresentation_Worcap_Dasboard.pdf`](presentations/OralPresentation_Worcap_Dasboard.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`Poster_SBSR_Changes_LULC.pdf`](presentations/Poster_SBSR_Changes_LULC.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`Poster_SBSR_Sentinel2_CropMonitoring.pdf`](presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf) |
-| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`Poster_SBSR_Crop_Estimates.pdf`](presentations/Poster_SBSR_Crop_Estimates.pdf) |
-| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`Poster_SBSR_Dissimilarities_LULC.pdf`](presentations/Poster_SBSR_Dissimilarities_LULC.pdf) |
-| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`Poster_SBSR_Exploiting_LULC.pdf`](presentations/Poster_SBSR_Exploiting_LULC.pdf) |
+| 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf`](presentations/2025/worcap/2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf`](presentations/2023/sbsr/2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf`](presentations/2023/sbsr/2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf) |
+| 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf`](presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf`](presentations/2025/sbsr/2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf) |
+| 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf`](presentations/2025/sbsr/2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf) |
 
 ## Registro de software
 

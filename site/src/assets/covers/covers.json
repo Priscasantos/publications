@@ -1,7 +1,7 @@
 [
   {
     "id": "banner-geoinfo-2026-articlei",
-    "sourcePdf": "docs/presentations/Banner_Geoinfo_2026_ArticleI.pdf",
+    "sourcePdf": "docs/presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf",
     "sourceSha256": "7f877336d61e33a845191f89c91dec805f677af93aa0a8ef9f84a81443cebc68",
     "bytes": 5663890,
     "pages": 1,
@@ -10,7 +10,7 @@
   },
   {
     "id": "banner-geoinfo-2026-articleii",
-    "sourcePdf": "docs/presentations/Banner_Geoinfo_2026_ArticleII.pdf",
+    "sourcePdf": "docs/presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf",
     "sourceSha256": "e3c742964d82d1d4a0dbcec68bf46041ce3499218dc756d9495293a4332e9c51",
     "bytes": 8179011,
     "pages": 1,
@@ -19,7 +19,7 @@
   },
   {
     "id": "geoinfo-articlei-2026",
-    "sourcePdf": "docs/articles/Geoinfo_ArticleI_2026.pdf",
+    "sourcePdf": "docs/articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf",
     "sourceSha256": "fd253c7448f64f0a13f87554d63bbe2bb810bd311fe4ebbde8daced736a0047e",
     "bytes": 2265942,
     "pages": 13,
@@ -28,7 +28,7 @@
   },
   {
     "id": "geoinfo-articleii-2026",
-    "sourcePdf": "docs/articles/Geoinfo_ArticleII_2026.pdf",
+    "sourcePdf": "docs/articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf",
     "sourceSha256": "bfaa7bbf575f06bb976640f713386f928c288342c204f3288168beb7e56225cb",
     "bytes": 3599182,
     "pages": 14,
@@ -37,7 +37,7 @@
   },
   {
     "id": "oral-presentation-worcap-dashboard",
-    "sourcePdf": "docs/presentations/OralPresentation_Worcap_Dasboard.pdf",
+    "sourcePdf": "docs/presentations/2025/worcap/2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf",
     "sourceSha256": "9516fcce4bba58ca32fe987b9cce987089012b4b57623fa00c563e15aa17d3a8",
     "bytes": 69713842,
     "pages": 22,
@@ -46,7 +46,7 @@
   },
   {
     "id": "poster-sbsr-changes-lulc",
-    "sourcePdf": "docs/presentations/Poster_SBSR_Changes_LULC.pdf",
+    "sourcePdf": "docs/presentations/2023/sbsr/2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf",
     "sourceSha256": "1d6e0bee18cbd7563d757d13e6df8c9739464fb113e3296d587df212cd4ce045",
     "bytes": 2049571,
     "pages": 1,
@@ -55,7 +55,7 @@
   },
   {
     "id": "poster-sbsr-crop-estimates",
-    "sourcePdf": "docs/presentations/Poster_SBSR_Crop_Estimates.pdf",
+    "sourcePdf": "docs/presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf",
     "sourceSha256": "8bbfb9386b766ceff1e8289047b8175f785eaa3486f963c208dbaab3bef84e34",
     "bytes": 914446,
     "pages": 1,
@@ -64,7 +64,7 @@
   },
   {
     "id": "poster-sbsr-dissimilarities-lulc",
-    "sourcePdf": "docs/presentations/Poster_SBSR_Dissimilarities_LULC.pdf",
+    "sourcePdf": "docs/presentations/2025/sbsr/2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf",
     "sourceSha256": "b06930bff8f31679ce4cea79ef397948ef46d88ef72539c705bc78b85b1ce6c6",
     "bytes": 2222137,
     "pages": 1,
@@ -73,7 +73,7 @@
   },
   {
     "id": "poster-sbsr-exploiting-lulc",
-    "sourcePdf": "docs/presentations/Poster_SBSR_Exploiting_LULC.pdf",
+    "sourcePdf": "docs/presentations/2025/sbsr/2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf",
     "sourceSha256": "285d18ffe1604051a0ffd84aa72439dd3e398ffa6f7bb1c96ab07c68b506a38b",
     "bytes": 3121526,
     "pages": 1,
@@ -82,7 +82,7 @@
   },
   {
     "id": "poster-sbsr-sentinel2-crop-monitoring",
-    "sourcePdf": "docs/presentations/Poster_SBSR_Sentinel2_CropMonitoring.pdf",
+    "sourcePdf": "docs/presentations/2023/sbsr/2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf",
     "sourceSha256": "c8d92c7026fa20b6b7e3b22e16961b2a8b5bbe75f16400bb957c863f3b4f8eec",
     "bytes": 3516664,
     "pages": 1,
@@ -91,7 +91,7 @@
   },
   {
     "id": "remotesensing-17-02324",
-    "sourcePdf": "docs/articles/remotesensing-17-02324.pdf",
+    "sourcePdf": "docs/articles/2025/remote-sensing/2025-remote-sensing-land-use-and-land-cover-products-for-agricultural-mapping.pdf",
     "sourceSha256": "684e32ae8b8648a7ba68142cc2355a4fae4b49bcc90ffc8d54bdd42671abc454",
     "bytes": 4682177,
     "pages": 35,
@@ -100,7 +100,7 @@
   },
   {
     "id": "sbsr2023-changes-lulc",
-    "sourcePdf": "docs/articles/SBSR2023_Changes_LULC.pdf",
+    "sourcePdf": "docs/articles/2023/sbsr/2023-sbsr-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso-entre-1985.pdf",
     "sourceSha256": "cd8917817e35cabf9fa588848426cd363e4d596299ebadfc18b872a34f0d2787",
     "bytes": 1301504,
     "pages": 4,
@@ -109,7 +109,7 @@
   },
   {
     "id": "sbsr2023-crop-estimates",
-    "sourcePdf": "docs/articles/SBSR2023_Crop_Estimates.pdf",
+    "sourcePdf": "docs/articles/2023/sbsr/2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf",
     "sourceSha256": "fd9d4181ca81fcfddc32abc766f7578893222260972b96d2743c47cb62db2a94",
     "bytes": 521609,
     "pages": 4,
@@ -118,7 +118,7 @@
   },
   {
     "id": "sbsr2023-sentinel2-crop-monitoring",
-    "sourcePdf": "docs/articles/SBSR2023_Sentinel2_CropMonitoring.pdf",
+    "sourcePdf": "docs/articles/2023/sbsr/2023-sbsr-sentinel-2-multidimensional-data-cubes-for-crop-monitoring-time.pdf",
     "sourceSha256": "e2901f6746df39c180de2ad47078ee5babc0ab61fde661ea93725f64a950b3d3",
     "bytes": 25542511,
     "pages": 4,
@@ -127,7 +127,7 @@
   },
   {
     "id": "sbsr2025-dissimilarities-lulc",
-    "sourcePdf": "docs/articles/SBSR2025_Dissimilarities_LULC.pdf",
+    "sourcePdf": "docs/articles/2025/sbsr/2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf",
     "sourceSha256": "39fa558170a87ccd37f7856d4fbc2b01fa7c599ed608ae7cf593922799e4975b",
     "bytes": 11771792,
     "pages": 4,
@@ -136,7 +136,7 @@
   },
   {
     "id": "sbsr2025-exploiting-lulc",
-    "sourcePdf": "docs/articles/SBSR2025_Exploiting_LULC.pdf",
+    "sourcePdf": "docs/articles/2025/sbsr/2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf",
     "sourceSha256": "d6594de1d96daf642ae6f55c0d1b1e6498735f0f6ceca6077ae389cfc8021dbd",
     "bytes": 10076911,
     "pages": 4,
@@ -145,7 +145,7 @@
   },
   {
     "id": "worcap-dashboard",
-    "sourcePdf": "docs/articles/Worcap_Dashboard.pdf",
+    "sourcePdf": "docs/articles/2025/worcap/2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf",
     "sourceSha256": "99f129c0859fbab45f869f3495095c441a2aa2960e3c9bb44e3fa642edfacd6a",
     "bytes": 924867,
     "pages": 5,

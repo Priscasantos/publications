@@ -1,14 +1,14 @@
-name: Auto-ingest PDF
-# A dona só empurra o PDF em docs/articles|presentations|thesis. Este workflow
-# gera capa WebP + stub YAML (TODO, sem metadados inventados) e abre a PR
-# para ela preencher título/resumo/etc. Main nunca quebra: o stub mantém
-# `npm run check:content` verde. Usa `gh` (pré-instalado) em vez de action
-# de terceiros — sem pin para depreciar.
+name: Organize and ingest PDFs
+# Padroniza PDFs após envio e faz uma revisão semanal da coleção. Cada mudança
+# fica em uma PR para revisão antes de chegar ao Pages.
 on:
   push:
     branches: [main]
     paths:
       - 'docs/**/*.pdf'
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
 permissions:
   contents: write
   pull-requests: write
@@ -31,6 +31,15 @@ jobs:
       - name: Install render tools (pdftoppm + ImageMagick)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils imagemagick
       - run: npm ci
+      - id: organize
+        run: |
+          set +e
+          node scripts/organize-pdfs.mjs --all > /tmp/organize.log 2>&1
+          code=$?
+          cat /tmp/organize.log
+          if [ $code -eq 2 ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ $code -ne 0 ]; then exit $code; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - id: ingest
         run: |
           set +e
@@ -40,28 +49,45 @@ jobs:
           if [ $code -eq 2 ]; then echo "ingested=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ $code -ne 0 ]; then exit $code; fi
           echo "ingested=true" >> "$GITHUB_OUTPUT"
-      - name: Prove main stays green
-        if: steps.ingest.outputs.ingested == 'true'
+      - id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate catalog and PDF paths
+        if: steps.changes.outputs.changed == 'true'
         run: npm run check:content
-      - name: Open ingest PR
-        if: steps.ingest.outputs.ingested == 'true'
+      - name: Open organization PR
+        if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          COUNT=$(grep -c '^INGESTED ' /tmp/ingest.log)
-          FIRST=$(grep '^INGESTED ' /tmp/ingest.log | head -1 | cut -d' ' -f2)
-          if [ "$COUNT" -eq 1 ]; then
-            TITLE="chore(content): ingest $FIRST"
+          COUNT=$(grep -c '^INGESTED ' /tmp/ingest.log || true)
+          if [ "$COUNT" -gt 0 ]; then
+            TITLE="chore(content): organize and ingest $COUNT PDF(s)"
           else
-            TITLE="chore(content): ingest $COUNT new PDFs"
+            TITLE="chore(content): organize PDF library"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="chore/ingest-$(date +%Y%m%d-%H%M%S)"
           git checkout -b "$BRANCH"
-          git add src/data/publications.yml src/assets/covers/
-          git status --short
-          git commit -m "$TITLE" -m "Capas WebP + stubs YAML com TODO. A dona preenche os metadados."
+          git -C .. add -A docs/ README.md site/src/data/publications.yml site/src/data/pdf-provenance.json site/src/assets/covers/
+          git -C .. status --short
+          git -C .. commit -m "$TITLE" -m "Organiza PDFs por material/ano/evento, registra proveniência e atualiza o catálogo."
           git push -u origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file /tmp/ingest-body.md
+          {
+            echo "## Organização automática de PDFs"
+            echo
+            echo 'O organizador leu os PDFs, atualizou caminhos referenciados e registrou SHA-256 e proveniência em `site/src/data/pdf-provenance.json`.'
+            echo
+            cat /tmp/organize.log
+            if [ -s /tmp/ingest-body.md ]; then
+              echo
+              cat /tmp/ingest-body.md
+            fi
+          } > /tmp/pdf-organization-body.md
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file /tmp/pdf-organization-body.md

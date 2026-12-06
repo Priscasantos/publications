@@ -29,6 +29,7 @@ const REPO = path.resolve(SITE, '..');
 const DATA = path.join(SITE, 'src', 'data', 'publications.yml');
 const COVERS = path.join(SITE, 'src', 'assets', 'covers');
 const MANIFEST = path.join(COVERS, 'covers.json');
+const PROVENANCE = path.join(SITE, 'src', 'data', 'pdf-provenance.json');
 
 const TODO = 'TODO(from docs/README.md)';
 const MAX_COVER_BYTES = 10_000_000;
@@ -290,6 +291,11 @@ async function main() {
     }
     coversById.set(cover.id, cover);
   }
+  const coverByPdf = new Map(
+    manifest
+      .filter((cover) => cover && typeof cover === 'object')
+      .map((cover) => [cover.sourcePdf, cover]),
+  );
 
   let coverTotal = 0;
   const coverFiles = new Set();
@@ -377,6 +383,54 @@ async function main() {
     );
   }
 
+  let provenance;
+  try {
+    provenance = JSON.parse(await readFile(PROVENANCE, 'utf8'));
+  } catch (error) {
+    problem(
+      `pdf-provenance.json ausente ou inválido: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    provenance = [];
+  }
+  if (!Array.isArray(provenance)) {
+    problem('pdf-provenance.json precisa conter uma lista.');
+    provenance = [];
+  }
+  const provenanceHashes = new Set();
+  for (const record of provenance) {
+    if (!record || typeof record !== 'object') {
+      problem('pdf-provenance.json contém registro inválido.');
+      continue;
+    }
+    if (!/^[a-f0-9]{64}$/.test(String(record.sha256))) {
+      problem('pdf-provenance.json contém sha256 inválido.');
+      continue;
+    }
+    if (provenanceHashes.has(record.sha256)) {
+      problem(`pdf-provenance.json contém sha256 duplicado: ${record.sha256}`);
+    }
+    provenanceHashes.add(record.sha256);
+    if (typeof record.originalPath !== 'string' || !record.originalPath.startsWith('docs/')) {
+      problem(`proveniência ${record.sha256}: originalPath inválido.`);
+    }
+    if (record.status === 'organized') {
+      if (typeof record.destinationPath !== 'string' || !diskSet.has(record.destinationPath)) {
+        problem(`proveniência ${record.sha256}: destino não existe em docs/.`);
+        continue;
+      }
+      const cover = coverByPdf.get(record.destinationPath);
+      if (!cover || cover.sourceSha256 !== record.sha256) {
+        problem(`proveniência ${record.sha256}: hash não confere com covers.json.`);
+      }
+    } else if (record.status === 'needs-review') {
+      if (typeof record.reason !== 'string' || !record.reason) {
+        problem(`proveniência ${record.sha256}: registro de revisão sem motivo.`);
+      }
+    } else {
+      problem(`proveniência ${record.sha256}: status desconhecido (${record.status}).`);
+    }
+  }
+
   if (problems.length > 0) {
     console.error(`check-content: FALHOU (${problems.length} problema(s))`);
     for (const message of problems) console.error(`  - ${message}`);
@@ -394,6 +448,7 @@ async function main() {
       TYPES.map((type) => `${type}=${byType[type]}`).join(', '),
   );
   console.log(`  PDFs: ${diskPdfs.length}, todos mapeados`);
+  console.log(`  proveniência: ${provenance.length} registro(s) válido(s)`);
   console.log(
     `  capas: ${coversById.size}, ${coverTotal} bytes ` +
       `(${(coverTotal / 1024 / 1024).toFixed(2)} MiB), sha256 confere`,

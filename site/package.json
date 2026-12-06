@@ -12,6 +12,7 @@
     "check": "astro check",
     "check:content": "node scripts/check-content.mjs",
     "covers": "node scripts/build-covers.mjs",
+    "organize": "node scripts/organize-pdfs.mjs --all",
     "ingest": "node scripts/auto-ingest.mjs",
     "og": "node scripts/build-og.mjs",
     "preview": "astro preview",
