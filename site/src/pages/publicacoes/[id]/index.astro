@@ -12,10 +12,12 @@ import {
 import {
   isTodo,
   present,
+  typeMessageKey,
   typeLabel,
   UNKNOWN,
 } from '../../../lib/display';
 import type { Publication } from '../../../lib/publications';
+import { t } from '../../../i18n';
 
 export async function getStaticPaths() {
   const publications = await getAllPublications();
@@ -35,11 +37,16 @@ const related = await getRelated(publication);
 const cover = coverFor(publication.id);
 const coverImage = data.cover_image ? asset(data.cover_image) : undefined;
 const titlePt = isTodo(data.title_pt) ? null : data.title_pt;
+const titleMissing = isTodo(data.title);
+const venueMissing = isTodo(data.venue);
+const doiMissing = isTodo(data.doi);
 const authors = isTodo(data.authors_display)
   ? data.authors.some((author) => !isTodo(author))
     ? data.authors.filter((author) => !isTodo(author)).join(', ')
     : UNKNOWN
   : data.authors_display;
+const authorsMissing = isTodo(data.authors_display)
+  && !data.authors.some((author) => !isTodo(author));
 const keywords = data.keywords.filter((keyword) => !isTodo(keyword));
 const doi = isTodo(data.doi) ? null : data.doi;
 // Título seguro: stubs do auto-ingest têm title TODO e nunca expõem o sentinela.
@@ -47,10 +54,13 @@ const safeTitle = present(data.title);
 const description = !isTodo(data.abstract) && data.abstract
   ? data.abstract
   : `${safeTitle} — ${present(data.venue)} (${data.year}).`;
+const pageTitle = t('seo.detailTitle', 'pt-BR', { title: safeTitle });
 ---
 
 <Base
-  title={`${safeTitle} — detalhes`}
+  title={pageTitle}
+  titleKey="seo.detailTitle"
+  titleParam={safeTitle}
   description={description}
   path={`publicacoes/${publication.id}/`}
   image={`${publication.id}.jpg`}
@@ -58,8 +68,8 @@ const description = !isTodo(data.abstract) && data.abstract
   ogType="article"
 >
   <article class="page page--detail">
-    <nav class="breadcrumb" aria-label="Navegação">
-      <a href={asset('')}>← Todas as publicações</a>
+    <nav class="breadcrumb" aria-label={t('detail.navigation')} data-i18n-attr-aria-label="detail.navigation">
+      <a href={asset('')} data-i18n="common.backToCatalog">{t('common.backToCatalog')}</a>
     </nav>
 
     <div class:list={['detail__hero', !cover && !coverImage && 'detail__hero--text']}>
@@ -67,6 +77,8 @@ const description = !isTodo(data.abstract) && data.abstract
         <CoverImage
           id={publication.id}
           alt={`Capa de ${safeTitle}`}
+          altKey="common.coverAlt"
+          altParam={safeTitle}
           eager
           class="detail__cover"
           src={coverImage}
@@ -75,43 +87,47 @@ const description = !isTodo(data.abstract) && data.abstract
         />
       ) : null}
       <header class="detail__header">
-        <p class="detail__kind">{typeLabel(data.type)}</p>
-        <h1>{safeTitle}</h1>
-        {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
+        <p class="detail__kind" data-i18n={typeMessageKey(data.type)}>{typeLabel(data.type)}</p>
+        <h1>{titleMissing ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : safeTitle}</h1>
+        {titlePt ? <p class="detail__title-pt" lang="pt-BR">{titlePt}</p> : null}
         <div class="detail__badges">
           <span class="badge">{data.year}</span>
         </div>
-        <p class="detail__venue">{present(data.venue)}</p>
+        <p class="detail__venue">
+          {venueMissing ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : present(data.venue)}
+        </p>
         <PublicationActions publication={publication} class="detail__actions" showSource />
       </header>
     </div>
 
     <dl class="detail__meta">
       <div>
-        <dt>Ano</dt>
+        <dt data-i18n="common.year">{t('common.year')}</dt>
         <dd>{data.year}</dd>
       </div>
       <div>
-        <dt>Veículo</dt>
-        <dd>{present(data.venue)}</dd>
+        <dt data-i18n="common.venue">{t('common.venue')}</dt>
+        <dd>{venueMissing ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : present(data.venue)}</dd>
       </div>
       <div>
-        <dt>Autoria</dt>
-        <dd>{authors}</dd>
+        <dt data-i18n="common.authors">{t('common.authors')}</dt>
+        <dd>{authorsMissing ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : authors}</dd>
       </div>
       <div>
-        <dt>DOI</dt>
-        <dd>{present(doi)}</dd>
+        <dt data-i18n="common.doi">{t('common.doi')}</dt>
+        <dd>{doiMissing ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : present(doi)}</dd>
       </div>
     </dl>
 
     <section class="detail__section" aria-labelledby="resumo">
-      <h2 id="resumo">Resumo</h2>
-      <p class="detail__abstract">{present(data.abstract)}</p>
+      <h2 id="resumo" data-i18n="common.abstract">{t('common.abstract')}</h2>
+      <p class="detail__abstract">
+        {!data.abstract || isTodo(data.abstract) ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : present(data.abstract)}
+      </p>
     </section>
 
     <section class="detail__section" aria-labelledby="palavras-chave">
-      <h2 id="palavras-chave">Palavras-chave</h2>
+      <h2 id="palavras-chave" data-i18n="common.keywords">{t('common.keywords')}</h2>
       {
         keywords.length > 0 ? (
           <ul class="tag-list">
@@ -120,33 +136,35 @@ const description = !isTodo(data.abstract) && data.abstract
             ))}
           </ul>
         ) : (
-          <p>{UNKNOWN}</p>
+          <p data-i18n="common.unknown">{UNKNOWN}</p>
         )
       }
     </section>
 
     <section class="detail__section" aria-labelledby="relacionados">
-      <h2 id="relacionados">Trabalhos relacionados</h2>
+      <h2 id="relacionados" data-i18n="common.related">{t('common.related')}</h2>
       {
         related.length > 0 ? (
           <ul class="related-list">
             {related.map((item) => (
               <li>
-                <a href={detailUrl(item.id)}>{present(item.data.title)}</a>
+                <a href={detailUrl(item.id)}>
+                  {isTodo(item.data.title) ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : present(item.data.title)}
+                </a>
                 <span class="related-list__meta">
-                  {item.data.year} · {typeLabel(item.data.type)}
+                  {item.data.year} · <span data-i18n={typeMessageKey(item.data.type)}>{typeLabel(item.data.type)}</span>
                 </span>
               </li>
             ))}
           </ul>
         ) : (
-          <p>Nenhum trabalho relacionado registrado na fonte.</p>
+          <p data-i18n="common.noRelated">{t('common.noRelated')}</p>
         )
       }
     </section>
 
     <footer class="detail__footer">
-      <a href={asset('')}>← Voltar às publicações</a>
+      <a href={asset('')} data-i18n="common.backToPublications">{t('common.backToPublications')}</a>
     </footer>
   </article>
 </Base>

@@ -1,6 +1,7 @@
 ---
 import { externalHref, present } from '../lib/display';
 import { pdfUrl, readerUrl, tier, type Publication } from '../lib/publications';
+import { t } from '../i18n';
 
 interface Props {
   publication: Publication;
@@ -23,10 +24,25 @@ const title = present(data.title);
 {(pdf || external || (isDashboardSoftware && doi)) && (
   <div class:list={['publication-actions', className]}>
     {canPreview && (
-      <a class="button button--secondary" href={readerUrl(id)} lang="en" aria-label={`Preview — ${title}`}>Preview</a>
+      <a
+        class="button button--secondary"
+        href={readerUrl(id)}
+        aria-label={t('action.previewLabel', 'pt-BR', { title })}
+        data-i18n="action.preview"
+        data-i18n-attr-aria-label="action.previewLabel"
+        data-i18n-param-title={title}
+      >{t('action.preview')}</a>
     )}
     {pdf && (
-      <a class="button" href={pdf} download aria-label={`Baixar PDF — ${title}`}>Baixar PDF</a>
+      <a
+        class="button"
+        href={pdf}
+        download
+        aria-label={t('action.downloadPdfLabel', 'pt-BR', { title })}
+        data-i18n="action.downloadPdf"
+        data-i18n-attr-aria-label="action.downloadPdfLabel"
+        data-i18n-param-title={title}
+      >{t('action.downloadPdf')}</a>
     )}
     {isDashboardSoftware && doi && (
       <a class="button button--secondary" href={doi} target="_blank" rel="noopener noreferrer">
@@ -35,12 +51,12 @@ const title = present(data.title);
     )}
     {isDashboardSoftware && external && (
       <a class="button" href={external} target="_blank" rel="noopener noreferrer">
-        Abrir dashboard ↗
+        <span data-i18n="action.openDashboard">{t('action.openDashboard')}</span>
       </a>
     )}
     {!isDashboardSoftware && external && (!pdf || showSource) && (
       <a class="button button--secondary" href={external} target="_blank" rel="noopener noreferrer">
-        Site externo ↗
+        <span data-i18n="action.externalSite">{t('action.externalSite')}</span>
       </a>
     )}
   </div>

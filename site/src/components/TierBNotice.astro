@@ -3,6 +3,8 @@ import CoverImage from './CoverImage.astro';
 import { coverFor, pdfUrl } from '../lib/publications';
 import { present } from '../lib/display';
 import type { Publication } from '../lib/publications';
+import { t } from '../i18n';
+import { isTodo } from '../lib/display';
 
 interface Props {
   publication: Publication;
@@ -21,18 +23,21 @@ if (!cover || !pdf) {
   <CoverImage
     id={publication.id}
     alt={`Capa de ${present(publication.data.title)}`}
+    altKey="common.coverAlt"
+    altParam={present(publication.data.title)}
     eager
     class="tier-b__cover"
   />
 
   <div class="tier-b__body">
-    <h2 class="tier-b__title">{present(publication.data.title)}</h2>
+    <h2 class="tier-b__title">
+      {isTodo(publication.data.title) ? <span data-i18n="common.unknown">{t('common.unknown')}</span> : present(publication.data.title)}
+    </h2>
     <p class="tier-b__hint">
-      O PDF não é carregado automaticamente. Baixe o documento quando quiser
-      consultá-lo.
+      <span data-i18n="tierB.hint">{t('tierB.hint')}</span>
     </p>
     <div class="tier-b__actions">
-      <a class="button" href={pdf} download>Baixar PDF</a>
+      <a class="button" href={pdf} download data-i18n="action.downloadPdf">{t('action.downloadPdf')}</a>
     </div>
   </div>
 </div>

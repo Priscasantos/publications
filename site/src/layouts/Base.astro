@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import { asset } from '../lib/paths';
 import type { Publication } from '../lib/publications';
+import type { MessageKey } from '../i18n';
+import { t } from '../i18n';
 
 interface Props {
   title: string;
@@ -11,6 +13,10 @@ interface Props {
   image?: string;
   publication?: Publication;
   ogType?: 'website' | 'article';
+  titleKey?: MessageKey;
+  titleParam?: string;
+  descriptionKey?: MessageKey;
+  descriptionParam?: string;
 }
 
 const {
@@ -20,6 +26,10 @@ const {
   image = 'site.jpg',
   publication,
   ogType,
+  titleKey,
+  titleParam,
+  descriptionKey,
+  descriptionParam,
 } = Astro.props;
 ---
 
@@ -35,18 +45,27 @@ const {
       image={image}
       publication={publication}
       ogType={ogType}
+      titleKey={titleKey}
+      titleParam={titleParam}
+      descriptionKey={descriptionKey}
+      descriptionParam={descriptionParam}
     />
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+    <a class="skip-link" href="#conteudo" data-i18n="common.skip">{t('common.skip')}</a>
 
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-header__brand" href={asset('')}>Publicações</a>
-        <nav class="site-nav" aria-label="Navegação do site">
-          <a href={asset('')}>Início</a>
+        <a class="site-header__brand" href={asset('')} data-i18n="common.siteName">{t('common.siteName')}</a>
+        <nav class="site-nav" aria-label={t('nav.label')} data-i18n-attr-aria-label="nav.label">
+          <a href={asset('')} data-i18n="common.home">{t('common.home')}</a>
         </nav>
+        <div class="language-switcher" role="group" aria-label={t('language.label')} data-i18n-attr-aria-label="language.label">
+          <button type="button" data-locale-choice="pt-BR" aria-pressed="true">PT</button>
+          <button type="button" data-locale-choice="en-US" aria-pressed="false">EN</button>
+          <button type="button" data-locale-choice="es-ES" aria-pressed="false">ES</button>
+        </div>
       </div>
     </header>
 
@@ -57,18 +76,23 @@ const {
     <footer class="site-footer">
       <div class="site-footer__inner">
         <p>
-          © Copyright 2025, Priscilla Azevedo dos Santos. Todos os direitos reservados.
+          <span data-i18n="footer.copyright">{t('footer.copyright')}</span>
           <br />
-          Este repositório é licenciado sob a licença{' '}
+          <span data-i18n="footer.licenseLead">{t('footer.licenseLead')}</span>{' '}
           <a
             class="site-footer__license"
             href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
             target="_blank"
             rel="noopener noreferrer"
-          >Creative Commons “Attribution-NonCommercial-ShareAlike 4.0 International”</a>.
+          data-i18n="footer.licenseName"
+          >{t('footer.licenseName')}</a>.
         </p>
-        <a href={asset('')}>Voltar ao início</a>
+        <a href={asset('')} data-i18n="nav.backToHome">{t('nav.backToHome')}</a>
       </div>
     </footer>
   </body>
 </html>
+
+<script>
+  import '../i18n/client';
+</script>

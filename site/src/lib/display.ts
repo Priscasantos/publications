@@ -1,4 +1,5 @@
 import type { PublicationType } from './publications';
+import { t, type MessageKey } from '../i18n';
 
 /** Deve permanecer idêntico ao sentinela definido em src/content.config.ts. */
 const TODO = 'TODO(from docs/README.md)';
@@ -25,15 +26,19 @@ export function externalHref(value: string | null | undefined): string | null {
   return /^https?:\/\/\S+$/.test(value) ? value : null;
 }
 
-export function typeLabel(type: PublicationType): string {
+export function typeMessageKey(type: PublicationType): MessageKey {
   switch (type) {
     case 'article-journal':
-      return 'Artigo em periódico';
+      return 'publicationType.journal';
     case 'article-conference':
-      return 'Artigo em anais de evento';
+      return 'publicationType.conference';
     case 'presentation':
-      return 'Apresentação/pôster';
+      return 'publicationType.presentation';
     case 'software':
-      return 'Registro de software';
+      return 'publicationType.software';
   }
+}
+
+export function typeLabel(type: PublicationType): string {
+  return t(typeMessageKey(type));
 }

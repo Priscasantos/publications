@@ -5,6 +5,8 @@ import PublicationActions from '../components/PublicationActions.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { asset } from '../lib/paths';
+import { t, type MessageKey } from '../i18n';
+import type { Publication } from '../lib/publications';
 import {
   coverFor,
   detailUrl,
@@ -14,30 +16,36 @@ import {
   getPresentations,
   getSoftware,
 } from '../lib/publications';
+import { typeMessageKey } from '../lib/display';
 
-const sections = [
+const sections: {
+  id: string;
+  titleKey: MessageKey;
+  shortTitleKey: MessageKey;
+  items: Publication[];
+}[] = [
   {
     id: 'artigos-em-periodico',
-    title: 'Artigos em periódico',
-    shortTitle: 'Periódicos',
+    titleKey: 'home.section.journal',
+    shortTitleKey: 'home.section.journalShort',
     items: await getJournalArticles(),
   },
   {
     id: 'artigos-em-anais-de-evento',
-    title: 'Artigos em anais de evento',
-    shortTitle: 'Anais',
+    titleKey: 'home.section.conference',
+    shortTitleKey: 'home.section.conferenceShort',
     items: await getConferenceArticles(),
   },
   {
     id: 'apresentacoes-e-posteres',
-    title: 'Apresentações e pôsteres',
-    shortTitle: 'Apresentações',
+    titleKey: 'home.section.presentation',
+    shortTitleKey: 'home.section.presentationShort',
     items: await getPresentations(),
   },
   {
     id: 'registro-de-software',
-    title: 'Registro de software',
-    shortTitle: 'Software',
+    titleKey: 'home.section.software',
+    shortTitleKey: 'home.section.softwareShort',
     items: await getSoftware(),
   },
 ];
@@ -76,6 +84,8 @@ const spotlightExcerpt = (() => {
 <Base
   title="Publicações"
   description="Publicações científicas, apresentações e registros de software de Priscilla Azevedo dos Santos."
+  titleKey="seo.homeTitle"
+  descriptionKey="seo.homeDescription"
 >
   <div class="page page--home">
     <header class="hero hero--texture">
@@ -90,49 +100,60 @@ const spotlightExcerpt = (() => {
         decoding="async"
       />
       <div class="hero__content">
-        <p class="hero__eyebrow">Pesquisa * Geoprocessamento * Sensoriamento Remoto * Agricultura * Uso e Cobertura da Terra</p>
-        <h1>Publications and Research</h1>
+        <p class="hero__eyebrow" data-i18n="home.eyebrow">{t('home.eyebrow')}</p>
+        <h1 data-i18n="home.title">{t('home.title')}</h1>
         <p class="hero__research">
-          Autora: Dra. Priscilla Azevedo dos Santos
+          <span data-i18n="home.author">{t('home.author')}</span>
           <br />
-          Contato: priscilla.santos@inpe.br
+          <span data-i18n="home.contact">{t('home.contact')}</span>
         </p>
         <p class="hero__affiliation">
-          <em>Agricultural Remote Sensing Laboratory</em> - AgriRS, Divisão de
-          Observação da Terra e Geoinformação (DIOTG), Instituto Nacional de
-          Pesquisas Espaciais (INPE).
+          <em><span data-i18n="home.labName">{t('home.labName')}</span></em>
+          {' '}<span data-i18n="home.affiliation">{t('home.affiliation')}</span>
         </p>
         <p class="hero__focus">
-          <span lang="pt">
-            Repositório de divulgação científica contendo dados e publicações referentes à pesquisas científicas desenvolvidas.
+          <span data-locale-show="pt-BR" lang="pt-BR">
+            <span data-i18n="home.descriptionPt">{t('home.descriptionPt')}</span>
           </span>
-          <br /><br />
-          <span lang="en">
-            A scientific dissemination repository containing data and publications pertaining to scientific research.
+          <br data-locale-show="pt-BR" />
+          <br data-locale-show="pt-BR" />
+          <span data-locale-show="pt-BR" lang="en">
+            <span data-i18n="home.descriptionEn">{t('home.descriptionEn')}</span>
+          </span>
+          <span data-locale-show="en-US" lang="en">
+            <span data-i18n="home.descriptionEn">{t('home.descriptionEn')}</span>
+          </span>
+          <span data-locale-show="es-ES" lang="es">
+            <span data-i18n="home.descriptionEs">{t('home.descriptionEs')}</span>
           </span>
         </p>
         <p class="hero__actions">
-          <a class="button" href="#colecao">Explorar publicações</a>
+          <a class="button" href="#colecao" data-i18n="home.explore">{t('home.explore')}</a>
         </p>
       </div>
-      <aside class="hero__summary" aria-label="Resumo da coleção">
-        <p class="hero__summary-label">Coleção científica</p>
-        <p class="hero__total"><strong>{totalWorks}</strong><span>trabalhos</span></p>
+      <aside class="hero__summary" aria-label="Resumo da coleção" data-i18n-attr-aria-label="home.summaryAria">
+        <p class="hero__summary-label" data-i18n="home.summaryLabel">{t('home.summaryLabel')}</p>
+        <p class="hero__total">
+          <strong>{totalWorks}</strong>
+          <span data-i18n={totalWorks === 1 ? 'common.work.one' : 'common.work.other'}>
+            {t(totalWorks === 1 ? 'common.work.one' : 'common.work.other')}
+          </span>
+        </p>
         <dl class="hero__stats">
-          <div><dt>Período</dt><dd>{minYear}–{maxYear}</dd></div>
-          <div><dt>Categorias</dt><dd>{categoryCount}</dd></div>
-          <div><dt>Instituição</dt><dd>INPE</dd></div>
+          <div><dt data-i18n="home.period">{t('home.period')}</dt><dd>{minYear}–{maxYear}</dd></div>
+          <div><dt data-i18n="home.categories">{t('home.categories')}</dt><dd>{categoryCount}</dd></div>
+          <div><dt data-i18n="home.institution">{t('home.institution')}</dt><dd>INPE</dd></div>
         </dl>
       </aside>
     </header>
 
-    <nav class="collection-nav" id="colecao" aria-label="Explorar por categoria">
-      <p class="collection-nav__label">Explore a coleção</p>
+    <nav class="collection-nav" id="colecao" aria-label="Explorar por categoria" data-i18n-attr-aria-label="home.categoriesAria">
+      <p class="collection-nav__label" data-i18n="home.exploreCollection">{t('home.exploreCollection')}</p>
       <ul>
         {sections.map((section) => (
           <li>
             <a href={`#${section.id}`}>
-              <span>{section.shortTitle}</span>
+              <span data-i18n={section.shortTitleKey}>{t(section.shortTitleKey)}</span>
               <span class="collection-nav__count">{section.items.length}</span>
             </a>
           </li>
@@ -142,8 +163,8 @@ const spotlightExcerpt = (() => {
 
     <section class="spotlight" id="destaque" aria-labelledby="destaque-title">
       <div class="spotlight__heading">
-        <p class="section-kicker">Leitura recomendada</p>
-        <h2>Artigo em destaque</h2>
+        <p class="section-kicker" data-i18n="home.recommended">{t('home.recommended')}</p>
+        <h2 data-i18n="home.spotlight">{t('home.spotlight')}</h2>
       </div>
       <div class="card card--wide">
         {
@@ -151,13 +172,18 @@ const spotlightExcerpt = (() => {
             <CoverImage
               id={spotlight.id}
               alt={`Capa de ${spotlight.data.title}`}
+              altKey="common.coverAlt"
+              altParam={spotlight.data.title}
               eager
               class="spotlight__cover"
             />
           ) : null
         }
         <div class="card__body spotlight__body">
-          <p class="card__kind">Artigo em periódico · {spotlight.data.year}</p>
+          <p class="card__kind">
+            <span data-i18n={typeMessageKey(spotlight.data.type)}>{t(typeMessageKey(spotlight.data.type))}</span>
+            {' · '}{spotlight.data.year}
+          </p>
           <h2 class="spotlight__title" id="destaque-title">
             <a href={detailUrl(spotlight.id)}>{spotlight.data.title}</a>
           </h2>
@@ -173,8 +199,8 @@ const spotlightExcerpt = (() => {
     </section>
 
     <div class="catalog-search" data-catalog-search hidden>
-      <label for="buscar-publicacoes">Buscar na coleção</label>
-      <input id="buscar-publicacoes" type="search" placeholder="Título, autoria, evento ou ano" />
+      <label for="buscar-publicacoes" data-i18n="home.searchLabel">{t('home.searchLabel')}</label>
+      <input id="buscar-publicacoes" type="search" placeholder="Título, autoria, evento ou ano" data-i18n-attr-placeholder="home.searchPlaceholder" />
       <p role="status" data-search-status></p>
     </div>
 
@@ -183,7 +209,8 @@ const spotlightExcerpt = (() => {
         <section class="publication-section" id={section.id} aria-labelledby={`${section.id}-title`}>
           <SectionHeading
             id={`${section.id}-title`}
-            title={section.title}
+            title={t(section.titleKey)}
+            titleKey={section.titleKey}
             count={section.items.length}
           />
           {section.items.length > 0 ? (
@@ -198,7 +225,7 @@ const spotlightExcerpt = (() => {
               ))}
             </ul>
           ) : (
-            <p class="empty">Nenhuma publicação nesta seção.</p>
+            <p class="empty" data-i18n="common.noPublications">{t('common.noPublications')}</p>
           )}
         </section>
       ))
@@ -207,12 +234,18 @@ const spotlightExcerpt = (() => {
 </Base>
 
 <script>
+  import { t, isLocale } from '../i18n';
+
   const search = document.querySelector<HTMLElement>('[data-catalog-search]');
   const input = search?.querySelector<HTMLInputElement>('input');
   const status = search?.querySelector('[data-search-status]');
   if (search && input && status) {
+    const locale = () => {
+      const current = document.documentElement.lang;
+      return isLocale(current) ? current : 'pt-BR';
+    };
     const normalize = (text: string) =>
-      text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR');
+      text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(locale());
     const sections = [...document.querySelectorAll<HTMLElement>('.publication-section')].map((section) => ({
       section,
       items: [...section.querySelectorAll<HTMLElement>('[data-search-item]')].map((item) => ({
@@ -232,9 +265,12 @@ const spotlightExcerpt = (() => {
         section.hidden = words.length > 0 && matches === 0;
         total += matches;
       }
-      status.textContent = words.length ? `${total} ${total === 1 ? 'resultado' : 'resultados'}` : '';
+      const currentLocale = locale();
+      const resultKey = total === 1 ? 'common.item.one' : 'common.item.other';
+      status.textContent = words.length ? `${total} ${t(resultKey, currentLocale)}` : '';
     };
     input.addEventListener('input', filter);
+    document.addEventListener('site-locale-change', filter);
     document.querySelectorAll<HTMLAnchorElement>('.collection-nav a').forEach((link) => {
       link.addEventListener('click', () => {
         input.value = '';
