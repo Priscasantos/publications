@@ -130,6 +130,11 @@ main#conteudo:focus {
   object-fit: contain;
 }
 
+.site-branding .site-branding__logo--mcti {
+  width: clamp(5rem, 9vw, 6.5rem);
+  height: clamp(2.5rem, 5.5vw, 3.5rem);
+}
+
 .site-header__inner,
 .site-footer__inner {
   display: flex;
@@ -200,6 +205,11 @@ main#conteudo:focus {
 
   .site-branding img {
     width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .site-branding .site-branding__logo--mcti {
+    width: 5rem;
     height: 2.75rem;
   }
 
