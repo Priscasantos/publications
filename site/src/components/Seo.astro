@@ -9,6 +9,7 @@
 import { isTodo } from '../lib/display';
 import { asset } from '../lib/paths';
 import type { Publication } from '../lib/publications';
+import type { MessageKey } from '../i18n';
 
 interface Props {
   title: string;
@@ -17,6 +18,10 @@ interface Props {
   image?: string;
   publication?: Publication;
   ogType?: 'website' | 'article';
+  titleKey?: MessageKey;
+  titleParam?: string;
+  descriptionKey?: MessageKey;
+  descriptionParam?: string;
 }
 
 const {
@@ -26,6 +31,10 @@ const {
   image = 'site.jpg',
   publication,
   ogType = 'website',
+  titleKey,
+  titleParam,
+  descriptionKey,
+  descriptionParam,
 } = Astro.props;
 
 const origin = import.meta.env.SITE;
@@ -69,9 +78,9 @@ const schema = doi && data
 const jsonLd = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : null;
 ---
 
-<title>{title}</title>
+<title data-i18n={titleKey} data-i18n-param-title={titleParam}>{title}</title>
 <link rel="canonical" href={canonical} />
-<meta name="description" content={description} />
+<meta name="description" content={description} data-i18n-attr-content={descriptionKey} data-i18n-param-title={descriptionParam} />
 
 <meta property="og:site_name" content="Publicações" />
 <meta property="og:locale" content="pt_BR" />

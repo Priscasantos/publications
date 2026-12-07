@@ -1,6 +1,7 @@
 ---
 import { coverUrl } from '../lib/covers';
 import { coverFor } from '../lib/publications';
+import type { MessageKey } from '../i18n';
 
 interface Props {
   id: string;
@@ -10,6 +11,8 @@ interface Props {
   src?: string;
   width?: number;
   height?: number;
+  altKey?: MessageKey;
+  altParam?: string;
 }
 
 const {
@@ -20,6 +23,8 @@ const {
   src,
   width,
   height,
+  altKey,
+  altParam,
 } = Astro.props;
 const metadata = coverFor(id);
 const imageWidth = width ?? metadata?.width;
@@ -40,6 +45,8 @@ const landscape = imageWidth && imageHeight
   <img
     src={src ?? coverUrl(id)}
     alt={alt}
+    data-i18n-attr-alt={altKey}
+    data-i18n-param-title={altParam}
     width={imageWidth}
     height={imageHeight}
     loading={eager ? 'eager' : 'lazy'}

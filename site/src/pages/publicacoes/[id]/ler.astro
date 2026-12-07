@@ -11,6 +11,7 @@ import {
 } from '../../../lib/publications';
 import { present } from '../../../lib/display';
 import type { Publication } from '../../../lib/publications';
+import { t } from '../../../i18n';
 
 export async function getStaticPaths() {
   const publications = await getAllPublications();
@@ -43,26 +44,31 @@ const viewerSrc =
   '#page=1&zoom=page-width&locale=pt-BR';
 // Título seguro: stubs do auto-ingest têm title TODO e nunca expõem o sentinela.
 const safeTitle = present(data.title);
-const description = `Leitura do PDF: ${safeTitle}.`;
+const description = t('seo.readerDescription', 'pt-BR', { title: safeTitle });
+const pageTitle = t('seo.readerTitle', 'pt-BR', { title: safeTitle });
 ---
 
 <Base
-  title={`${safeTitle} — leitor de PDF`}
+  title={pageTitle}
+  titleKey="seo.readerTitle"
+  titleParam={safeTitle}
   description={description}
+  descriptionKey="seo.readerDescription"
+  descriptionParam={safeTitle}
   path={`publicacoes/${publication.id}/ler/`}
   image={`${publication.id}.jpg`}
   ogType="article"
 >
   <div class="reader">
     <header class="reader-header">
-      <nav class="toolbar" aria-label="Ações do documento">
-        <a class="button button--secondary" href={back}>Voltar</a>
+      <nav class="toolbar" aria-label={t('reader.actions')} data-i18n-attr-aria-label="reader.actions">
+        <a class="button button--secondary" href={back} data-i18n="reader.back">{t('reader.back')}</a>
         {documentTier === 'A' ? (
           <>
             <a class="button" href={pdf} target="_blank" rel="noopener">
-              Abrir em nova aba
+              <span data-i18n="reader.openNewTab">{t('reader.openNewTab')}</span>
             </a>
-            <a class="button" href={pdf} download>Baixar PDF</a>
+            <a class="button" href={pdf} download data-i18n="action.downloadPdf">{t('action.downloadPdf')}</a>
           </>
         ) : null}
       </nav>
@@ -73,13 +79,16 @@ const description = `Leitura do PDF: ${safeTitle}.`;
       documentTier === 'A' ? (
         <>
           <p id="viewer-status" class="sr-only" role="status" aria-live="polite">
-            Carregando visualizador de PDF…
+            <span data-i18n="reader.loading">{t('reader.loading')}</span>
           </p>
           <iframe
             id="pdf-frame"
             class="pdf-frame"
             src={viewerSrc}
             title={`Visualizador do PDF: ${safeTitle}`}
+            data-i18n-attr-title="reader.viewerTitle"
+            data-i18n-param-title={safeTitle}
+            data-pdf-viewer
             aria-busy="true"
             aria-describedby="viewer-status"
             data-max-page={cover?.pages ?? 1}
@@ -87,18 +96,32 @@ const description = `Leitura do PDF: ${safeTitle}.`;
           <noscript>
             <p class="noscript">
               O visualizador embutido precisa de JavaScript.
-              <a href={pdf}>Abrir o PDF diretamente</a>.
+              <a href={pdf} data-i18n="reader.openDirect">{t('reader.openDirect')}</a>.
             </p>
           </noscript>
-          <script is:inline>
+          <script>
+            import { t, isLocale } from '../../../i18n';
             (() => {
-              const frame = document.getElementById('pdf-frame');
+              const frame = document.querySelector<HTMLIFrameElement>('#pdf-frame');
               if (!frame) return;
               const status = document.getElementById('viewer-status');
+              const setStatus = (key: 'reader.loading' | 'reader.ready', locale: string) => {
+                if (!status) return;
+                status.textContent = t(key, isLocale(locale) ? locale : 'pt-BR');
+              };
               frame.addEventListener('load', () => {
                 frame.setAttribute('aria-busy', 'false');
-                if (status) status.textContent = 'Visualizador de PDF pronto.';
-              }, { once: true });
+                setStatus('reader.ready', document.documentElement.lang);
+              });
+              document.addEventListener('site-locale-change', (event) => {
+                const detail = (event as CustomEvent<{ locale: string }>).detail;
+                frame.setAttribute('aria-busy', 'true');
+                setStatus('reader.loading', detail.locale);
+              });
+              if (frame.contentDocument?.readyState === 'complete') {
+                frame.setAttribute('aria-busy', 'false');
+                setStatus('reader.ready', document.documentElement.lang);
+              }
               const fromQuery = new URLSearchParams(location.search).get('page');
               const fromHash = location.hash.match(/^#?page=(\d+)/)?.[1];
               const requested = fromQuery ?? fromHash;
@@ -109,7 +132,8 @@ const description = `Leitura do PDF: ${safeTitle}.`;
                 return;
               }
               const url = new URL(frame.src, location.href);
-              url.hash = `page=${page}&zoom=page-width&locale=pt-BR`;
+              const locale = document.documentElement.lang;
+              url.hash = `page=${page}&zoom=page-width&locale=${isLocale(locale) ? locale : 'pt-BR'}`;
               frame.src = url.toString();
             })();
           </script>

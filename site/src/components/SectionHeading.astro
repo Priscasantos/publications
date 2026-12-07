@@ -1,18 +1,28 @@
 ---
+import type { MessageKey } from '../i18n';
+import { t } from '../i18n';
+
 interface Props {
   id: string;
   title: string;
   count: number;
   note?: string;
+  titleKey: MessageKey;
 }
 
-const { id, title, count, note } = Astro.props;
+const { id, title, count, note, titleKey } = Astro.props;
+const countKey = count === 1 ? 'common.workCount.one' : 'common.workCount.other';
 ---
 
 <header class="section-heading">
   <h2 class="section-heading__title" id={id}>
-    {title}
-    <span class="section-heading__count" aria-label={`${count} trabalhos`}>
+    <span data-i18n={titleKey}>{title}</span>
+    <span
+      class="section-heading__count"
+      aria-label={t(countKey, 'pt-BR', { count })}
+      data-i18n-attr-aria-label={countKey}
+      data-i18n-param-count={count}
+    >
       ({count})
     </span>
   </h2>
