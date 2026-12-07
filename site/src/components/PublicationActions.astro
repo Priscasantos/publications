@@ -13,10 +13,14 @@ const { data, id } = publication;
 const pdf = pdfUrl(data.pdf);
 const canPreview = tier(data.pdf) === 'A';
 const external = externalHref(data.external_url);
+const doi = data.doi && !data.doi.startsWith('TODO')
+  ? `https://doi.org/${encodeURIComponent(data.doi)}`
+  : undefined;
+const isDashboardSoftware = data.type === 'software' && id === 'landagri-b-dashboard';
 const title = present(data.title);
 ---
 
-{(pdf || external) && (
+{(pdf || external || (isDashboardSoftware && doi)) && (
   <div class:list={['publication-actions', className]}>
     {canPreview && (
       <a class="button button--secondary" href={readerUrl(id)} lang="en" aria-label={`Preview — ${title}`}>Preview</a>
@@ -24,7 +28,17 @@ const title = present(data.title);
     {pdf && (
       <a class="button" href={pdf} download aria-label={`Baixar PDF — ${title}`}>Baixar PDF</a>
     )}
-    {external && (!pdf || showSource) && (
+    {isDashboardSoftware && doi && (
+      <a class="button button--secondary" href={doi} target="_blank" rel="noopener noreferrer">
+        DOI ↗
+      </a>
+    )}
+    {isDashboardSoftware && external && (
+      <a class="button" href={external} target="_blank" rel="noopener noreferrer">
+        Abrir dashboard ↗
+      </a>
+    )}
+    {!isDashboardSoftware && external && (!pdf || showSource) && (
       <a class="button button--secondary" href={external} target="_blank" rel="noopener noreferrer">
         Site externo ↗
       </a>
