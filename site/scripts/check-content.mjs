@@ -254,8 +254,9 @@ async function main() {
 
   const diskPdfs = await listPdfs();
   const diskSet = new Set(diskPdfs);
+  const pendingPdfs = [];
   for (const pdf of diskPdfs) {
-    if (!byPdf.has(pdf)) problem(`PDF sem entrada no YAML: ${pdf}`);
+    if (!byPdf.has(pdf)) pendingPdfs.push(pdf);
   }
   for (const [pdf, id] of byPdf) {
     if (!diskSet.has(pdf)) problem(`${id}: PDF inexistente: ${pdf}`);
@@ -410,7 +411,7 @@ async function main() {
       problem(`pdf-provenance.json contém sha256 duplicado: ${record.sha256}`);
     }
     provenanceHashes.add(record.sha256);
-    if (typeof record.originalPath !== 'string' || !record.originalPath.startsWith('docs/')) {
+    if (typeof record.originalPath !== 'string' || !/^(docs|uploads)\//.test(record.originalPath)) {
       problem(`proveniência ${record.sha256}: originalPath inválido.`);
     }
     if (record.status === 'organized') {
@@ -430,6 +431,12 @@ async function main() {
       problem(`proveniência ${record.sha256}: status desconhecido (${record.status}).`);
     }
   }
+
+  if (pendingPdfs.length && process.argv.includes('--defer-uncatalogued') && problems.length === 0) {
+    console.log(`check-content: publicação aguarda o catálogo de ${pendingPdfs.length} PDF(s).`);
+    process.exit(2);
+  }
+  for (const pdf of pendingPdfs) problem(`PDF sem entrada no YAML: ${pdf}`);
 
   if (problems.length > 0) {
     console.error(`check-content: FALHOU (${problems.length} problema(s))`);

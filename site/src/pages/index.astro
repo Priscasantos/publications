@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CoverImage from '../components/CoverImage.astro';
+import PublicationActions from '../components/PublicationActions.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { asset } from '../lib/paths';
@@ -12,9 +13,6 @@ import {
   getJournalArticles,
   getPresentations,
   getSoftware,
-  pdfUrl,
-  readerUrl,
-  tier,
 } from '../lib/publications';
 
 const sections = [
@@ -65,7 +63,6 @@ if (!spotlight) {
   throw new Error('Destaque ausente: "remotesensing-17-02324" não está no YAML.');
 }
 const spotlightCover = coverFor(spotlight.id);
-const spotlightTier = tier(spotlight.data.pdf);
 const spotlightExcerpt = (() => {
   const clean = spotlight.data.abstract.replace(/\s+/g, ' ').trim();
   const max = 170;
@@ -104,8 +101,7 @@ const spotlightExcerpt = (() => {
           for agricultural mapping and estimates in Brazil.
         </p>
         <p class="hero__actions">
-          <a class="button" href="#artigos-em-periodico">Explorar publicações</a>
-          <a class="button button--secondary" href="#colecao">Ver coleção</a>
+          <a class="button" href="#colecao">Explorar publicações</a>
         </p>
       </div>
       <aside class="hero__summary" aria-label="Resumo da coleção">
@@ -160,18 +156,16 @@ const spotlightExcerpt = (() => {
             <span>{spotlight.data.venue}</span>
           </p>
           <p class="spotlight__excerpt">{spotlightExcerpt}</p>
-          <div class="spotlight__actions">
-            {spotlightTier === 'A' ? (
-              <a class="button" href={readerUrl(spotlight.id)}>Preview</a>
-            ) : (
-              <a class="button" href={pdfUrl(spotlight.data.pdf) ?? undefined} download>
-                Baixar PDF
-              </a>
-            )}
-          </div>
+          <PublicationActions publication={spotlight} />
         </div>
       </div>
     </section>
+
+    <div class="catalog-search" data-catalog-search hidden>
+      <label for="buscar-publicacoes">Buscar na coleção</label>
+      <input id="buscar-publicacoes" type="search" placeholder="Título, autoria, evento ou ano" />
+      <p role="status" data-search-status></p>
+    </div>
 
     {
       sections.map((section) => (
@@ -184,7 +178,7 @@ const spotlightExcerpt = (() => {
           {section.items.length > 0 ? (
             <ul class="card-grid">
               {section.items.map((publication) => (
-                <li class="card-grid__item">
+                <li class="card-grid__item" data-search-item data-authors={publication.data.authors.join(' ')}>
                   <PublicationCard
                     publication={publication}
                     eager={firstIds.has(publication.id)}
@@ -200,3 +194,43 @@ const spotlightExcerpt = (() => {
     }
   </div>
 </Base>
+
+<script>
+  const search = document.querySelector<HTMLElement>('[data-catalog-search]');
+  const input = search?.querySelector<HTMLInputElement>('input');
+  const status = search?.querySelector('[data-search-status]');
+  if (search && input && status) {
+    const normalize = (text: string) =>
+      text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR');
+    const sections = [...document.querySelectorAll<HTMLElement>('.publication-section')].map((section) => ({
+      section,
+      items: [...section.querySelectorAll<HTMLElement>('[data-search-item]')].map((item) => ({
+        item,
+        text: normalize(`${item.querySelector('.card__title')?.textContent ?? ''} ${item.querySelector('.card__meta')?.textContent ?? ''} ${item.dataset.authors ?? ''}`),
+      })),
+    }));
+    const filter = () => {
+      const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const { section, items } of sections) {
+        let matches = 0;
+        for (const { item, text } of items) {
+          item.hidden = !words.every((word) => text.includes(word));
+          if (!item.hidden) matches += 1;
+        }
+        section.hidden = words.length > 0 && matches === 0;
+        total += matches;
+      }
+      status.textContent = words.length ? `${total} ${total === 1 ? 'resultado' : 'resultados'}` : '';
+    };
+    input.addEventListener('input', filter);
+    document.querySelectorAll<HTMLAnchorElement>('.collection-nav a').forEach((link) => {
+      link.addEventListener('click', () => {
+        input.value = '';
+        filter();
+      });
+    });
+    filter();
+    search.hidden = false;
+  }
+</script>

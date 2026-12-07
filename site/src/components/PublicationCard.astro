@@ -1,8 +1,8 @@
 ---
 import CoverImage from './CoverImage.astro';
-import PreviewBadge from './PreviewBadge.astro';
-import { coverFor, detailUrl, pdfUrl, readerUrl, tier } from '../lib/publications';
-import { externalHref, present, typeLabel } from '../lib/display';
+import PublicationActions from './PublicationActions.astro';
+import { coverFor, detailUrl } from '../lib/publications';
+import { present, typeLabel } from '../lib/display';
 import type { Publication } from '../lib/publications';
 
 interface Props {
@@ -13,10 +13,6 @@ interface Props {
 const { publication, eager = false } = Astro.props;
 const { data } = publication;
 const cover = coverFor(publication.id);
-const documentTier = tier(data.pdf);
-const pdf = pdfUrl(data.pdf);
-const external = externalHref(data.external_url);
-const href = documentTier === 'A' ? readerUrl(publication.id) : detailUrl(publication.id);
 ---
 
 <article class="card">
@@ -39,7 +35,7 @@ const href = documentTier === 'A' ? readerUrl(publication.id) : detailUrl(public
     <h3 class="card__title">
       <a
         class="card__stretch"
-        href={href}
+        href={detailUrl(publication.id)}
       >{present(data.title)}</a>
     </h3>
     <p class="card__meta">
@@ -47,19 +43,6 @@ const href = documentTier === 'A' ? readerUrl(publication.id) : detailUrl(public
       <span class="card__separator" aria-hidden="true">·</span>
       <span class="card__venue">{present(data.venue)}</span>
     </p>
-    <div class="card__badges">
-      {cover && documentTier === 'A' ? <PreviewBadge /> : null}
-    </div>
-    <div class="card__actions">
-      {documentTier === 'A' ? (
-        <a class="card__detail" href={detailUrl(publication.id)}>Detalhes e resumo</a>
-      ) : documentTier === 'B' && pdf ? (
-        <a class="button card__download" href={pdf} download>Baixar PDF</a>
-      ) : external ? (
-        <a class="button card__download" href={external} target="_blank" rel="noopener noreferrer">
-          Acessar site externo ↗
-        </a>
-      ) : null}
-    </div>
+    <PublicationActions publication={publication} class="card__actions" />
   </div>
 </article>

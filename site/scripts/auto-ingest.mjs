@@ -10,14 +10,8 @@
  *   - gera a capa WebP 600 px q75 (mesmo pipeline pdftoppm→WebP de
  *     build-covers.mjs: RENDER_WIDTH 1200, COVER_WIDTH 600, WEBP_QUALITY 75);
  *   - acrescenta o registro em src/assets/covers/covers.json (ordenado por id);
- *   - acrescenta um stub no YAML com sentinelas TODO(from docs/README.md)
- *     em TODOS os metadados (venue/título/autores/abstract/keywords/doi/
- *     external_url/license) — nenhum metadado é inventado;
- *   - `type` é inferido só da pasta (articles|thesis → article-conference,
- *     presentations → presentation) e `year` do nome do arquivo (ou ano
- *     atual); ambos vão para a lista VERIFY do corpo do PR;
- *   - `related` nasce `[]` (dono preenche; stubs com TODO são aceitos pela
- *     guarda de `related` em check-content.mjs e content.config.ts).
+ *   - propõe metadados a partir do PDF e da proveniência, com pendências
+ *     explícitas e um relatório de revisão para os dados extraídos.
  *
  * Códigos de saída: 0 = ingeriu ≥1 PDF (resumo no stdout); 2 = nada a
  * fazer (idempotente); 1 = erro (fail-closed, sem escrita parcial válida).
@@ -26,7 +20,6 @@ import { createHash } from 'node:crypto';
 import { execFile as execFileCallback } from 'node:child_process';
 import {
   appendFile,
-  mkdir,
   mkdtemp,
   readFile,
   readdir,
@@ -39,6 +32,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
+import { readCatalogMetadata } from './pdf-catalog-metadata.mjs';
 
 const execFile = promisify(execFileCallback);
 
@@ -47,6 +41,7 @@ const REPO = path.resolve(SITE, '..');
 const DATA = path.join(SITE, 'src', 'data', 'publications.yml');
 const COVERS = path.join(SITE, 'src', 'assets', 'covers');
 const MANIFEST = path.join(COVERS, 'covers.json');
+const PROVENANCE = path.join(SITE, 'src/data/pdf-provenance.json');
 
 const TODO = 'TODO(from docs/README.md)';
 const SCAN_DIRS = ['docs/articles', 'docs/presentations', 'docs/thesis'];
@@ -95,10 +90,9 @@ function slugify(basename) {
   return slug || 'doc';
 }
 
-function inferType(posixPdf) {
+function inferType(posixPdf, provenance) {
   if (posixPdf.startsWith('docs/presentations/')) return 'presentation';
-  // articles e thesis usam o default article-conference; o dono verifica
-  // no PR (o schema não tem tipo "thesis" nem aceita TODO em `type`).
+  if (provenance?.originalPath?.startsWith('uploads/articles/periodicos/')) return 'article-journal';
   return 'article-conference';
 }
 
@@ -230,58 +224,28 @@ function fail(message, details = []) {
   process.exit(1);
 }
 
-function stubBlock({ id, type, year, pdf }) {
-  return (
-    `- id: ${id}\n` +
-    `  type: ${type}\n` +
-    `  year: ${year}\n` +
-    `  venue: "${TODO}"\n` +
-    `  title: "${TODO}"\n` +
-    `  title_pt: "${TODO}"\n` +
-    `  authors:\n` +
-    `    - "${TODO}"\n` +
-    `  authors_display: "${TODO}"\n` +
-    `  abstract: "${TODO}"\n` +
-    `  keywords:\n` +
-    `    - "${TODO}"\n` +
-    `  pdf: ${pdf}\n` +
-    `  doi: "${TODO}"\n` +
-    `  external_url: "${TODO}"\n` +
-    `  license: "${TODO}"\n` +
-    `  related: []\n`
-  );
+function pendingFields(entry) {
+  return TODO_FIELDS.filter((field) => entry[field] === TODO || entry[field]?.includes?.(TODO));
 }
 
 function prBody(ingested) {
-  const lines = [];
-  lines.push(`## Conteúdo ingerido automaticamente (${ingested.length})`);
-  lines.push('');
-  lines.push(
-    'Esta PR foi aberta pelo workflow `auto-ingest.yml` após detectar ' +
-      'PDF(s) novo(s) em `docs/` sem entrada em `publications.yml`. ' +
-      'Capas WebP + manifesto + stubs YAML já gerados; **nenhum metadado ' +
-      'foi inventado** — todos os campos abaixo usam o sentinela ' +
-      '`TODO(from docs/README.md)` e renderizam como “Não informado na fonte”.',
-  );
-  lines.push('');
-  for (const item of ingested) {
-    lines.push(`### \`${item.id}\` (\`${item.pdf}\`)`);
-    lines.push('');
-    lines.push(`- Tipo inferido da pasta: \`${item.type}\` — **verificar/corrigir**`);
-    lines.push(`- Ano: \`${item.year}\` (fonte: ${item.yearFrom}) — **verificar**`);
-    if (item.type === 'presentation') {
-      lines.push('- `related`: vazio no stub — **preencher com o id do artigo**');
+  const lines = [
+    `## PDFs preparados para revisão (${ingested.length})`,
+    '',
+    'Confira os dados extraídos no catálogo antes de mesclar. A publicação no Pages começa após o merge.',
+    '',
+  ];
+  for (const { entry, yearFrom } of ingested) {
+    const pending = pendingFields(entry);
+    lines.push(`### \`${entry.id}\``);
+    lines.push(`- Tipo: \`${entry.type}\`. Ano: ${entry.year} (${yearFrom}).`);
+    lines.push(`- Conferir no catálogo: ${TODO_FIELDS.filter((field) => !pending.includes(field)).join(', ') || 'nenhum metadado extraído'}.`);
+    if (pending.length) lines.push(`- Preencher se disponível: ${pending.join(', ')}.`);
+    if (entry.type === 'presentation' && !entry.related.length) {
+      lines.push('- Confirmar se há um artigo relacionado.');
     }
-    lines.push('- [ ] ' + TODO_FIELDS.map((f) => `\`${f}\``).join(', '));
     lines.push('');
   }
-  lines.push('---');
-  lines.push('');
-  lines.push('Fluxo da dona:');
-  lines.push('');
-  lines.push('1. Preencha os TODOs nesta branch (edite `site/src/data/publications.yml`).');
-  lines.push('2. `cd site && npm run check:content` deve passar (TODO é permitido).');
-  lines.push('3. Merge → deploy publica automaticamente via `pages.yml`.');
   return lines.join('\n') + '\n';
 }
 
@@ -294,7 +258,8 @@ async function main() {
 
   for (const [command, why] of [
     ['pdftoppm', 'renderizar a página 1'],
-    ['pdfinfo', 'ler o número de páginas'],
+    ['pdfinfo', 'ler metadados e número de páginas'],
+    ['pdftotext', 'ler o conteúdo do PDF'],
   ]) {
     if (!(await commandExists(command))) {
       fail(`DEPENDÊNCIA_FALTANDO: ${command} não encontrado (${why}).`);
@@ -342,17 +307,47 @@ async function main() {
     process.exit(2);
   }
 
-  // Planos de stub (ids únicos, inclusive entre órfãos do mesmo lote).
+  const provenance = JSON.parse(await readFile(PROVENANCE, 'utf8'));
+  const byDestination = new Map(provenance.map((item) => [item.destinationPath, item]));
   const planned = [];
   for (const pdf of orphans) {
     const base = slugify(path.posix.basename(pdf));
-    let candidate = base;
+    let id = base;
     let n = 2;
-    while (ids.has(candidate)) candidate = `${base}-${n++}`;
-    ids.add(candidate);
-    const type = inferType(pdf);
-    const { year, from } = inferYear(path.posix.basename(pdf));
-    planned.push({ id: candidate, type, year, yearFrom: from, pdf });
+    while (ids.has(id)) id = `${base}-${n++}`;
+    ids.add(id);
+    const source = byDestination.get(pdf);
+    const type = inferType(pdf, source);
+    const { year, from } = source?.year
+      ? { year: source.year, from: source.yearSource }
+      : inferYear(path.posix.basename(pdf));
+    const metadata = await readCatalogMetadata(path.join(REPO, pdf), source);
+    const entry = {
+      id, type, year,
+      venue: metadata.venue || TODO,
+      title: metadata.title || TODO,
+      title_pt: TODO,
+      authors: metadata.authors.length ? metadata.authors : [TODO],
+      authors_display: metadata.authors.join(', ') || TODO,
+      abstract: metadata.abstract || TODO,
+      keywords: metadata.keywords.length ? metadata.keywords : [TODO],
+      pdf,
+      doi: metadata.doi || TODO,
+      external_url: metadata.doi ? `https://doi.org/${metadata.doi}` : TODO,
+      license: TODO,
+      related: [],
+    };
+    planned.push({ id, type, year, yearFrom: from, pdf, entry });
+  }
+
+  const articles = [...entries, ...planned.map(({ entry }) => entry)]
+    .filter((entry) => entry?.type?.startsWith('article-') && entry.pdf);
+  for (const item of planned) {
+    if (item.type !== 'presentation') continue;
+    const matches = articles.filter((article) =>
+      article.year === item.year && path.posix.basename(article.pdf) === path.posix.basename(item.pdf),
+    );
+    if (matches.length === 1) item.entry.related = [matches[0].id];
   }
 
   // Orçamento de 10 MB antes de qualquer escrita.
@@ -445,7 +440,9 @@ async function main() {
   } catch {
     fail(`não foi possível ler ${DATA}`);
   }
-  const blocks = planned.map(stubBlock).join('\n');
+  const blocks = planned.map(({ entry }) => yaml.dump([entry], {
+    lineWidth: -1, noRefs: true, quotingType: '"',
+  })).join('\n');
   const combined = (original.endsWith('\n') ? original : `${original}\n`) + `\n${blocks}`;
   let parsed;
   try {
@@ -492,7 +489,7 @@ async function main() {
   for (const item of planned) {
     const base = path.posix.basename(item.pdf);
     console.log(`INGESTED ${base} id=${item.id} type=${item.type} year=${item.year}`);
-    console.log(`TODO_FIELDS ${item.id}: ${TODO_FIELDS.join(',')}`);
+    console.log(`TODO_FIELDS ${item.id}: ${pendingFields(item.entry).join(',')}`);
     console.log(
       `VERIFY ${item.id}: type,year${item.type === 'presentation' ? ',related' : ''}`,
     );

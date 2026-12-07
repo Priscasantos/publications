@@ -1,0 +1,33 @@
+---
+import { externalHref, present } from '../lib/display';
+import { pdfUrl, readerUrl, tier, type Publication } from '../lib/publications';
+
+interface Props {
+  publication: Publication;
+  class?: string;
+  showSource?: boolean;
+}
+
+const { publication, class: className, showSource = false } = Astro.props;
+const { data, id } = publication;
+const pdf = pdfUrl(data.pdf);
+const canPreview = tier(data.pdf) === 'A';
+const external = externalHref(data.external_url);
+const title = present(data.title);
+---
+
+{(pdf || external) && (
+  <div class:list={['publication-actions', className]}>
+    {canPreview && (
+      <a class="button button--secondary" href={readerUrl(id)} lang="en" aria-label={`Preview — ${title}`}>Preview</a>
+    )}
+    {pdf && (
+      <a class="button" href={pdf} download aria-label={`Baixar PDF — ${title}`}>Baixar PDF</a>
+    )}
+    {external && (!pdf || showSource) && (
+      <a class="button button--secondary" href={external} target="_blank" rel="noopener noreferrer">
+        Site externo ↗
+      </a>
+    )}
+  </div>
+)}

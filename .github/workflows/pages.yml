@@ -2,6 +2,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'uploads/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,15 +26,31 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
-      - run: npm run check:content
-      - run: npx astro check
+      - name: Check whether PDFs are ready to publish
+        id: catalog
+        run: |
+          code=0
+          node scripts/check-content.mjs --defer-uncatalogued || code=$?
+          case "$code" in
+            0) echo 'ready=true' >> "$GITHUB_OUTPUT" ;;
+            2) echo 'Publicação pendente da PR de ingestão.' >> "$GITHUB_STEP_SUMMARY" ;;
+            *) exit "$code" ;;
+          esac
+      - run: npm run check
+        if: steps.catalog.outputs.ready == 'true'
       - run: npm run build
+        if: steps.catalog.outputs.ready == 'true'
       - uses: actions/configure-pages@v6
+        if: steps.catalog.outputs.ready == 'true'
       - uses: actions/upload-pages-artifact@v5
+        if: steps.catalog.outputs.ready == 'true'
         with:
           path: site/dist
+    outputs:
+      ready: ${{ steps.catalog.outputs.ready }}
   deploy:
     needs: build
+    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
