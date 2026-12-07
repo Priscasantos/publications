@@ -33,7 +33,10 @@ const MATERIALS = ['articles', 'presentations', 'thesis'];
 const SCAN_DIRS = MATERIALS.flatMap((material) => [`docs/${material}`, `uploads/${material}`]);
 const YEAR_PATTERN = /(?<!\d)((?:19|20)\d{2})(?!\d)/;
 const EVENT_RULES = [
-  { slug: 'geoinfo', regex: /geo[\s_-]?info[\s_-]+20\d{2}/i },
+  {
+    slug: 'geoinfo',
+    regex: /geo[\s_-]?info[\s_-]*20\d{2}|geoinform[aá]tica/i,
+  },
   {
     slug: 'sbsr',
     regex: /sbsr(?:[-_\s]?20\d{2})?|simp[oó]sio\s+brasileiro\s+de\s+sensoriamento\s+remoto/i,
@@ -240,10 +243,15 @@ function replacePathReferences(yamlText, coverRecords, oldPath, newPath) {
 function updateMarkdown(text, oldPath, newPath, isDocsReadme) {
   const oldName = path.posix.basename(oldPath);
   const newName = path.posix.basename(newPath);
-  if (!isDocsReadme) return text.replaceAll(oldPath, newPath).replaceAll(oldName, newName);
-  const oldRelative = oldPath.replace(/^docs\//, '');
-  const newRelative = newPath.replace(/^docs\//, '');
-  return text.replaceAll(oldRelative, newRelative).replaceAll(oldName, newName);
+  const oldRelative = isDocsReadme ? oldPath.replace(/^docs\//, '') : oldPath;
+  const newRelative = isDocsReadme ? newPath.replace(/^docs\//, '') : newPath;
+  return text.replace(/(!?\[)([^\]]*)(\]\()([^)]*)(\))/g, (link, open, label, close, target, end) => {
+    const suffixIndex = target.search(/[?#]/);
+    const targetPath = suffixIndex < 0 ? target : target.slice(0, suffixIndex);
+    if (targetPath !== oldRelative) return link;
+    const updatedLabel = label === oldName ? newName : label;
+    return `${open}${updatedLabel}${close}${newRelative}${target.slice(targetPath.length)}${end}`;
+  });
 }
 
 function args() {

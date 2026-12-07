@@ -219,9 +219,8 @@ async function webpTools() {
 }
 
 function fail(message, details = []) {
-  console.error(`auto-ingest: FALHOU — ${message}`);
-  for (const detail of details) console.error(`  - ${detail}`);
-  process.exit(1);
+  const detailText = details.length ? `\n${details.map((detail) => `  - ${detail}`).join('\n')}` : '';
+  throw new Error(`auto-ingest: FALHOU — ${message}${detailText}`);
 }
 
 function pendingFields(entry) {
@@ -497,9 +496,7 @@ async function main() {
 }
 
 main().catch((error) => {
-  if (error instanceof Error && error.message.startsWith('auto-ingest:')) throw error;
-  console.error(
-    `auto-ingest: FALHOU — ${error instanceof Error ? error.message : String(error)}`,
-  );
-  process.exit(1);
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(message.startsWith('auto-ingest:') ? message : `auto-ingest: FALHOU — ${message}`);
+  process.exitCode = 1;
 });
