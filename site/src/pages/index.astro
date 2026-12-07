@@ -112,26 +112,13 @@ const spotlightExcerpt = (() => {
           {' '}<span data-i18n="home.affiliation">{t('home.affiliation')}</span>
         </p>
         <p class="hero__focus">
-          <span data-locale-show="pt-BR" lang="pt-BR">
-            <span data-i18n="home.descriptionPt">{t('home.descriptionPt')}</span>
-          </span>
-          <br data-locale-show="pt-BR" />
-          <br data-locale-show="pt-BR" />
-          <span data-locale-show="pt-BR" lang="en">
-            <span data-i18n="home.descriptionEn">{t('home.descriptionEn')}</span>
-          </span>
-          <span data-locale-show="en-US" lang="en">
-            <span data-i18n="home.descriptionEn">{t('home.descriptionEn')}</span>
-          </span>
-          <span data-locale-show="es-ES" lang="es">
-            <span data-i18n="home.descriptionEs">{t('home.descriptionEs')}</span>
-          </span>
+          <span data-i18n="home.description">{t('home.description')}</span>
         </p>
         <p class="hero__actions">
           <a class="button" href="#colecao" data-i18n="home.explore">{t('home.explore')}</a>
         </p>
       </div>
-      <aside class="hero__summary" aria-label="Resumo da coleção" data-i18n-attr-aria-label="home.summaryAria">
+      <aside class="hero__summary" aria-label={t('home.summaryAria')} data-i18n-attr-aria-label="home.summaryAria">
         <p class="hero__summary-label" data-i18n="home.summaryLabel">{t('home.summaryLabel')}</p>
         <p class="hero__total">
           <strong>{totalWorks}</strong>
@@ -147,7 +134,7 @@ const spotlightExcerpt = (() => {
       </aside>
     </header>
 
-    <nav class="collection-nav" id="colecao" aria-label="Explorar por categoria" data-i18n-attr-aria-label="home.categoriesAria">
+    <nav class="collection-nav" id="colecao" aria-label={t('home.categoriesAria')} data-i18n-attr-aria-label="home.categoriesAria">
       <p class="collection-nav__label" data-i18n="home.exploreCollection">{t('home.exploreCollection')}</p>
       <ul>
         {sections.map((section) => (
@@ -200,7 +187,7 @@ const spotlightExcerpt = (() => {
 
     <div class="catalog-search" data-catalog-search hidden>
       <label for="buscar-publicacoes" data-i18n="home.searchLabel">{t('home.searchLabel')}</label>
-      <input id="buscar-publicacoes" type="search" placeholder="Título, autoria, evento ou ano" data-i18n-attr-placeholder="home.searchPlaceholder" />
+      <input id="buscar-publicacoes" type="search" placeholder={t('home.searchPlaceholder')} data-i18n-attr-placeholder="home.searchPlaceholder" />
       <p role="status" data-search-status></p>
     </div>
 

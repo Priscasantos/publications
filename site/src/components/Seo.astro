@@ -82,21 +82,21 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : null;
 <link rel="canonical" href={canonical} />
 <meta name="description" content={description} data-i18n-attr-content={descriptionKey} data-i18n-param-title={descriptionParam} />
 
-<meta property="og:site_name" content="Publicações" />
+<meta property="og:site_name" content="Publicações" data-i18n-attr-content="common.siteName" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:type" content={ogType} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={title} data-i18n-attr-content={titleKey} data-i18n-param-title={titleParam} />
+<meta property="og:description" content={description} data-i18n-attr-content={descriptionKey} data-i18n-param-title={descriptionParam} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={title} />
+<meta property="og:image:alt" content={title} data-i18n-attr-content={titleKey} data-i18n-param-title={titleParam} />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={title} data-i18n-attr-content={titleKey} data-i18n-param-title={titleParam} />
+<meta name="twitter:description" content={description} data-i18n-attr-content={descriptionKey} data-i18n-param-title={descriptionParam} />
 <meta name="twitter:image" content={imageUrl} />
-<meta name="twitter:image:alt" content={title} />
+<meta name="twitter:image:alt" content={title} data-i18n-attr-content={titleKey} data-i18n-param-title={titleParam} />
 
 {jsonLd ? <script type="application/ld+json" set:html={jsonLd}></script> : null}
