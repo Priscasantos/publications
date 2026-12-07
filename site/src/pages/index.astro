@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CoverImage from '../components/CoverImage.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import SizeBadge from '../components/SizeBadge.astro';
 import { asset } from '../lib/paths';
 import {
   coverFor,
@@ -13,6 +12,7 @@ import {
   getJournalArticles,
   getPresentations,
   getSoftware,
+  pdfUrl,
   readerUrl,
   tier,
 } from '../lib/publications';
@@ -160,26 +160,14 @@ const spotlightExcerpt = (() => {
             <span>{spotlight.data.venue}</span>
           </p>
           <p class="spotlight__excerpt">{spotlightExcerpt}</p>
-          {
-            spotlightCover && spotlightTier ? (
-              <div class="card__badges">
-                <SizeBadge
-                  bytes={spotlightCover.bytes}
-                  tier={spotlightTier}
-                  pages={spotlightCover.pages}
-                  exact={spotlightTier === 'B'}
-                />
-              </div>
-            ) : null
-          }
           <div class="spotlight__actions">
-            <a class="button" href={readerUrl(spotlight.id)}>Ler agora</a>
-            <a
-              class="button button--secondary"
-              href={detailUrl(spotlight.id)}
-            >
-              Detalhes e resumo
-            </a>
+            {spotlightTier === 'A' ? (
+              <a class="button" href={readerUrl(spotlight.id)}>Preview</a>
+            ) : (
+              <a class="button" href={pdfUrl(spotlight.data.pdf) ?? undefined} download>
+                Baixar PDF
+              </a>
+            )}
           </div>
         </div>
       </div>

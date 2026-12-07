@@ -6,11 +6,6 @@ const TODO = 'TODO(from docs/README.md)';
 /** Texto neutro para campos ausentes na fonte — nunca inventa metadados. */
 export const UNKNOWN = 'Não informado na fonte';
 
-const numberFormat = new Intl.NumberFormat('pt-BR', {
-  maximumFractionDigits: 1,
-});
-const exactNumberFormat = new Intl.NumberFormat('pt-BR');
-
 export function isTodo(value: string | null | undefined): boolean {
   return typeof value === 'string' && value.trim() === TODO;
 }
@@ -28,14 +23,6 @@ export function present(
 export function externalHref(value: string | null | undefined): string | null {
   if (!value || isTodo(value)) return null;
   return /^https?:\/\/\S+$/.test(value) ? value : null;
-}
-
-export function formatBytes(bytes: number): string {
-  return `${numberFormat.format(bytes / (1024 * 1024))} MiB`;
-}
-
-export function formatExactBytes(bytes: number): string {
-  return exactNumberFormat.format(bytes);
 }
 
 export function typeLabel(type: PublicationType): string {

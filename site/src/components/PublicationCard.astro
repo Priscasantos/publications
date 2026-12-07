@@ -1,8 +1,8 @@
 ---
 import CoverImage from './CoverImage.astro';
-import SizeBadge from './SizeBadge.astro';
-import { coverFor, detailUrl, readerUrl, tier } from '../lib/publications';
-import { present, typeLabel } from '../lib/display';
+import PreviewBadge from './PreviewBadge.astro';
+import { coverFor, detailUrl, pdfUrl, readerUrl, tier } from '../lib/publications';
+import { externalHref, present, typeLabel } from '../lib/display';
 import type { Publication } from '../lib/publications';
 
 interface Props {
@@ -14,9 +14,9 @@ const { publication, eager = false } = Astro.props;
 const { data } = publication;
 const cover = coverFor(publication.id);
 const documentTier = tier(data.pdf);
-const hasPdf = data.pdf !== null;
-const href = hasPdf ? readerUrl(publication.id) : data.external_url;
-const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
+const pdf = pdfUrl(data.pdf);
+const external = externalHref(data.external_url);
+const href = documentTier === 'A' ? readerUrl(publication.id) : detailUrl(publication.id);
 ---
 
 <article class="card">
@@ -40,7 +40,6 @@ const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
       <a
         class="card__stretch"
         href={href}
-        {...hasPdf ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
       >{present(data.title)}</a>
     </h3>
     <p class="card__meta">
@@ -49,19 +48,18 @@ const actionLabel = hasPdf ? 'Ler PDF' : 'Acesso externo';
       <span class="card__venue">{present(data.venue)}</span>
     </p>
     <div class="card__badges">
-      {cover && documentTier
-        ? <SizeBadge
-            bytes={cover.bytes}
-            tier={documentTier}
-            exact={documentTier === 'B'}
-          />
-        : null}
+      {cover && documentTier === 'A' ? <PreviewBadge /> : null}
     </div>
     <div class="card__actions">
-      <span class="card__cta" aria-hidden="true">{actionLabel} →</span>
-      <a class="card__detail" href={detailUrl(publication.id)}>
-        Detalhes e resumo
-      </a>
+      {documentTier === 'A' ? (
+        <a class="card__detail" href={detailUrl(publication.id)}>Detalhes e resumo</a>
+      ) : documentTier === 'B' && pdf ? (
+        <a class="button card__download" href={pdf} download>Baixar PDF</a>
+      ) : external ? (
+        <a class="button card__download" href={external} target="_blank" rel="noopener noreferrer">
+          Acessar site externo ↗
+        </a>
+      ) : null}
     </div>
   </div>
 </article>

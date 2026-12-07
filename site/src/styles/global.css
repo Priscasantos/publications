@@ -12,8 +12,6 @@
   --botao-texto: #ffffff;
   --selo-a-fundo: #e0f2e9;
   --selo-a-texto: #17543f;
-  --selo-b-fundo: #fff0d2;
-  --selo-b-texto: #6b4708;
   --fundo-viewer: #525659;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
@@ -34,8 +32,6 @@
     --botao-texto: #10241c;
     --selo-a-fundo: #203d30;
     --selo-a-texto: #aee8c8;
-    --selo-b-fundo: #423617;
-    --selo-b-texto: #ffe0a1;
   }
 }
 
@@ -684,12 +680,6 @@ main#conteudo:focus {
   color: var(--selo-a-texto);
 }
 
-.badge--tier-b {
-  border-color: transparent;
-  background: var(--selo-b-fundo);
-  color: var(--selo-b-texto);
-}
-
 .card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -702,14 +692,15 @@ main#conteudo:focus {
   font-size: 0.85rem;
 }
 
-.card__cta {
-  color: var(--muted);
-}
-
 .card__detail {
   position: relative;
   z-index: 2;
   font-weight: 600;
+}
+
+.card__actions .button {
+  position: relative;
+  z-index: 2;
 }
 
 /* Capas ------------------------------------------------------------------- */
@@ -1042,33 +1033,12 @@ main#conteudo:focus {
   min-width: 0;
 }
 
-.tier-b__eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
 .tier-b__title {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
   font-weight: 700;
   line-height: 1.3;
   overflow-wrap: anywhere;
-}
-
-.tier-b__size {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1rem;
-}
-
-.tier-b__pages {
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
 .tier-b__hint {
