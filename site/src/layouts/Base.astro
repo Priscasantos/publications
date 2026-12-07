@@ -55,6 +55,12 @@ const {
   <body>
     <a class="skip-link" href="#conteudo" data-i18n="common.skip">{t('common.skip')}</a>
 
+    <div class="site-branding" role="group" aria-label={t('logos.group')} data-i18n-attr-aria-label="logos.group">
+      <img src={asset('logos/inpe_logo.png')} alt="INPE" width="225" height="225" decoding="async" />
+      <img src={asset('logos/AgriRS_4.png')} alt="AgriRS Laboratory" width="6000" height="6000" decoding="async" />
+      <img src={asset('logos/LANDAGRIB.png')} alt="LANDAGRI-B" width="300" height="300" decoding="async" />
+    </div>
+
     <header class="site-header">
       <div class="site-header__inner">
         <a class="site-header__brand" href={asset('')} data-i18n="common.siteName">{t('common.siteName')}</a>
@@ -75,18 +81,30 @@ const {
 
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <p>
-          <span data-i18n="footer.copyright">{t('footer.copyright')}</span>
-          <br />
-          <span data-i18n="footer.licenseLead">{t('footer.licenseLead')}</span>{' '}
-          <a
-            class="site-footer__license"
-            href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
-            target="_blank"
-            rel="noopener noreferrer"
-          data-i18n="footer.licenseName"
-          >{t('footer.licenseName')}</a>.
-        </p>
+        <div class="site-footer__content">
+          <img
+            class="site-footer__license-badge"
+            src={asset('logos/CC_license_Thesis_PAS.png')}
+            alt={t('footer.licenseBadgeAlt')}
+            data-i18n-attr-alt="footer.licenseBadgeAlt"
+            width="620"
+            height="219"
+            loading="lazy"
+            decoding="async"
+          />
+          <p>
+            <span data-i18n="footer.copyright">{t('footer.copyright')}</span>
+            <br />
+            <span data-i18n="footer.licenseLead">{t('footer.licenseLead')}</span>{' '}
+            <a
+              class="site-footer__license"
+              href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            data-i18n="footer.licenseName"
+            >{t('footer.licenseName')}</a>.
+          </p>
+        </div>
         <a href={asset('')} data-i18n="nav.backToHome">{t('nav.backToHome')}</a>
       </div>
     </footer>
