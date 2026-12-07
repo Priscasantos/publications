@@ -78,6 +78,43 @@ function sha256File(file) {
 }
 
 const SCAN_DIRS = ['docs/articles', 'docs/presentations', 'docs/thesis'];
+const MARKDOWN_FILES = ['README.md', 'docs/README.md'];
+
+async function checkMarkdownLinks() {
+  for (const relativeFile of MARKDOWN_FILES) {
+    const file = path.join(REPO, relativeFile);
+    const source = await readFile(file, 'utf8');
+    const links = /\]\(([^)]*)\)/g;
+    let match;
+    while ((match = links.exec(source))) {
+      const href = match[1].trim();
+      const line = source.slice(0, match.index).split('\n').length;
+      if (!href) {
+        problem(`${relativeFile}:${line}: link Markdown sem destino.`);
+        continue;
+      }
+      if (href.startsWith('#') || /^(?:https?:|mailto:)/i.test(href)) continue;
+
+      const localPath = href.split(/[?#]/, 1)[0];
+      let decodedPath;
+      try {
+        decodedPath = decodeURIComponent(localPath);
+      } catch {
+        problem(`${relativeFile}:${line}: caminho de link inválido: ${href}`);
+        continue;
+      }
+      if (!decodedPath) {
+        problem(`${relativeFile}:${line}: link Markdown sem destino local.`);
+        continue;
+      }
+      try {
+        await stat(path.resolve(path.dirname(file), decodedPath));
+      } catch {
+        problem(`${relativeFile}:${line}: destino local não encontrado: ${href}`);
+      }
+    }
+  }
+}
 
 async function listPdfs() {
   const found = [];
@@ -431,6 +468,8 @@ async function main() {
       problem(`proveniência ${record.sha256}: status desconhecido (${record.status}).`);
     }
   }
+
+  await checkMarkdownLinks();
 
   if (pendingPdfs.length && process.argv.includes('--defer-uncatalogued') && problems.length === 0) {
     console.log(`check-content: publicação aguarda o catálogo de ${pendingPdfs.length} PDF(s).`);

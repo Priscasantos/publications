@@ -55,7 +55,7 @@ Geoprocessing and remote sensing play an important role when it comes to monitor
 ### 3. Rumo a Estimativa Objetivas de Safras Agrícolas
 
 - **Título em inglês:** Towards Objective Agricultural Crop Estimates
-- **Autoria:** Marcos Adami, Patrícia Mauricio Campos, Lucas Barbosa Fernandes, Rafaela dos Santos Souza, Fernado Arthur Santos Lima, Priscilla Azevedo dos Santos, Cleverton Tiago Carneiro de Santana, Candice Mello Romero Santos, Ieda Del'Arco Sanches
+- **Autoria:** Marcos Adami, Patrícia Mauricio Campos, Lucas Barbosa Fernandes, Rafaela dos Santos Souza, Fernando Arthur Santos Lima, Priscilla Azevedo dos Santos, Cleverton Tiago Carneiro de Santana, Candice Mello Romero Santos, Ieda Del'Arco Sanches
 - **Arquivo:** [`2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf`](articles/2023/sbsr/2023-sbsr-rumo-a-estimativa-objetivas-de-safras-agricolas.pdf)
 - **Pôster:** [`2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf`](presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf)
 - **Ano:** 2023
@@ -110,24 +110,24 @@ This article aims to develop an interactive dashboard for qualitative and quanti
 
 ### 7. Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil
 
-- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Seh Körting, Maria Isabel Sobral Escada 
-- **Arquivo:** [`docs/articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf)
-- **Pôster:** [`docs/presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf)
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Sehn Körting, Maria Isabel Sobral Escada
+- **Arquivo:** [`2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf)
+- **Pôster:** [`2026-geoinfo-poster-processing-framework-for-the-compatibility-of.pdf`](presentations/2026/geoinfo/2026-geoinfo-poster-processing-framework-for-the-compatibility-of.pdf)
 - **Ano:** 2026
 - **Evento:** XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)
-- **Acesso online:** [página do trabalho (à publicar)]()
+- **Acesso online:** não informado no registro detalhado.
 
 **Resumo:**
 Land Use and Land Cover (LULC) maps underpin monitoring and agricultural statistics, but differences in class definitions, resolution, and coverage limit interoperability and propagate uncertainty into area estimates. This is acute in Brazil, where agricultural mapping must reconcile global, continental, and national products with heterogeneous ontologies. We present a framework that harmonizes five remote sensing-based LULC datasets to produce comparable agricultural maps for Brazil from 2015 to 2020, using a common 30 m grid in an equal-area projection and semantic harmonization to Modified Prior Classification System (MPCS). This approach yielded five harmonized and five agricultural maps to support future agricultural area estimates in Brazil.
 
-### 8. Estimating Agricultural Area on Large Scale in Brazil from Multisource Remote Sensing Products
+### 8. Estimating Agricultural Area on a Large Scale in Brazil from Multisource Remote Sensing Products
 
-- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Seh Körting, Maria Isabel Sobral Escada 
-- **Arquivo:** [`docs/articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf)
-- **Pôster:** [`docs/presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf)
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Sehn Körting, Maria Isabel Sobral Escada
+- **Arquivo:** [`2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf)
+- **Pôster:** [`2026-geoinfo-poster-estimating-agricultural-area-on-a-large-scale-in-brazil.pdf`](presentations/2026/geoinfo/2026-geoinfo-poster-estimating-agricultural-area-on-a-large-scale-in-brazil.pdf)
 - **Ano:** 2026
 - **Evento:** XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)
-- **Acesso online:** [página do trabalho (à publicar)]()
+- **Acesso online:** não informado no registro detalhado.
 
 **Resumo:**
 Estimating agricultural areas in Brazil remains challenging. Despite the country’s global role in commodity production and governmental mapping initiatives, agriculture spatiotemporal dynamics remain underexplored. We assessed how consistently five Land Use and Land Cover (LULC) products represent Brazilian agricultural areas over 2015–2020. Substantial discrepancies were found in absolute area estimates, with national totals differing by a factor of 2.50 in 2020 (1.71 excluding the soybean-only product). Biome rankings also vary: UMD-SASM yields the lowest estimates across all biomes, whereas CGLS reports the highest in the Caatinga and ESRI in the remaining biomes (for years with available data). These findings provide a preliminary product assessment, highlighting their current limitations in mapping Brazilian agricultural areas.
@@ -137,8 +137,8 @@ Estimating agricultural areas in Brazil remains challenging. Despite the country
 
 | Ano | Evento | Título | Arquivo |
 |---|---|---|---|
-| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Pôster — Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil | [`docs/presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf) |
-| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Pôster — Estimating Agricultural Area on Large Scale in Brazil from Multisource Remote Sensing Products | [`docs/presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf) |
+| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Pôster — Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil | [`2026-geoinfo-poster-processing-framework-for-the-compatibility-of.pdf`](presentations/2026/geoinfo/2026-geoinfo-poster-processing-framework-for-the-compatibility-of.pdf) |
+| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Pôster — Estimating Agricultural Area on a Large Scale in Brazil from Multisource Remote Sensing Products | [`2026-geoinfo-poster-estimating-agricultural-area-on-a-large-scale-in-brazil.pdf`](presentations/2026/geoinfo/2026-geoinfo-poster-estimating-agricultural-area-on-a-large-scale-in-brazil.pdf) |
 | 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Apresentação do artigo do dashboard interativo (LANDAGRI-B) | [`2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf`](presentations/2025/worcap/2025-worcap-apresentacao-do-artigo-do-dashboard-interativo-landagri-b.pdf) |
 | 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Avaliação do Uso e Cobertura da Terra no Mato Grosso (1985-2020) | [`2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf`](presentations/2023/sbsr/2023-sbsr-poster-avaliacao-do-uso-e-cobertura-da-terra-no-mato-grosso.pdf) |
 | 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Sentinel-2 Multidimensional Data Cubes For Crop Monitoring | [`2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf`](presentations/2023/sbsr/2023-sbsr-poster-sentinel-2-multidimensional-data-cubes-for-crop.pdf) |

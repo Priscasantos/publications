@@ -37,6 +37,8 @@ Espaciais (INPE).
 | 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Evaluating Dissimilarities Among Available Land Use and Land Cover Mapping Initiatives: Emphasis on Agricultural Classes | [`2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf`](docs/articles/2025/sbsr/2025-sbsr-evaluating-dissimilarities-among-available-land-use-and-land.pdf) |
 | 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Exploring Agricultural Classes from Available Land Use and Land Cover Maps | [`2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf`](docs/articles/2025/sbsr/2025-sbsr-exploring-agricultural-classes-from-available-land-use-and-land.pdf) |
 | 2025 | Workshop de Computação Aplicada (WorCap) — 25 anos | Interactive Dashboard for the Integration of Spatiotemporal LULC and Agricultural Multisource Mapping Datasets: Structure, Implementation, and Visualization | [`2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf`](docs/articles/2025/worcap/2025-worcap-interactive-dashboard-for-the-integration-of-spatiotemporal.pdf) |
+| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil | [`2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](docs/articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf) |
+| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Estimating Agricultural Area on a Large Scale in Brazil from Multisource Remote Sensing Products | [`2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](docs/articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf) |
 
 ## Apresentações e pôsteres
 
@@ -48,6 +50,8 @@ Espaciais (INPE).
 | 2023 | XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Rumo a Estimativas Objetivas de Safras Agrícolas | [`2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf`](docs/presentations/2023/sbsr/2023-sbsr-poster-rumo-a-estimativas-objetivas-de-safras-agricolas.pdf) |
 | 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Evaluating Dissimilarities Among Available LULC Mapping Initiatives | [`2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf`](docs/presentations/2025/sbsr/2025-sbsr-poster-evaluating-dissimilarities-among-available-lulc-mapping.pdf) |
 | 2025 | XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR) | Pôster — Exploring Agricultural Classes from Available LULC Maps | [`2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf`](docs/presentations/2025/sbsr/2025-sbsr-poster-exploring-agricultural-classes-from-available-lulc-maps.pdf) |
+| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Pôster — Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil | [`2026-geoinfo-poster-processing-framework-for-the-compatibility-of.pdf`](docs/presentations/2026/geoinfo/2026-geoinfo-poster-processing-framework-for-the-compatibility-of.pdf) |
+| 2026 | XXVI Simpósio Brasileiro de Geoinformática (GEOINFO) | Pôster — Estimating Agricultural Area on a Large Scale in Brazil from Multisource Remote Sensing Products | [`2026-geoinfo-poster-estimating-agricultural-area-on-a-large-scale-in-brazil.pdf`](docs/presentations/2026/geoinfo/2026-geoinfo-poster-estimating-agricultural-area-on-a-large-scale-in-brazil.pdf) |
 
 ## Registro de software
 
@@ -107,6 +111,6 @@ resumo, palavras-chave e links de acesso — estão no registro detalhado:
 
 © Copyright 2025, Priscilla Azevedo dos Santos. Todos os direitos reservados.
 
-> **Nota (a confirmar):** este repositório não possui hoje um arquivo `LICENSE` nem uma
-> licença de conteúdo declarada além do aviso de copyright acima. Caso se deseje permitir
-> reúso dos textos, uma licença Creative Commons deverá ser escolhida e adicionada.
+> **Licença:** o rodapé do site informa uma licença Creative Commons com restrição de uso
+> comercial. O selo e o texto do rodapé ainda indicam variantes diferentes (BY-NC-ND e
+> BY-NC-SA, respectivamente); confirme a variante antes de reutilizar os materiais.
