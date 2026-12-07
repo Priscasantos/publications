@@ -1,20 +1,17 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CoverImage from '../../../components/CoverImage.astro';
+import PublicationActions from '../../../components/PublicationActions.astro';
 import { asset } from '../../../lib/paths';
 import {
   coverFor,
   detailUrl,
   getAllPublications,
   getRelated,
-  pdfUrl,
-  readerUrl,
-  tier,
 } from '../../../lib/publications';
 import {
   isTodo,
   present,
-  externalHref,
   typeLabel,
   UNKNOWN,
 } from '../../../lib/display';
@@ -36,8 +33,6 @@ const { publication } = Astro.props;
 const { data } = publication;
 const related = await getRelated(publication);
 const cover = coverFor(publication.id);
-const documentTier = tier(data.pdf);
-const pdf = pdfUrl(data.pdf);
 const titlePt = isTodo(data.title_pt) ? null : data.title_pt;
 const authors = isTodo(data.authors_display)
   ? data.authors.some((author) => !isTodo(author))
@@ -46,10 +41,6 @@ const authors = isTodo(data.authors_display)
   : data.authors_display;
 const keywords = data.keywords.filter((keyword) => !isTodo(keyword));
 const doi = isTodo(data.doi) ? null : data.doi;
-const external = externalHref(data.external_url);
-const hasPdf = data.pdf !== null;
-const ctaHref = documentTier === 'A' ? readerUrl(publication.id) : documentTier === 'B' ? pdf : external;
-const ctaLabel = documentTier === 'A' ? 'Preview' : documentTier === 'B' ? 'Baixar PDF' : 'Acessar externamente';
 // Título seguro: stubs do auto-ingest têm title TODO e nunca expõem o sentinela.
 const safeTitle = present(data.title);
 const description = !isTodo(data.abstract) && data.abstract
@@ -82,31 +73,8 @@ const description = !isTodo(data.abstract) && data.abstract
           <span class="badge">{data.year}</span>
         </div>
         <p class="detail__venue">{present(data.venue)}</p>
+        <PublicationActions publication={publication} class="detail__actions" showSource />
       </header>
-    </div>
-
-    <div class="detail__actions">
-      {
-        ctaHref ? (
-          <a
-            class="button"
-            href={ctaHref}
-            {...hasPdf ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
-            {...documentTier === 'B' ? { download: true } : {}}
-          >
-            {ctaLabel}
-          </a>
-        ) : (
-          <span class="detail__unavailable">{ctaLabel}: {UNKNOWN}</span>
-        )
-      }
-      {
-        external ? (
-          <a class="button button--secondary" href={external} target="_blank" rel="noopener noreferrer">
-            Site externo ↗
-          </a>
-        ) : null
-      }
     </div>
 
     <dl class="detail__meta">

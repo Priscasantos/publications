@@ -10,8 +10,6 @@
   --destaque: #176c59;
   --botao-fundo: #184d43;
   --botao-texto: #ffffff;
-  --selo-a-fundo: #e0f2e9;
-  --selo-a-texto: #17543f;
   --fundo-viewer: #525659;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
@@ -30,8 +28,6 @@
     --destaque: #8bd2b6;
     --botao-fundo: #8bd2b6;
     --botao-texto: #10241c;
-    --selo-a-fundo: #203d30;
-    --selo-a-texto: #aee8c8;
   }
 }
 
@@ -163,8 +159,7 @@ main#conteudo:focus {
 /* Alvos de toque/teclado com no mínimo 44x44 px. */
 .button,
 .breadcrumb a,
-.detail__footer a,
-.card__detail {
+.detail__footer a {
   min-height: 44px;
   min-width: 44px;
   align-content: center;
@@ -519,16 +514,59 @@ main#conteudo:focus {
   padding: 0.875rem 1rem;
 }
 
-.spotlight__actions {
+.publication-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.spotlight__body .publication-actions {
   margin-top: auto;
   padding-top: 0.6rem;
   border-top: 1px solid var(--borda);
 }
 
 /* Seções e grade --------------------------------------------------------- */
+
+.catalog-search {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  background: var(--superficie);
+}
+
+.catalog-search label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 650;
+}
+
+.catalog-search input {
+  width: min(100%, 34rem);
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  color: var(--texto);
+  background: var(--fundo);
+  font: inherit;
+}
+
+.catalog-search input:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.catalog-search [role="status"] {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.catalog-search [role="status"]:empty,
+.card-grid__item[hidden] {
+  display: none;
+}
 
 .publication-section {
   margin-top: clamp(2rem, 5vw, 3.5rem);
@@ -654,7 +692,6 @@ main#conteudo:focus {
   color: var(--muted);
 }
 
-.card__badges,
 .detail__badges {
   display: flex;
   flex-wrap: wrap;
@@ -674,28 +711,10 @@ main#conteudo:focus {
   overflow-wrap: anywhere;
 }
 
-.badge--tier-a {
-  border-color: transparent;
-  background: var(--selo-a-fundo);
-  color: var(--selo-a-texto);
-}
-
 .card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem 0.75rem;
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px solid var(--borda);
-  font-size: 0.85rem;
-}
-
-.card__detail {
-  position: relative;
-  z-index: 2;
-  font-weight: 600;
 }
 
 .card__actions .button {
@@ -727,6 +746,17 @@ main#conteudo:focus {
 }
 
 .cover--landscape img {
+  object-position: center;
+}
+
+.card-grid .cover {
+  aspect-ratio: 16 / 10;
+}
+
+.card-grid .cover img {
+  width: min(100%, 24rem);
+  margin-inline: auto;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -841,14 +871,7 @@ main#conteudo:focus {
 }
 
 .detail__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 1.5rem 0;
-}
-
-.detail__unavailable {
-  color: var(--muted);
+  margin-top: 1.25rem;
 }
 
 .detail__meta {
@@ -1080,8 +1103,8 @@ main#conteudo:focus {
   .detail__actions,
   .hero__actions,
   .hero__nav,
-  .spotlight__actions,
-  .card__actions,
+  .publication-actions,
+  .catalog-search,
   .detail__footer,
   .tier-b__actions,
   .tier-b__hint,

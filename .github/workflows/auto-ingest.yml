@@ -1,11 +1,11 @@
-name: Organize and ingest PDFs
-# Padroniza PDFs após envio e faz uma revisão semanal da coleção. Cada mudança
-# fica em uma PR para revisão antes de chegar ao Pages.
+name: Prepare publication uploads
 on:
   push:
     branches: [main]
     paths:
+      - 'uploads/**'
       - 'docs/**/*.pdf'
+      - 'docs/**/*.PDF'
   schedule:
     - cron: '17 5 * * 1'
   workflow_dispatch:
@@ -23,71 +23,67 @@ jobs:
         working-directory: site
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - name: Install render tools (pdftoppm + ImageMagick)
+      - name: Install PDF reading and cover tools
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils imagemagick
       - run: npm ci
-      - id: organize
+      - name: Read and organize PDFs
+        id: prepare
         run: |
-          set +e
-          node scripts/organize-pdfs.mjs --all > /tmp/organize.log 2>&1
-          code=$?
-          cat /tmp/organize.log
-          if [ $code -eq 2 ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ $code -ne 0 ]; then exit $code; fi
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-      - id: ingest
-        run: |
-          set +e
-          node scripts/auto-ingest.mjs --pr-body /tmp/ingest-body.md > /tmp/ingest.log 2>&1
-          code=$?
-          cat /tmp/ingest.log
-          if [ $code -eq 2 ]; then echo "ingested=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ $code -ne 0 ]; then exit $code; fi
-          echo "ingested=true" >> "$GITHUB_OUTPUT"
-      - id: changes
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+          code=0
+          node scripts/organize-pdfs.mjs > "$RUNNER_TEMP/organize.log" || code=$?
+          marker=$(uuidgen)
+          echo "::stop-commands::$marker"
+          cat "$RUNNER_TEMP/organize.log"
+          echo "::$marker::"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+
+          code=0
+          node scripts/auto-ingest.mjs --pr-body "$RUNNER_TEMP/ingest-body.md" || code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+          git -C .. add -A uploads/ docs/ README.md site/src/data/ site/src/assets/covers/
+          if ! git diff --cached --quiet; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo 'Nenhuma alteração pronta para revisão. Confira os avisos do organizador no log.' >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Validate catalog and PDF paths
-        if: steps.changes.outputs.changed == 'true'
-        run: npm run check:content
-      - name: Open organization PR
-        if: steps.changes.outputs.changed == 'true'
+      - name: Check site
+        if: steps.prepare.outputs.changed == 'true'
+        run: npm run check
+      - name: Build site with the proposed catalog
+        if: steps.prepare.outputs.changed == 'true'
+        run: npm run build
+      - name: Open review PR
+        if: steps.prepare.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          COUNT=$(grep -c '^INGESTED ' /tmp/ingest.log || true)
-          if [ "$COUNT" -gt 0 ]; then
-            TITLE="chore(content): organize and ingest $COUNT PDF(s)"
-          else
-            TITLE="chore(content): organize PDF library"
+          branch="chore/ingest-$(git rev-parse --short HEAD)"
+          if gh pr list --base main --head "$branch" --json number --jq 'length > 0' | grep -qx true; then
+            echo 'Já existe uma PR de ingestão para esta versão de main.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          BRANCH="chore/ingest-$(date +%Y%m%d-%H%M%S)"
-          git checkout -b "$BRANCH"
-          git -C .. add -A docs/ README.md site/src/data/publications.yml site/src/data/pdf-provenance.json site/src/assets/covers/
-          git -C .. status --short
-          git -C .. commit -m "$TITLE" -m "Organiza PDFs por material/ano/evento, registra proveniência e atualiza o catálogo."
-          git push -u origin "$BRANCH"
-          {
-            echo "## Organização automática de PDFs"
-            echo
-            echo 'O organizador leu os PDFs, atualizou caminhos referenciados e registrou SHA-256 e proveniência em `site/src/data/pdf-provenance.json`.'
-            echo
-            cat /tmp/organize.log
-            if [ -s /tmp/ingest-body.md ]; then
-              echo
-              cat /tmp/ingest-body.md
-            fi
-          } > /tmp/pdf-organization-body.md
-          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file /tmp/pdf-organization-body.md
+          if ! git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            git switch -c "$branch"
+            git commit -m "content: prepare publication uploads"
+            git push -u origin "$branch"
+          fi
+          body="$RUNNER_TEMP/ingest-body.md"
+          if [ ! -f "$body" ]; then
+            echo 'Confira os PDFs e os registros de proveniência que precisam de revisão.' > "$body"
+          fi
+          echo >> "$body"
+          echo 'A checagem e o build passaram nesta execução.' >> "$body"
+          if ! url=$(gh pr create --base main --head "$branch" --title "Atualizar catálogo de publicações" --body-file "$body"); then
+            echo "Abra a PR com a branch preparada: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"

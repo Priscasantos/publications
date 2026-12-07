@@ -29,7 +29,8 @@ const REPO = path.resolve(SITE, '..');
 const DATA = path.join(SITE, 'src/data/publications.yml');
 const COVERS = path.join(SITE, 'src/assets/covers/covers.json');
 const PROVENANCE = path.join(SITE, 'src/data/pdf-provenance.json');
-const SCAN_DIRS = ['docs/articles', 'docs/presentations', 'docs/thesis'];
+const MATERIALS = ['articles', 'presentations', 'thesis'];
+const SCAN_DIRS = MATERIALS.flatMap((material) => [`docs/${material}`, `uploads/${material}`]);
 const YEAR_PATTERN = /(?<!\d)((?:19|20)\d{2})(?!\d)/;
 const EVENT_RULES = [
   { slug: 'geoinfo', regex: /geo[\s_-]?info[\s_-]+20\d{2}/i },
@@ -99,7 +100,7 @@ function findEvent(text, basename, catalogVenue) {
   return null;
 }
 
-function detectYear(text, basename, info, catalogYear, event) {
+function detectYear(text, basename, info, catalogYear, event, upload) {
   if (Number.isInteger(catalogYear)) return { value: catalogYear, source: 'catalog' };
   if (event) {
     const eventIndex = text.toLowerCase().indexOf(event.slug.replace('-', ' '));
@@ -109,6 +110,9 @@ function detectYear(text, basename, info, catalogYear, event) {
   }
   const fileYear = YEAR_PATTERN.exec(basename)?.[1];
   if (fileYear) return { value: Number(fileYear), source: 'filename' };
+  const labeledYear = /(?:publication year|ano de publica[cç][aã]o|published|publicado)[^\n\d]{0,30}((?:19|20)\d{2})/i.exec(text)?.[1];
+  if (labeledYear) return { value: Number(labeledYear), source: 'pdf-publication-year' };
+  if (upload) return null;
   const firstYear = YEAR_PATTERN.exec(text)?.[1];
   if (firstYear) return { value: Number(firstYear), source: 'pdf-text-review' };
   const created = /(?:19|20)\d{2}/.exec(info.creationdate ?? '');
@@ -117,6 +121,10 @@ function detectYear(text, basename, info, catalogYear, event) {
 }
 
 function extractTitle(firstPage, metadataTitle, basename) {
+  const fromMetadata = String(metadataTitle ?? '').replace(/\s+/g, ' ').trim();
+  if (fromMetadata.length >= 18 && !/\.pdf$|^Microsoft Word\b/i.test(fromMetadata)) {
+    return { value: fromMetadata, source: 'pdf-metadata' };
+  }
   const lines = firstPage
     .split(/\r?\n/)
     .map((line) => line.replace(/\s+/g, ' ').trim())
@@ -124,6 +132,7 @@ function extractTitle(firstPage, metadataTitle, basename) {
   const titleLines = [];
   for (const line of lines.slice(0, 24)) {
     if (/^(abstract|resumo|keywords|palavras-chave)\b/i.test(line)) break;
+    if (/^(authors?|autores?|autoria|doi)\s*:/i.test(line)) break;
     if (/\b(?:priscilla|marcos|igor|victor|júlio|julio|maria|thales|author|authors)\b/i.test(line)) break;
     if (/@|\b(?:university|universidade|institute|instituto|department|division|division|department|email)\b/i.test(line)) break;
     if (/^(review|research article|original article|proceedings of)\b/i.test(line)) continue;
@@ -135,12 +144,6 @@ function extractTitle(firstPage, metadataTitle, basename) {
   const fromText = titleLines.join(' ');
   if (fromText.length >= 18) return { value: fromText, source: 'pdf-first-page' };
 
-  const cleanedMeta = String(metadataTitle ?? '')
-    .replace(/^(poster|banner|presentation)[_\s-]*/i, '')
-    .replace(/[_-]+/g, ' ')
-    .trim();
-  if (cleanedMeta.length >= 18) return { value: cleanedMeta, source: 'pdf-metadata' };
-
   const stem = basename.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
   if (stem.length >= 8) return { value: stem, source: 'filename-fallback' };
   return null;
@@ -148,6 +151,7 @@ function extractTitle(firstPage, metadataTitle, basename) {
 
 function materialFor(relativePath, metadataTitle, catalogType) {
   const pathMaterial = relativePath.split('/')[1];
+  if (relativePath.startsWith('uploads/')) return pathMaterial;
   if (catalogType === 'presentation') return 'presentations';
   const presentationCue = /poster|banner|oral[\s_-]?presentation|\bpresentation\b/i;
   if (presentationCue.test(`${metadataTitle ?? ''}\n${path.basename(relativePath)}`)) return 'presentations';
@@ -191,10 +195,7 @@ async function readPdfMetadata(relativePath, catalogEntry) {
   const combined = `${info.title ?? ''}\n${fullText.stdout}`;
   const basename = path.posix.basename(relativePath);
   const event = findEvent(combined, basename, catalogEntry?.venue);
-  const year = detectYear(combined, basename, info, catalogEntry?.year, event);
-  const catalogTitle = catalogEntry?.title && !/^TODO\(/.test(catalogEntry.title)
-    ? catalogEntry.title
-    : info.title;
+  const year = detectYear(combined, basename, info, catalogEntry?.year, event, relativePath.startsWith('uploads/'));
   const title = catalogEntry?.title && !/^TODO\(/.test(catalogEntry.title)
     ? { value: catalogEntry.title, source: 'catalog' }
     : extractTitle(firstPage.stdout, info.title, basename);
@@ -283,9 +284,23 @@ async function main() {
   const provenance = new Map(previousProvenance.map((item) => [item.sha256, item]));
   let newReviewRecord = false;
 
-  const parsedItems = await Promise.all(
-    selected.map((pdf) => readPdfMetadata(pdf, catalogByPath.get(pdf))),
-  );
+  const catalogedHashes = new Set(coverRecords.map((cover) => cover.sourceSha256));
+  const parsedItems = [];
+  for (const pdf of selected) {
+    const upload = pdf.startsWith('uploads/');
+    try {
+      const item = await readPdfMetadata(pdf, catalogByPath.get(pdf));
+      if (upload && catalogedHashes.has(item.sha256)) {
+        console.log(`REVIEW ${pdf}: PDF idêntico a outro arquivo do catálogo ou deste lote.`);
+        continue;
+      }
+      if (upload && item.status === 'ready') catalogedHashes.add(item.sha256);
+      parsedItems.push(item);
+    } catch (error) {
+      if (!upload) throw error;
+      console.log(`REVIEW ${pdf}: não foi possível ler o PDF; confira se abre sem senha.`);
+    }
+  }
   const byTitle = new Map();
   for (const item of parsedItems) {
     if (item.title?.value) {
@@ -365,7 +380,11 @@ async function main() {
   const markdownText = new Map();
   for (const file of markdownFiles) {
     let text = await readFile(file.path, 'utf8');
-    for (const item of plan) text = updateMarkdown(text, item.relativePath, item.destination, file.docsReadme);
+    for (const item of plan) {
+      if (!item.relativePath.startsWith('uploads/')) {
+        text = updateMarkdown(text, item.relativePath, item.destination, file.docsReadme);
+      }
+    }
     markdownText.set(file.path, text);
   }
 
@@ -418,7 +437,9 @@ async function main() {
     }
     await writeFile(DATA, nextCatalogText, 'utf8');
     await writeFile(COVERS, `${JSON.stringify(coverRecords, null, 2)}\n`, 'utf8');
-    await writeFile(path.join(SITE, 'src/data/pdf-provenance.json'), `${JSON.stringify([...provenance.values()].sort((a, b) => a.destinationPath.localeCompare(b.destinationPath)), null, 2)}\n`, 'utf8');
+    await writeFile(PROVENANCE, `${JSON.stringify([...provenance.values()].sort((a, b) =>
+      (a.destinationPath ?? a.originalPath).localeCompare(b.destinationPath ?? b.originalPath),
+    ), null, 2)}\n`, 'utf8');
     for (const [file, text] of markdownText) await writeFile(file, text, 'utf8');
   } catch (error) {
     for (const item of moved.reverse()) {
