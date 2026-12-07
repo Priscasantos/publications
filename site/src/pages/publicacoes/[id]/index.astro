@@ -33,6 +33,7 @@ const { publication } = Astro.props;
 const { data } = publication;
 const related = await getRelated(publication);
 const cover = coverFor(publication.id);
+const coverImage = data.cover_image ? asset(data.cover_image) : undefined;
 const titlePt = isTodo(data.title_pt) ? null : data.title_pt;
 const authors = isTodo(data.authors_display)
   ? data.authors.some((author) => !isTodo(author))
@@ -61,9 +62,17 @@ const description = !isTodo(data.abstract) && data.abstract
       <a href={asset('')}>← Todas as publicações</a>
     </nav>
 
-    <div class:list={['detail__hero', !cover && 'detail__hero--text']}>
-      {cover ? (
-        <CoverImage id={publication.id} alt={`Capa de ${safeTitle}`} eager class="detail__cover" />
+    <div class:list={['detail__hero', !cover && !coverImage && 'detail__hero--text']}>
+      {cover || coverImage ? (
+        <CoverImage
+          id={publication.id}
+          alt={`Capa de ${safeTitle}`}
+          eager
+          class="detail__cover"
+          src={coverImage}
+          width={coverImage ? 1114 : undefined}
+          height={coverImage ? 600 : undefined}
+        />
       ) : null}
       <header class="detail__header">
         <p class="detail__kind">{typeLabel(data.type)}</p>

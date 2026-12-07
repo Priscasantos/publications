@@ -322,6 +322,7 @@
   keywords:
     - "TODO(from docs/README.md)"
   pdf: null
+  cover_image: "covers/landagri-b-dashboard.png"
   doi: "10.5281/zenodo.17042298"
   external_url: "https://landagri-bdashboard.streamlit.app/"
   license: "TODO(from docs/README.md)"

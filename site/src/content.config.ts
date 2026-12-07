@@ -63,6 +63,7 @@ const publication = z
     abstract: text,
     keywords: z.array(text).min(1),
     pdf: z.string().trim().min(1).nullable(),
+    cover_image: z.string().trim().min(1).optional(),
     doi: text,
     external_url: urlOrTodo,
     license: text,
