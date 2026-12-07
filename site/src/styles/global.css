@@ -113,6 +113,23 @@ main#conteudo:focus {
   border-bottom: 1px solid var(--borda);
 }
 
+.site-branding {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.8vw, 1rem);
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 0.55rem clamp(0.75rem, 4vw, 2.5rem);
+}
+
+.site-branding img {
+  display: block;
+  width: clamp(2.5rem, 5.5vw, 3.5rem);
+  height: clamp(2.5rem, 5.5vw, 3.5rem);
+  object-fit: contain;
+}
+
 .site-header__inner,
 .site-footer__inner {
   display: flex;
@@ -176,6 +193,19 @@ main#conteudo:focus {
   .language-switcher {
     margin-left: auto;
   }
+
+  .site-branding {
+    padding-block: 0.45rem;
+  }
+
+  .site-branding img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .site-footer__inner {
+    align-items: flex-start;
+  }
 }
 
 .site-header__brand,
@@ -206,6 +236,20 @@ main#conteudo:focus {
   color: var(--muted);
   font-size: 0.9rem;
   overflow-wrap: anywhere;
+}
+
+.site-footer__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.site-footer__license-badge {
+  display: block;
+  width: clamp(9rem, 18vw, 11rem);
+  height: auto;
 }
 
 .site-footer .site-footer__license {
