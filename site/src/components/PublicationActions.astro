@@ -14,7 +14,7 @@ const pdf = pdfUrl(data.pdf);
 const canPreview = tier(data.pdf) === 'A';
 const external = externalHref(data.external_url);
 const doi = data.doi && !data.doi.startsWith('TODO')
-  ? `https://doi.org/${encodeURIComponent(data.doi)}`
+  ? `https://doi.org/${data.doi}`
   : undefined;
 const isDashboardSoftware = data.type === 'software' && id === 'landagri-b-dashboard';
 const title = present(data.title);
