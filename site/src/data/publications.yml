@@ -330,13 +330,20 @@
 - id: geoinfo-articleii-2026
   type: article-conference
   year: 2026
-  venue: "TODO(from docs/README.md)"
-  title: "TODO(from docs/README.md)"
+  venue: "XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)"
+  title: "Estimating Agricultural Area on Large Scale in Brazil from Multisource Remote Sensing Products"
   title_pt: "TODO(from docs/README.md)"
   authors:
-    - "TODO(from docs/README.md)"
-  authors_display: "TODO(from docs/README.md)"
-  abstract: "TODO(from docs/README.md)"
+    - "Priscilla Azevedo dos Santos"
+    - "Marcos Adami"
+    - "Igor Leite da Silva"
+    - "Victor Hugo Rohden Prudente"
+    - "Júlio César Dalla Mora Esquerdo"
+    - "Thales Seh Körting"
+    - "Maria Isabel Sobral Escada"
+  authors_display: "Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Seh Körting, Maria Isabel Sobral Escada"
+  abstract: >-
+    Estimating agricultural areas in Brazil remains challenging. Despite the country’s global role in commodity production and governmental mapping initiatives, agriculture spatiotemporal dynamics remain underexplored. We assessed how consistently five Land Use and Land Cover (LULC) products represent Brazilian agricultural areas over 2015–2020. Substantial discrepancies were found in absolute area estimates, with national totals differing by a factor of 2.50 in 2020 (1.71 excluding the soybean-only product). Biome rankings also vary: UMD-SASM yields the lowest estimates across all biomes, whereas CGLS reports the highest in the Caatinga and ESRI in the remaining biomes (for years with available data). These findings provide a preliminary product assessment, highlighting their current limitations in mapping Brazilian agricultural areas.
   keywords:
     - "TODO(from docs/README.md)"
   pdf: docs/articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf
@@ -348,13 +355,20 @@
 - id: geoinfo-articlei-2026
   type: article-conference
   year: 2026
-  venue: "TODO(from docs/README.md)"
-  title: "TODO(from docs/README.md)"
+  venue: "XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)"
+  title: "Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil"
   title_pt: "TODO(from docs/README.md)"
   authors:
-    - "TODO(from docs/README.md)"
-  authors_display: "TODO(from docs/README.md)"
-  abstract: "TODO(from docs/README.md)"
+    - "Priscilla Azevedo dos Santos"
+    - "Marcos Adami"
+    - "Igor Leite da Silva"
+    - "Victor Hugo Rohden Prudente"
+    - "Júlio César Dalla Mora Esquerdo"
+    - "Thales Seh Körting"
+    - "Maria Isabel Sobral Escada"
+  authors_display: "Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Seh Körting, Maria Isabel Sobral Escada"
+  abstract: >-
+    Land Use and Land Cover (LULC) maps underpin monitoring and agricultural statistics, but differences in class definitions, resolution, and coverage limit interoperability and propagate uncertainty into area estimates. This is acute in Brazil, where agricultural mapping must reconcile global, continental, and national products with heterogeneous ontologies. We present a framework that harmonizes five remote sensing-based LULC datasets to produce comparable agricultural maps for Brazil from 2015 to 2020, using a common 30 m grid in an equal-area projection and semantic harmonization to Modified Prior Classification System (MPCS). This approach yielded five harmonized and five agricultural maps to support future agricultural area estimates in Brazil.
   keywords:
     - "TODO(from docs/README.md)"
   pdf: docs/articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf
@@ -366,8 +380,8 @@
 - id: banner-geoinfo-2026-articlei
   type: presentation
   year: 2026
-  venue: "TODO(from docs/README.md)"
-  title: "TODO(from docs/README.md)"
+  venue: "XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)"
+  title: "Pôster — Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil"
   title_pt: "TODO(from docs/README.md)"
   authors:
     - "TODO(from docs/README.md)"
@@ -379,13 +393,14 @@
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
-  related: []
+  related:
+    - geoinfo-articlei-2026
 
 - id: banner-geoinfo-2026-articleii
   type: presentation
   year: 2026
-  venue: "TODO(from docs/README.md)"
-  title: "TODO(from docs/README.md)"
+  venue: "XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)"
+  title: "Pôster — Estimating Agricultural Area on Large Scale in Brazil from Multisource Remote Sensing Products"
   title_pt: "TODO(from docs/README.md)"
   authors:
     - "TODO(from docs/README.md)"
@@ -397,4 +412,5 @@
   doi: "TODO(from docs/README.md)"
   external_url: "TODO(from docs/README.md)"
   license: "TODO(from docs/README.md)"
-  related: []
+  related:
+    - geoinfo-articleii-2026
