@@ -57,10 +57,14 @@ const description = `Leitura do PDF: ${safeTitle}.`;
     <header class="reader-header">
       <nav class="toolbar" aria-label="Ações do documento">
         <a class="button button--secondary" href={back}>Voltar</a>
-        <a class="button" href={pdf} target="_blank" rel="noopener">
-          Abrir em nova aba
-        </a>
-        <a class="button" href={pdf} download>Baixar PDF</a>
+        {documentTier === 'A' ? (
+          <>
+            <a class="button" href={pdf} target="_blank" rel="noopener">
+              Abrir em nova aba
+            </a>
+            <a class="button" href={pdf} download>Baixar PDF</a>
+          </>
+        ) : null}
       </nav>
       <h1 class="reader-title">{safeTitle}</h1>
     </header>

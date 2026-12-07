@@ -1,7 +1,7 @@
 ---
 import CoverImage from './CoverImage.astro';
 import { coverFor, pdfUrl } from '../lib/publications';
-import { formatBytes, formatExactBytes, present } from '../lib/display';
+import { present } from '../lib/display';
 import type { Publication } from '../lib/publications';
 
 interface Props {
@@ -26,28 +26,13 @@ if (!cover || !pdf) {
   />
 
   <div class="tier-b__body">
-    <p class="tier-b__eyebrow">Arquivo grande — leitura fora da página</p>
-    <p class="tier-b__title">{present(publication.data.title)}</p>
-    <p class="tier-b__size">
-      <span class="badge badge--size badge--tier-b">
-        PDF · {formatExactBytes(cover.bytes)} bytes ({formatBytes(cover.bytes)})
-      </span>
-      <span class="tier-b__pages">
-        {cover.pages} {cover.pages === 1 ? 'página' : 'páginas'}
-      </span>
-    </p>
+    <h2 class="tier-b__title">{present(publication.data.title)}</h2>
     <p class="tier-b__hint">
-      Para evitar o download automático de um arquivo grande, nenhum PDF é
-      solicitado enquanto você não abrir ou baixar. O PDF é aberto em outra
-      aba ou salvo no seu dispositivo.
+      O PDF não é carregado automaticamente. Baixe o documento quando quiser
+      consultá-lo.
     </p>
     <div class="tier-b__actions">
-      <a class="button" href={pdf} target="_blank" rel="noopener">
-        Abrir PDF
-      </a>
-      <a class="button button--secondary" href={pdf} download>
-        Baixar ({formatBytes(cover.bytes)})
-      </a>
+      <a class="button" href={pdf} download>Baixar PDF</a>
     </div>
   </div>
 </div>

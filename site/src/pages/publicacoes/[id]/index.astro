@@ -1,13 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CoverImage from '../../../components/CoverImage.astro';
-import SizeBadge from '../../../components/SizeBadge.astro';
 import { asset } from '../../../lib/paths';
 import {
   coverFor,
   detailUrl,
   getAllPublications,
   getRelated,
+  pdfUrl,
   readerUrl,
   tier,
 } from '../../../lib/publications';
@@ -37,6 +37,7 @@ const { data } = publication;
 const related = await getRelated(publication);
 const cover = coverFor(publication.id);
 const documentTier = tier(data.pdf);
+const pdf = pdfUrl(data.pdf);
 const titlePt = isTodo(data.title_pt) ? null : data.title_pt;
 const authors = isTodo(data.authors_display)
   ? data.authors.some((author) => !isTodo(author))
@@ -47,8 +48,8 @@ const keywords = data.keywords.filter((keyword) => !isTodo(keyword));
 const doi = isTodo(data.doi) ? null : data.doi;
 const external = externalHref(data.external_url);
 const hasPdf = data.pdf !== null;
-const ctaHref = hasPdf ? readerUrl(publication.id) : external;
-const ctaLabel = hasPdf ? 'Ler agora' : 'Acessar externamente';
+const ctaHref = documentTier === 'A' ? readerUrl(publication.id) : documentTier === 'B' ? pdf : external;
+const ctaLabel = documentTier === 'A' ? 'Preview' : documentTier === 'B' ? 'Baixar PDF' : 'Acessar externamente';
 // Título seguro: stubs do auto-ingest têm title TODO e nunca expõem o sentinela.
 const safeTitle = present(data.title);
 const description = !isTodo(data.abstract) && data.abstract
@@ -79,14 +80,6 @@ const description = !isTodo(data.abstract) && data.abstract
         {titlePt ? <p class="detail__title-pt">{titlePt}</p> : null}
         <div class="detail__badges">
           <span class="badge">{data.year}</span>
-          {cover && documentTier
-            ? <SizeBadge
-                bytes={cover.bytes}
-                tier={documentTier}
-                pages={cover.pages}
-                exact={documentTier === 'B'}
-              />
-            : null}
         </div>
         <p class="detail__venue">{present(data.venue)}</p>
       </header>
@@ -99,6 +92,7 @@ const description = !isTodo(data.abstract) && data.abstract
             class="button"
             href={ctaHref}
             {...hasPdf ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
+            {...documentTier === 'B' ? { download: true } : {}}
           >
             {ctaLabel}
           </a>
@@ -131,18 +125,6 @@ const description = !isTodo(data.abstract) && data.abstract
       <div>
         <dt>DOI</dt>
         <dd>{present(doi)}</dd>
-      </div>
-      <div>
-        <dt>Link externo</dt>
-        <dd>
-          {external ? (
-            <a href={external} target="_blank" rel="noopener noreferrer">
-              {external}
-            </a>
-          ) : (
-            <span>{UNKNOWN}</span>
-          )}
-        </dd>
       </div>
     </dl>
 
