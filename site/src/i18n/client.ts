@@ -34,6 +34,8 @@ function paramsFrom(element: HTMLElement): Record<string, string> {
 
 function applyLocale(): void {
   document.documentElement.lang = locale;
+  document.querySelector('meta[property="og:locale"]')
+    ?.setAttribute('content', locale.replace('-', '_'));
 
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
     const key = element.dataset.i18n;
@@ -50,10 +52,6 @@ function applyLocale(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-locale-choice]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.localeChoice === locale));
   });
-  document.querySelectorAll<HTMLElement>('[data-locale-show]').forEach((element) => {
-    element.hidden = element.dataset.localeShow !== locale;
-  });
-
   document.querySelectorAll<HTMLIFrameElement>('[data-pdf-viewer]').forEach((frame) => {
     const url = new URL(frame.src, window.location.href);
     const hash = new URLSearchParams(url.hash.slice(1));
