@@ -108,6 +108,31 @@ This article aims to develop an interactive dashboard for qualitative and quanti
 
 **Palavras-chave:** Land Cover, Land Use, Agriculture, ETL, Multitemporal Analysis.
 
+### 7. Processing Framework for the Compatibility of Multisource Remote Sensing-Based Land Use and Land Cover Data for Agriculture Area Mapping on a Large Scale in Brazil
+
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Seh Körting, Maria Isabel Sobral Escada 
+- **Arquivo:** [`docs/articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](articles/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf)
+- **Pôster:** [`docs/presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf`](presentations/2026/geoinfo/2026-geoinfo-processing-framework-for-the-compatibility-of-multisource.pdf)
+- **Ano:** 2026
+- **Evento:** XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)
+- **Acesso online:** [página do trabalho (à publicar)]()
+
+**Resumo:**
+Land Use and Land Cover (LULC) maps underpin monitoring and agricultural statistics, but differences in class definitions, resolution, and coverage limit interoperability and propagate uncertainty into area estimates. This is acute in Brazil, where agricultural mapping must reconcile global, continental, and national products with heterogeneous ontologies. We present a framework that harmonizes five remote sensing-based LULC datasets to produce comparable agricultural maps for Brazil from 2015 to 2020, using a common 30 m grid in an equal-area projection and semantic harmonization to Modified Prior Classification System (MPCS). This approach yielded five harmonized and five agricultural maps to support future agricultural area estimates in Brazil.
+
+### 8. Estimating Agricultural Area on Large Scale in Brazil from Multisource Remote Sensing Products
+
+- **Autoria:** Priscilla Azevedo dos Santos, Marcos Adami, Igor Leite da Silva, Victor Hugo Rohden Prudente, Júlio César Dalla Mora Esquerdo, Thales Seh Körting, Maria Isabel Sobral Escada 
+- **Arquivo:** [`docs/articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](articles/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf)
+- **Pôster:** [`docs/presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf`](presentations/2026/geoinfo/2026-geoinfo-estimating-agricultural-area-on-a-large-scale-in-brazil-from.pdf)
+- **Ano:** 2026
+- **Evento:** XXVI Simpósio Brasileiro de Geoinformática (GEOINFO)
+- **Acesso online:** [página do trabalho (à publicar)]()
+
+**Resumo:**
+Estimating agricultural areas in Brazil remains challenging. Despite the country’s global role in commodity production and governmental mapping initiatives, agriculture spatiotemporal dynamics remain underexplored. We assessed how consistently five Land Use and Land Cover (LULC) products represent Brazilian agricultural areas over 2015–2020. Substantial discrepancies were found in absolute area estimates, with national totals differing by a factor of 2.50 in 2020 (1.71 excluding the soybean-only product). Biome rankings also vary: UMD-SASM yields the lowest estimates across all biomes, whereas CGLS reports the highest in the Caatinga and ESRI in the remaining biomes (for years with available data). These findings provide a preliminary product assessment, highlighting their current limitations in mapping Brazilian agricultural areas.
+
+
 ## Apresentações e pôsteres
 
 | Ano | Evento | Título | Arquivo |
