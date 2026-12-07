@@ -130,7 +130,7 @@ main#conteudo:focus {
   object-fit: contain;
 }
 
-.site-branding .site-branding__logo--mcti {
+.site-branding .site-branding__logo--federal-government {
   width: clamp(5rem, 9vw, 6.5rem);
   height: clamp(2.5rem, 5.5vw, 3.5rem);
 }
@@ -208,7 +208,7 @@ main#conteudo:focus {
     height: 2.75rem;
   }
 
-  .site-branding .site-branding__logo--mcti {
+  .site-branding .site-branding__logo--federal-government {
     width: 5rem;
     height: 2.75rem;
   }
