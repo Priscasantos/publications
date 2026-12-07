@@ -2,6 +2,7 @@
 import CoverImage from './CoverImage.astro';
 import PublicationActions from './PublicationActions.astro';
 import { coverFor, detailUrl } from '../lib/publications';
+import { asset } from '../lib/paths';
 import { present, typeLabel } from '../lib/display';
 import type { Publication } from '../lib/publications';
 
@@ -13,15 +14,19 @@ interface Props {
 const { publication, eager = false } = Astro.props;
 const { data } = publication;
 const cover = coverFor(publication.id);
+const coverImage = data.cover_image ? asset(data.cover_image) : undefined;
 ---
 
 <article class="card">
   {
-    cover ? (
+    cover || coverImage ? (
       <CoverImage
         id={publication.id}
         alt={`Capa de ${present(data.title)}`}
         eager={eager}
+        src={coverImage}
+        width={coverImage ? 1114 : undefined}
+        height={coverImage ? 600 : undefined}
       />
     ) : (
       <div class="cover cover--placeholder" aria-hidden="true">
