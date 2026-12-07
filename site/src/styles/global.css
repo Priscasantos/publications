@@ -156,6 +156,14 @@ main#conteudo:focus {
   overflow-wrap: anywhere;
 }
 
+.site-footer .site-footer__license {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
 /* Alvos de toque/teclado com no mínimo 44x44 px. */
 .button,
 .breadcrumb a,
